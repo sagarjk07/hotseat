@@ -428,6 +428,46 @@
       .v-label{ text-align:center; margin-top:12px; font-weight:900; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; }
       .share-card{ box-shadow:0 46px 90px -28px rgba(225,29,72,.45), 0 30px 60px -20px rgba(124,58,237,.5) !important; }
       .share-score .num{ text-shadow:0 0 44px currentColor; }
+
+      /* ===== 4 UPGRADES: timer, sound, crowd splits, archetypes ===== */
+      .timer-strip{
+        margin-top:12px; background:#fff; border:2px solid var(--line); border-radius:999px;
+        padding:8px 14px; display:flex; align-items:center; gap:10px; box-shadow:var(--shadow);
+      }
+      .timer-strip .t-label{ font-weight:900; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--purple); white-space:nowrap; }
+      .timer-track{ flex:1; height:10px; background:#f1edfd; border-radius:99px; overflow:hidden; }
+      .timer-fill{ height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,var(--sky),var(--purple)); transition:width .1s linear; }
+      .timer-strip.urgent .timer-fill{ background:linear-gradient(90deg,#e11d48,#ff3d8a); }
+      .timer-strip.urgent .timer-secs{ color:#be123c; }
+      .timer-secs{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:.95rem; color:var(--purple); white-space:nowrap; min-width:2.2em; text-align:right; }
+      .sound-btn{
+        flex:none; width:44px; height:44px; border-radius:50%; border:2px solid var(--line);
+        background:#fff; font-size:1.15rem; display:grid; place-items:center; box-shadow:var(--shadow);
+      }
+      .sound-btn:active{ transform:scale(.94); }
+      .choice-split{
+        margin-top:16px; background:#f5f3ff; border:2px solid #e9e4fb; border-radius:16px; padding:14px 16px; text-align:left;
+      }
+      .cs-head{ font-weight:900; font-size:1.02rem; color:var(--ink); }
+      .cs-head small{ display:block; color:var(--muted); font-weight:700; font-size:.82rem; margin-top:2px; }
+      .cs-row{ display:flex; align-items:center; gap:10px; margin-top:9px; font-weight:800; font-size:.9rem; color:var(--ink); }
+      .cs-letter{ flex:none; width:24px; height:24px; border-radius:8px; display:grid; place-items:center; color:#fff; font-size:.78rem; font-family:"Bricolage Grotesque",sans-serif; }
+      .cs-bar{ flex:1; height:10px; background:#e7e1fa; border-radius:99px; overflow:hidden; }
+      .cs-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--pink),var(--purple)); }
+      .cs-row.picked .cs-bar i{ background:linear-gradient(90deg,#65a30d,#a3e635); }
+      .cs-row.picked .cs-pct{ color:#4d7c0f; }
+      .cs-pct{ flex:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; min-width:2.6em; text-align:right; }
+      .archetype-wrap{ margin-top:14px; }
+      .archetype-lbl{ display:block; font-weight:900; font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+      .archetype{
+        display:inline-block; margin-top:6px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800;
+        font-size:clamp(1.5rem,5vw,1.9rem); line-height:1.1; letter-spacing:-.01em;
+        background:linear-gradient(92deg,var(--pink),var(--purple)); -webkit-background-clip:text; background-clip:text; color:transparent;
+      }
+      .share-archetype{
+        text-align:center; margin-top:10px; font-weight:900; font-size:.82rem; letter-spacing:.14em;
+        text-transform:uppercase; color:var(--purple);
+      }
     </style>
   </head>
   <body>
@@ -517,6 +557,7 @@
               Leave the seat
             </button>
             <span class="play-role" id="play-role"></span>
+            <button class="sound-btn" id="sound-btn" type="button" aria-label="Mute sound">🔊</button>
           </div>
           <div class="progress-wrap">
             <div class="progress-lbl"><span id="progress-text"></span><span id="progress-pct"></span></div>
@@ -527,6 +568,11 @@
             <div class="tension-track"><div class="tension-fill" id="tension-fill" style="width:52%"></div></div>
             <span class="t-val" id="tension-val">Rising</span>
           </div>
+          <div class="timer-strip" id="timer-strip" aria-label="Decision timer">
+            <span class="t-label">⏱ Decide</span>
+            <div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+            <span class="timer-secs" id="timer-secs">15s</span>
+          </div>
           <div class="sit-card">
             <span class="sit-tag"><span class="pulse-dot"></span><span id="sit-tag-text">Happening now</span></span>
             <h2 id="sit-text"></h2>
@@ -535,6 +581,10 @@
             <div class="consequence" id="consequence">
               <span class="c-lbl">What happens next</span>
               <p id="consequence-text"></p>
+              <div class="choice-split" id="choice-split" hidden>
+                <div class="cs-head"><span id="cs-headline"></span><small id="cs-sub"></small></div>
+                <div id="cs-rows"></div>
+              </div>
               <button class="btn btn-lime" id="next-btn">Next decision
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </button>
@@ -556,6 +606,7 @@
               <div class="ring-score"><span class="num" id="res-score">0.0</span><span class="of">OUT OF 10</span></div>
             </div>
             <div><span class="grade-chip" id="res-grade"></span></div>
+            <div class="archetype-wrap"><span class="archetype-lbl">Your archetype</span><span class="archetype" id="res-archetype"></span></div>
             <h2 class="verdict" id="res-verdict"></h2>
             <p class="judgment" id="res-judgment"></p>
             <p class="streak-line" id="res-streak" hidden style="justify-content:center"></p>
@@ -581,6 +632,7 @@
             <button class="btn btn-ghost" id="another-btn">Try another seat</button>
             <button class="btn btn-ghost" id="challenge-btn">Challenge a friend</button>
             <button class="btn btn-ghost" id="replay-btn">Replay this seat</button>
+            <button class="btn btn-ghost" id="sound-btn-result" type="button">🔊 Sound on</button>
           </div>
         </div>
       </section>
@@ -605,6 +657,7 @@
                 <div class="of">Score out of 10</div>
               </div>
               <div class="share-grade"><span class="grade-chip" id="card-grade"></span></div>
+              <div class="share-archetype" id="card-archetype"></div>
               <div class="share-verdict" id="card-verdict"></div>
               <div class="share-calls">
                 <div class="call-box" id="card-best-box">
@@ -1076,6 +1129,7 @@
     var $ = function(id){ return document.getElementById(id); };
     function show(view){
       hideToast();
+      stopTimer();
       var views = ["view-home","view-play","view-result","view-share"];
       views.forEach(function(v){ $(v).classList.toggle("active", v === view); });
       if (view === "view-home") renderDailyCard();
@@ -1102,6 +1156,78 @@
       return out;
     }
     function tierOf(score){ return score >= 7.5 ? "high" : (score >= 5 ? "mid" : "low"); }
+
+    /* ---- verdict archetypes: sharp 2–3 word title per score band.
+       Two or more timeouts on a low run is its own archetype. ---- */
+    var ARCHETYPES = [
+      { min: 9.0, title: "Cold-Blooded Pragmatist" },
+      { min: 7.5, title: "Calculated Survivor" },
+      { min: 5.0, title: "Damage Controller" },
+      { min: 3.0, title: "PR Meltdown" },
+      { min: -1,  title: "Walking Headline" }
+    ];
+    function archetypeFor(score, timeouts){
+      if (timeouts >= 2 && score < 5) return "Deer in Headlights";
+      for (var i = 0; i < ARCHETYPES.length; i++) if (score >= ARCHETYPES[i].min) return ARCHETYPES[i].title;
+      return "Walking Headline";
+    }
+
+    /* ================= SOUND (Web Audio API, zero files) ================= */
+    /* Synthesized only — no audio assets. Everything is wrapped so a
+       missing or blocked AudioContext can never break the game. Mute
+       persists in localStorage ("hotseat-muted" = "1"). */
+    var SFX = (function(){
+      var ctx = null, muted = false;
+      try { muted = window.localStorage && localStorage.getItem("hotseat-muted") === "1"; } catch (e) {}
+      function ensure(){
+        if (ctx || muted) return ctx;
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        } catch (e) { ctx = null; }
+        return ctx;
+      }
+      function resume(){
+        var c = ensure();
+        if (c && c.state === "suspended"){ try { c.resume(); } catch (e) {} }
+      }
+      function tone(freq, dur, type, vol, when, slideTo){
+        if (muted) return;
+        var c = ensure(); if (!c) return;
+        try {
+          resume();
+          var t0 = c.currentTime + (when || 0);
+          var o = c.createOscillator(), g = c.createGain();
+          o.type = type || "sine";
+          o.frequency.setValueAtTime(freq, t0);
+          if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.connect(g); g.connect(c.destination);
+          o.start(t0); o.stop(t0 + dur + 0.05);
+        } catch (e) { /* audio must never break the game */ }
+      }
+      return {
+        get muted(){ return muted; },
+        unlock: function(){ resume(); },
+        tick: function(){ tone(1150, 0.05, "sine", 0.05); },
+        pulse: function(){ tone(140, 0.14, "sine", 0.12); },
+        thud: function(){ tone(190, 0.22, "sine", 0.22, 0, 55); },
+        sting: function(){
+          var notes = [523.25, 659.25, 783.99, 1046.5];
+          for (var i = 0; i < notes.length; i++) tone(notes[i], 0.9, "triangle", 0.07, i * 0.09);
+          tone(130.81, 1.0, "sine", 0.12, 0);
+        },
+        toggleMute: function(){
+          muted = !muted;
+          try { if (window.localStorage) localStorage.setItem("hotseat-muted", muted ? "1" : "0"); } catch (e) {}
+          if (!muted) resume();
+          return muted;
+        }
+      };
+    })();
 
     /* Content + scoring versions. Bump these when scenarios or scoring
        change; they travel in choice keys, challenge links and Daily
@@ -1416,6 +1542,105 @@
       }).catch(function(){ /* show nothing, never error */ });
     }
 
+    /* ================= DECISION TIMER (15s) ================= */
+    /* One 15-second bar per decision, deadline-based so background-tab
+       throttling can't cheat it. On expiry the lowest-scoring choice for
+       that decision is taken for the player — same events, same split. */
+    var TIMER_MS = 15000;
+    var timerId = null, timerDeadline = 0, timerLastSec = -1, timerLastHalf = -1;
+    function stopTimer(){
+      if (timerId !== null){ clearInterval(timerId); timerId = null; }
+      timerLastSec = -1; timerLastHalf = -1;
+    }
+    function renderTimerBar(remaining){
+      var fill = $("timer-fill"), secs = $("timer-secs"), strip = $("timer-strip");
+      if (!fill || !secs) return;
+      var pct = Math.max(0, Math.min(100, (remaining / TIMER_MS) * 100));
+      fill.style.width = pct + "%";
+      secs.textContent = Math.ceil(remaining / 1000) + "s";
+      if (strip) strip.classList.toggle("urgent", remaining <= 5000);
+    }
+    function startTimer(){
+      stopTimer();
+      timerDeadline = Date.now() + TIMER_MS;
+      renderTimerBar(TIMER_MS);
+      timerId = setInterval(function(){
+        var remaining = timerDeadline - Date.now();
+        if (remaining <= 0){
+          stopTimer();
+          renderTimerBar(0);
+          onTimerExpire();
+          return;
+        }
+        renderTimerBar(remaining);
+        var sec = Math.ceil(remaining / 1000);
+        if (sec <= 5){
+          var half = Math.floor(remaining / 500);
+          if (half !== timerLastHalf){ timerLastHalf = half; SFX.pulse(); }
+        } else if (sec !== timerLastSec){
+          timerLastSec = sec; SFX.tick();
+        }
+      }, 100);
+    }
+    function onTimerExpire(){
+      if (!state.scenario || $("consequence").classList.contains("show")) return;
+      var d = state.scenario.decisions[state.idx];
+      var worst = 0;
+      for (var i = 1; i < d.options.length; i++) if (d.options[i].pts < d.options[worst].pts) worst = i;
+      state.timeouts = (state.timeouts || 0) + 1;
+      chooseOption(worst, true);
+    }
+
+    /* ================= CHOICE SPLIT (after each pick) ================= */
+    /* Blended with a 20-virtual-vote-per-option seed so day-one splits
+       look natural and shift organically as real votes arrive. Seed-only
+       when the /totals fetch fails. Choice events are unchanged. */
+    var CROWD_SEED = 20;
+    var totalsCache = null, totalsPromise = null;
+    function blendSplit(realCounts, numOptions){
+      var total = 0, i;
+      for (i = 0; i < numOptions; i++) total += (realCounts[i] || 0);
+      var denom = total + CROWD_SEED * numOptions, out = [];
+      for (i = 0; i < numOptions; i++) out.push(Math.round(100 * ((realCounts[i] || 0) + CROWD_SEED) / denom));
+      return out;
+    }
+    function fetchTotalsCached(){
+      if (totalsCache) return Promise.resolve(totalsCache);
+      if (totalsPromise) return totalsPromise;
+      if (!window.fetch) return Promise.resolve(null);
+      totalsPromise = fetch(EVENTS_TOTALS_URL).then(function(res){ return res.json(); }).then(function(t){
+        totalsCache = (t && typeof t === "object") ? t : null;
+        return totalsCache;
+      }).catch(function(){ return null; });
+      return totalsPromise;
+    }
+    function choiceSplitCounts(stepIdx, numOptions){
+      var id = state.scenario.id, counts = [];
+      for (var o = 0; o < numOptions; o++){
+        var v = 0;
+        if (totalsCache) v = totalsCache["c" + (stepIdx + 1) + ":" + id + ":v" + CONTENT_VERSION + ":" + (o + 1)] || 0;
+        counts.push(v);
+      }
+      return counts;
+    }
+    function renderChoiceSplit(stepIdx, pickedIdx){
+      var box = $("choice-split");
+      if (!box || !state.scenario) return;
+      var d = state.scenario.decisions[stepIdx];
+      var shares = blendSplit(choiceSplitCounts(stepIdx, d.options.length), d.options.length);
+      var letters = ["A","B","C","D"];
+      var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
+      $("cs-headline").textContent = shares[pickedIdx] + "% picked this";
+      $("cs-sub").textContent = totalsCache ? "Live split — real votes + seed" : "Seeded split — updates as votes arrive";
+      $("cs-rows").innerHTML = d.options.map(function(o, i){
+        return '<div class="cs-row' + (i === pickedIdx ? " picked" : "") + '">' +
+          '<span class="cs-letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span>' +
+          '<span class="cs-bar"><i style="width:' + shares[i] + '%"></i></span>' +
+          '<span class="cs-pct">' + shares[i] + '%</span></div>';
+      }).join("");
+      box.hidden = false;
+    }
+
     /* ================= HOME ================= */
     function renderHome(){
       var grid = $("scenario-grid");
@@ -1446,6 +1671,9 @@
       if (runCount > 0) trackEvent("replay");
       runCount++;
       resetRunEvents();
+      stopTimer();
+      state.timeouts = 0;
+      totalsCache = null; totalsPromise = null; fetchTotalsCached();
       trackEvent("start:" + id);
       state.idx = 0; state.picks = []; state.result = null;
       state.daily = !!isDaily; state.streakAfter = null;
@@ -1483,6 +1711,7 @@
       var stakesEl = $("sit-stakes");
       if (stakesEl) stakesEl.innerHTML = '<span class="stake-pill pink">' + st[0] + '</span><span class="stake-pill purple">' + st[1] + '</span><span class="stake-pill">Choose like it costs you — because it does</span>';
       $("consequence").classList.remove("show");
+      var splitBox = $("choice-split"); if (splitBox) splitBox.hidden = true;
       var letters = ["A","B","C","D"];
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
       var optSubs = ["No take-backs. This goes public.", "Someone in the room pays for this.", "Fast — and it will be quoted back to you.", "Buys time. Time charges interest."];
@@ -1493,8 +1722,11 @@
       for (var j = 0; j < opts.length; j++){
         opts[j].addEventListener("click", function(){ chooseOption(parseInt(this.getAttribute("data-opt"), 10)); });
       }
+      startTimer();
     }
-    function chooseOption(i){
+    function chooseOption(i, isTimeout){
+      stopTimer();
+      SFX.unlock(); SFX.thud();
       var d = state.scenario.decisions[state.idx];
       var opt = d.options[i];
       state.picks.push({ decision: d, option: opt, optIndex: i });
@@ -1514,9 +1746,14 @@
       var total = state.scenario.decisions.length;
       $("progress-fill").style.width = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("progress-pct").textContent = Math.round(((state.idx + 1) / total) * 100) + "%";
-      $("consequence-text").textContent = opt.consequence;
+      $("consequence-text").textContent = isTimeout ? "Time ran out — you froze. " + opt.consequence : opt.consequence;
       $("next-btn").firstChild.textContent = (state.idx === total - 1) ? "See your verdict " : "Next decision ";
       $("consequence").classList.add("show");
+      state.splitStep = state.idx;
+      renderChoiceSplit(state.idx, i);
+      fetchTotalsCached().then(function(){
+        if (state.splitStep === state.idx && $("consequence").classList.contains("show")) renderChoiceSplit(state.idx, i);
+      });
       setTimeout(function(){ $("consequence").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
     }
     function nextDecision(){
@@ -1547,7 +1784,7 @@
         if (state.picks[i].option.pts > bestPick.option.pts) bestPick = state.picks[i];
         if (state.picks[i].option.pts < worstPick.option.pts) worstPick = state.picks[i];
       }
-      state.result = { score: score, tier: tier, trait: dom, verdict: v.title, judgment: v.line, grade: GRADE[tier], bestPick: bestPick, worstPick: worstPick };
+      state.result = { score: score, tier: tier, trait: dom, verdict: v.title, judgment: v.line, grade: GRADE[tier], bestPick: bestPick, worstPick: worstPick, archetype: archetypeFor(score, state.timeouts || 0) };
     }
     function ptsColor(p){ return p >= 7 ? "#65a30d" : (p >= 4 ? "#d97706" : "#e11d48"); }
     function renderResult(){
@@ -1558,6 +1795,8 @@
       $("res-judgment").textContent = r.judgment;
       var g = $("res-grade");
       g.textContent = r.grade.label; g.style.background = r.grade.bg; g.style.color = r.grade.color;
+      var archEl = $("res-archetype");
+      if (archEl) archEl.textContent = r.archetype;
       /* Only the 3 most defining calls — best, worst, and the swing call */
       var sorted = state.picks.slice().sort(function(a,b){ return b.option.pts - a.option.pts; });
       var keyPicks = [];
@@ -1603,6 +1842,7 @@
           requestAnimationFrame(step);
         });
       });
+      SFX.sting();
     }
 
     /* ================= SHARE ================= */
@@ -1616,6 +1856,8 @@
       num.style.textShadow = "0 0 34px " + r.grade.accent + "55";
       var g = $("card-grade");
       g.textContent = r.grade.label; g.style.background = r.grade.bg; g.style.color = r.grade.color;
+      var ca = $("card-archetype");
+      if (ca) ca.textContent = "★ " + r.archetype + " ★";
       $("card-verdict").textContent = r.verdict;
       $("card-best").textContent = r.bestPick.option.text;
       $("card-best-box").style.background = "#f7fee7";
@@ -1629,6 +1871,7 @@
       var r = state.result, s = state.scenario;
       return "HotSeat — " + s.role + " (" + s.title + ")\n" +
         "My score: " + r.score.toFixed(1) + "/10 — " + r.grade.label + "\n" +
+        "Archetype: " + r.archetype + "\n" +
         "Verdict: " + r.verdict + "\n" +
         "Best call: " + r.bestPick.option.text + "\n" +
         "Costliest call: " + r.worstPick.option.text + "\n" +
@@ -1738,11 +1981,15 @@
       ctx.fillStyle = r.grade.bg; ctx.fill();
       ctx.fillStyle = r.grade.color;
       ctx.fillText(gTxt, cx, 728);
+      /* archetype — badge line under the grade pill */
+      ctx.fillStyle = "#7c3aed";
+      ctx.font = "900 34px Nunito, sans-serif";
+      ctx.fillText("★ " + r.archetype.toUpperCase() + " ★", cx, 800);
       /* verdict */
       ctx.fillStyle = "#241d3a";
       ctx.font = "800 60px 'Bricolage Grotesque', Nunito, sans-serif";
-      var vLines = wrapText(ctx, r.verdict, cx, 830, W - 360, 70, 3);
-      var y = 830 + vLines * 70 + 20;
+      var vLines = wrapText(ctx, r.verdict, cx, 852, W - 360, 70, 3);
+      var y = 852 + vLines * 70 + 20;
       /* best / worst boxes — right edge at 916, inside the safe zone */
       function callBox(yTop, bg, tagColor, tag, text){
         roundRect(ctx, 116, yTop, W - 280, 168, 34);
@@ -1842,6 +2089,23 @@
     });
     $("challenge-link-field").addEventListener("click", function(){ this.select(); });
     $("save-img-btn").addEventListener("click", saveCardImage);
+
+    /* ---- sound toggle (header + result screen, synced) ---- */
+    function syncSoundButtons(){
+      var label = SFX.muted ? "🔇" : "🔊";
+      var b1 = $("sound-btn"), b2 = $("sound-btn-result");
+      if (b1){ b1.textContent = label; b1.setAttribute("aria-label", SFX.muted ? "Unmute sound" : "Mute sound"); }
+      if (b2) b2.textContent = label + (SFX.muted ? " Sound off" : " Sound on");
+    }
+    function toggleSound(){
+      SFX.toggleMute();
+      syncSoundButtons();
+      toast(SFX.muted ? "Sound off" : "Sound on");
+    }
+    $("sound-btn").addEventListener("click", toggleSound);
+    $("sound-btn-result").addEventListener("click", toggleSound);
+    document.addEventListener("pointerdown", function(){ SFX.unlock(); }, { passive: true });
+    syncSoundButtons();
 
     /* ---- install prompt (PWA) — shows only when the browser offers it ---- */
     var deferredInstall = null;
