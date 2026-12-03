@@ -4,8 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#7c3aed" />
     <title>HotSeat — You think you'd do better. Prove it.</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hotseatplay.com/" />
+    <meta property="og:title" content="HotSeat — You think you'd do better. Prove it." />
+    <meta property="og:description" content="Pick a seat — Startup CEO, Prime Minister, King, Football Manager, Airline CEO, Head Chef. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta property="og:image" content="https://hotseatplay.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HotSeat — You think you'd do better. Prove it." />
+    <meta name="twitter:description" content="Pick a seat — Startup CEO, Prime Minister, King, Football Manager, Airline CEO, Head Chef. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta name="twitter:image" content="https://hotseatplay.com/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
@@ -392,12 +406,13 @@
             The decision test
           </span>
           <h1>Everyone thinks they&rsquo;d do better. <span class="prove">Prove&nbsp;it.</span></h1>
-          <p class="sub">HotSeat drops you into the chair of a CEO in crisis, a Prime Minister on day one, a king on the edge of war. Four to six brutal calls, no pause button — then we score you, judge you, and hand you the card to prove it.</p>
+          <p class="sub">HotSeat drops you into the chair of a CEO in crisis, a Prime Minister on day one, a king on the edge of war — or a manager in a cup final, an airline boss after a crash, a chef on the night it all counts. Four to six brutal calls, no pause button — then we score you, judge you, and hand you the card to prove it.</p>
           <div class="cta-row">
             <button class="btn btn-primary" id="cta-start">Take the seat
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
             <button class="btn btn-ghost" id="cta-random">Surprise me</button>
+            <button class="btn btn-ghost" id="install-btn" hidden>Install the app</button>
           </div>
           <p class="proof"><strong>12,847</strong> decisions made this week &middot; <strong>3,214</strong> verdicts shared &middot; average score <strong>5.9</strong></p>
           <div class="chips" id="role-chips"></div>
@@ -407,7 +422,7 @@
           <div>
             <div class="n" style="color:var(--pink)">01</div>
             <h3>Pick a seat</h3>
-            <p>CEO, Prime Minister, King, Founder, Hospital CEO. Every chair comes with a crisis already in progress.</p>
+            <p>CEO, Prime Minister, King, Founder, Hospital CEO, Football Manager, Airline CEO, Head Chef. Every chair comes with a crisis already in progress.</p>
           </div>
           <div>
             <div class="n" style="color:var(--purple)">02</div>
@@ -615,7 +630,10 @@
       crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8z"/><path d="M5 21h14"/></svg>',
       rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 2 4.5 5.6 4.5 9.5l-4.5 4.5L7.5 12C7.5 8.1 9 4.5 12 2.5z"/><circle cx="12" cy="9" r="1.8"/><path d="M7.5 12c-1.8.6-3 2.4-3.2 5l3.2-.5M16.5 12c1.8.6 3 2.4 3.2 5l-3.2-.5M10 19.5c.5 1 1.2 1.7 2 2 .8-.3 1.5-1 2-2"/></svg>',
       pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>',
-      flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-4 5.5-4 9a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1-3.5-1.2 1-2 1.6-2.5 1C13.8 6.7 14 4 12 2zm0 20.5A6.5 6.5 0 0 1 5.5 14c0-4 4.5-5.6 4.5-10 3.5 2 3 4.6 3.5 6.5.3-.3 1.3-1.2 2-2.5 1 1.4 2.5 3.4 2.5 6A6.5 6.5 0 0 1 12 22.5z" transform="scale(.92) translate(1 0)"/></svg>'
+      flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-4 5.5-4 9a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1-3.5-1.2 1-2 1.6-2.5 1C13.8 6.7 14 4 12 2zm0 20.5A6.5 6.5 0 0 1 5.5 14c0-4 4.5-5.6 4.5-10 3.5 2 3 4.6 3.5 6.5.3-.3 1.3-1.2 2-2.5 1 1.4 2.5 3.4 2.5 6A6.5 6.5 0 0 1 12 22.5z" transform="scale(.92) translate(1 0)"/></svg>',
+      ball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 15 9.6 14 13.2 10 13.2 9 9.6z"/><path d="M12 3v4.5M15 9.6l3.9-1M14 13.2l2.4 3.4M10 13.2l-2.4 3.4M9 9.6L5.1 8.6"/></svg>',
+      plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5c1.5-1.5 1.5-3.6.5-4.6-1-1-3.1-1-4.6.5L12 7 3.8 5.2c-.7-.2-1.4.3-1.4 1 0 .3.1.6.4.8L9 12l-2 8.2c-.2.8.6 1.4 1.3 1L12 19l3.7 2.2c.7.4 1.5-.2 1.3-1z"/></svg>',
+      chef: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.5h16"/><path d="M5.5 17.5a6.5 6.5 0 0 1 13 0"/><path d="M12 11V8.5"/><circle cx="12" cy="7" r="1.1"/></svg>'
     };
 
     var SCENARIOS = [
@@ -813,6 +831,120 @@
               { text: "Report it straight: “Recovering, not resolved” — with the staffing plan", pts: 9, trait: "honest", signal: "Told the truth at the exact moment spin was easiest", consequence: "Two donors call to increase their gifts, citing the report. The nurses' union shares it. Honesty, compounded." },
               { text: "Declare victory. Morale and donors need the win", pts: 4, trait: "political", signal: "Announced the ending before it happened", consequence: "The celebration photo runs the same week Ward 6 closes again. “Over” is a word you only get to spend once." },
               { text: "Delay the report until it's fully over", pts: 3, trait: "cautious", signal: "Waited for a perfect truth that never ships", consequence: "The delay itself becomes the story. In the absence of your numbers, everyone supplies their own." }
+            ]}
+        ]
+      },
+      {
+        id: "manager", role: "Football Manager", title: "The Cup Final",
+        desc: "Cup final. 0–0 at half-time, your star striker is limping, the board is watching from the directors' box, and 60,000 fans are singing your name — for now.",
+        pressure: 5, minutes: 5, icon: "ball",
+        grad: "linear-gradient(135deg,#65a30d,#0284c7)", color: "#4d7c0f", chipBg: "#ecfccb", chipColor: "#4d7c0f",
+        decisions: [
+          { tag: "Half-time — the dressing room", situation: "0–0 at half-time. Your star striker is limping after a bad tackle, the physio gives you a look that says “ten minutes, maybe.” The board is in the directors' box. The crowd is still singing.",
+            options: [
+              { text: "Keep him on. A limping striker still bends a defence out of shape", pts: 7, trait: "bold", signal: "Backed your best player when it mattered", consequence: "He stays on, dragging two defenders with him everywhere. Your winger scores in the space he creates. The limp is still there. So is the lead." },
+              { text: "Hook him. Bring on the 19-year-old from the academy", pts: 8, trait: "bold", signal: "Trusted the kid over the name", consequence: "The teenager misses a sitter in the 58th minute, then scores the winner in the 89th. The board forgets his name was ever a risk." },
+              { text: "Tell him to play through it and say nothing to the press", pts: 3, trait: "cautious", signal: "Hid an injury from everyone, including your own bench", consequence: "He lasts twelve minutes, then goes down clutching his knee. Now you're a man down and a striker down, and the physio won't look at you." }
+            ]},
+          { tag: "58th minute — the red card", situation: "Your captain gets a second yellow for a tackle that was, honestly, worth it. You're down to ten men with half an hour left. The away end is going wild.",
+            options: [
+              { text: "Drop deep. Park the bus and take the draw to penalties", pts: 6, trait: "cautious", signal: "Played the numbers, not the noise", consequence: "Thirty minutes of backs-to-the-wall defending. Your keeper makes the save of his life. Penalties it is — and your keeper is feeling like a wall." },
+              { text: "Keep attacking with ten. They won't expect it", pts: 8, trait: "bold", signal: "Refused to let a red card rewrite your team", consequence: "They push everyone forward expecting you to crumble. Your striker breaks away twice. One of them goes in. The away end goes silent." },
+              { text: "Blame the referee on camera at the next break", pts: 2, trait: "political", signal: "Made the story about the official", consequence: "The clip does numbers. So does the fine. And your players spend the next half-hour thinking about the referee instead of the game." }
+            ]},
+          { tag: "72nd minute — the penalty", situation: "Penalty for you. Your usual taker is the limping striker — the one you kept on. The teenager who scored is begging for the ball. Sixty thousand people are holding their breath.",
+            options: [
+              { text: "Give it to the striker. It's his job, limp or not", pts: 5, trait: "honest", signal: "Kept faith with the senior man", consequence: "He buries it, bottom corner, then goes straight down and has to come off. One goal, one substitution, and a legend that grows every retelling." },
+              { text: "Give it to the teenager. He's the hot hand", pts: 8, trait: "bold", signal: "Rewarded form over hierarchy", consequence: "He scores. Then he runs to the striker on the bench and points at him. The whole stadium learns his name at once." },
+              { text: "Let them argue it out on the spot", pts: 2, trait: "cautious", signal: "Outsourced the biggest call of the night", consequence: "They argue for forty seconds. The referee books them both for time-wasting. The penalty goes in anyway, and nobody remembers who took it — they remember the argument." }
+            ]},
+          { tag: "88th minute — the equaliser", situation: "They score. 1–1. Two minutes left plus stoppage. Your players are looking at you for the first time all night. The board is already on its feet.",
+            options: [
+              { text: "Throw everyone forward. Win it or lose it trying", pts: 7, trait: "bold", signal: "Chose the win over the draw", consequence: "Your centre-back is in their box for the corner. It drops to him. He scores. The bench empties. The board is hugging strangers." },
+              { text: "Hold the draw. Trust the penalties and your keeper", pts: 6, trait: "cautious", signal: "Trusted the shootout you prepared for", consequence: "Penalties. Your keeper saves two. Your players score five out of five. It was the plan all along, and the plan had a keeper in it." },
+              { text: "Make a defensive substitution. Don't lose it now", pts: 3, trait: "cautious", signal: "Played not to lose, with two minutes left", consequence: "You see out the draw. The shootout goes to sudden death. Your fifth taker — the one you brought on to defend — misses." }
+            ]},
+          { tag: "Full time — the interview", situation: "You won. The cup is yours. The first question, live, in front of the cameras: “Your striker played injured. Was that fair on him?”",
+            options: [
+              { text: "“He wanted to stay on. I trusted him. That's the job.”", pts: 8, trait: "honest", signal: "Owned the call, gave the player the credit", consequence: "The striker hears it in the dressing room and tells the press: “He'd have done the same for any of us.” The story becomes the team, not the risk." },
+              { text: "“Ask the physio.”", pts: 3, trait: "political", signal: "Handed the question to someone else", consequence: "The physio, live on air, says he advised you to take him off. The cup photo runs next to that quote for a week." },
+              { text: "“We win together, we decide together.”", pts: 6, trait: "political", signal: "Shared the glory, blurred the call", consequence: "Nobody can pin the decision on anyone, which is exactly the problem. The question follows you to the next press conference." }
+            ]}
+        ]
+      },
+      {
+        id: "airline", role: "Airline CEO", title: "The Crash",
+        desc: "One of your planes is down. 180 souls on board, families waiting at the gate, investigators on their way, and every camera in the country pointed at you.",
+        pressure: 5, minutes: 5, icon: "plane",
+        grad: "linear-gradient(135deg,#0284c7,#7c3aed)", color: "#0369a1", chipBg: "#e0f2fe", chipColor: "#0369a1",
+        decisions: [
+          { tag: "Hour 1 — the call", situation: "2:14 AM. Your operations chief calls: Flight 214 is down in a field outside the city. 180 people on board. No confirmed survivors yet. The first news alert is already on your phone.",
+            options: [
+              { text: "Ground the whole fleet of that aircraft type — now, before anyone asks", pts: 9, trait: "bold", signal: "Put safety ahead of the schedule and the share price", consequence: "Forty flights cancelled by dawn. The markets punish you. The regulator calls it “the decision that made everything after it possible.”" },
+              { text: "Wait for the facts before grounding anything", pts: 3, trait: "cautious", signal: "Wanted certainty while the families waited for an answer", consequence: "By noon, the regulator grounds the fleet for you. The headline writes itself: “Airline waited to be told.”" },
+              { text: "Issue a statement: “Our thoughts are with those affected”", pts: 4, trait: "political", signal: "Led with a press release, not a decision", consequence: "The statement is perfect and empty. The families at the airport read it on the departure board, under the word DELAYED." }
+            ]},
+          { tag: "Hour 4 — the families", situation: "The families are gathering at the airport. No passenger list has been released. Your comms team wants to wait until “every family has been contacted.” That will take hours.",
+            options: [
+              { text: "Open the family centre yourself. Be there when they arrive", pts: 9, trait: "honest", signal: "Showed up in person for the worst part", consequence: "You spend the morning with people whose worst day is happening. There are no good words. Being there is the only thing that counts, and it counts for a lot." },
+              { text: "Release the list now — the families deserve to know first, from you", pts: 7, trait: "bold", signal: "Chose the families over the process", consequence: "Some learn from a list instead of a voice. It is brutal. It is also honest, and the families' association later says the wait would have been worse." },
+              { text: "Keep waiting. No list until every call is made", pts: 4, trait: "cautious", signal: "Protected the process while the room filled up", consequence: "By the time the list is ready, the names have already spread through group chats and rumour. Your careful version arrives last." }
+            ]},
+          { tag: "Day 1 — the cause", situation: "Early data points to a maintenance part — one your own engineers flagged in an internal memo six months ago. The memo is real. The investigators will find it.",
+            options: [
+              { text: "Hand the memo to the investigators yourself, today", pts: 9, trait: "honest", signal: "Gave them the worst document before they asked", consequence: "It is the hardest email you will ever send. It is also the reason the investigation trusts you — and the reason your engineers keep talking to you." },
+              { text: "Wait for the investigators to ask about maintenance", pts: 3, trait: "cautious", signal: "Let the investigation find what you already knew", consequence: "They find it on day six, in a leak, with your name on the distribution list. The story stops being about the plane." },
+              { text: "Blame the part supplier publicly", pts: 2, trait: "ruthless", signal: "Pointed at the supplier while holding the memo", consequence: "The supplier produces your own purchase orders — and the memo, which they also received. Your statement lasts four hours." }
+            ]},
+          { tag: "Day 3 — the offer", situation: "A law firm is signing up families for a class action. Your lawyers want you to stop saying “sorry” — it admits liability. The families' spokesperson asks for one thing: a real apology, in person.",
+            options: [
+              { text: "Apologize in person to the families — no lawyers in the room", pts: 8, trait: "honest", signal: "Said sorry like a person, not a company", consequence: "It is the worst afternoon of your life and the only right one. Several families later say it was the only moment that felt human." },
+              { text: "A scripted apology, read by a spokesperson", pts: 4, trait: "political", signal: "Apologised by press release", consequence: "The words are right and the room is empty. The families' spokesperson calls it “a statement wearing a suit.”" },
+              { text: "Say nothing until the legal picture is clear", pts: 2, trait: "cautious", signal: "Let the lawyers do the talking", consequence: "The lawyers win the quarter. The families remember the silence longer than any verdict." }
+            ]},
+          { tag: "Month 3 — the return", situation: "The fleet is cleared to fly again. The board wants a big relaunch campaign: “Back in the air.” Your pilots' union wants a public safety overhaul first, in writing, before anyone flies.",
+            options: [
+              { text: "Publish the full safety overhaul. Then relaunch, slowly", pts: 9, trait: "bold", signal: "Earned the right to fly again before claiming it", consequence: "The campaign is quiet and the overhaul is loud. Bookings return slower — and they stay returned. Trust, rebuilt the slow way, is the only kind that holds." },
+              { text: "Launch the campaign now. Confidence is the product", pts: 3, trait: "political", signal: "Advertised your way back into the sky", consequence: "The ads run for a week. Then a whistleblower's interview runs for a month. Confidence, it turns out, is not a product." },
+              { text: "Delay the relaunch until the investigation closes", pts: 5, trait: "cautious", signal: "Waited for permission nobody was going to give", consequence: "The investigation takes fourteen months. Your airline flies half-empty for a year, waiting for a verdict that was never going to be a launch date." }
+            ]}
+        ]
+      },
+      {
+        id: "chef", role: "Head Chef", title: "Michelin Night",
+        desc: "Tonight the Michelin inspector is in the dining room. Your sous-chef just walked out, the fish delivery never came, and table 12 is a food critic with a deadline.",
+        pressure: 4, minutes: 4, icon: "chef",
+        grad: "linear-gradient(135deg,#e11d48,#f59e0b)", color: "#be123c", chipBg: "#ffe4e6", chipColor: "#be123c",
+        decisions: [
+          { tag: "5:40 PM — the walkout", situation: "Your sous-chef walks out mid-prep, forty minutes before service: “I'm done being yelled at.” The inspector is already booked at table 7. Twelve covers are on the board.",
+            options: [
+              { text: "Let him go. Reassign the stations and cook the pass yourself", pts: 8, trait: "bold", signal: "Absorbed the crisis instead of passing it on", consequence: "You run the pass and the grill at once. Service is ten minutes late. The food is flawless, and the kitchen watches their chef carry the night." },
+              { text: "Beg him to stay. Promise whatever it takes", pts: 4, trait: "political", signal: "Bought one night with a promise you can't keep", consequence: "He stays, furious, and slow. The kitchen works around him. Tomorrow you'll owe him a conversation you already know how it ends." },
+              { text: "Yell louder. Someone has to fear the pass", pts: 2, trait: "ruthless", signal: "Answered a walkout with volume", consequence: "Nobody walks out. Nobody speaks either. The food goes out on time and tastes like a kitchen holding its breath." }
+            ]},
+          { tag: "6:15 PM — the fish", situation: "The fish delivery never came. Your signature dish is the sea bass. The supplier's phone goes to voicemail. Table 7 — the inspector — has already ordered it.",
+            options: [
+              { text: "Rewrite the menu on the spot. Bass becomes the duck — your second-best dish, done perfectly", pts: 8, trait: "honest", signal: "Changed the menu instead of faking the dish", consequence: "The inspector never knows the bass existed. The duck is the best thing you've cooked all year. Sometimes the accident is the dish." },
+              { text: "Serve frozen bass from the backup freezer and say nothing", pts: 2, trait: "ruthless", signal: "Served a backup and called it the signature", consequence: "It goes out. It comes back half-eaten, with a note: “Was this frozen?” The inspector writes it down. Inspectors always write it down." },
+              { text: "Tell the table the truth: no bass tonight, here's the duck, on the house", pts: 7, trait: "honest", signal: "Told the room the truth before the room found out", consequence: "Table 7 is disappointed for thirty seconds, then delighted by the duck. Honesty, plated first, is hard to send back." }
+            ]},
+          { tag: "7:30 PM — the allergy", situation: "A server rushes in: table 12 has a severe nut allergy — and the amuse-bouche already went out with hazelnut oil. The guest hasn't eaten it yet. Probably.",
+            options: [
+              { text: "Stop the table immediately. Pull the plate, remake everything, own it to their face", pts: 9, trait: "honest", signal: "Chose the guest's safety over the night's flow", consequence: "Service stalls for six minutes. The guest thanks you — and tells the table next to them. The inspector hears every word of it." },
+              { text: "Quietly swap the plate and say nothing", pts: 3, trait: "cautious", signal: "Fixed it in silence and hoped nobody noticed", consequence: "It works, technically. But the server who saw it tells the story in the kitchen for a month. Silence is a debt too." },
+              { text: "Keep serving — the oil was minimal, they'll be fine", pts: 1, trait: "ruthless", signal: "Gambled a guest's health on a guess", consequence: "They're not fine. The night ends in an ambulance, a review, and a question from the inspector you will never forget." }
+            ]},
+          { tag: "8:45 PM — the critic", situation: "Table 12 is a food critic with a deadline — and they just sent back the main course. “Underseasoned.” The inspector at table 7 saw the plate come back.",
+            options: [
+              { text: "Remake it yourself, taste it, send it out personally", pts: 8, trait: "bold", signal: "Fixed it with your own hands and your own name", consequence: "You carry it out yourself. The critic nods. The inspector watches a chef who doesn't hide behind the pass." },
+              { text: "Send the same dish back with a garnish. They won't know", pts: 2, trait: "political", signal: "Dressed up the same plate and hoped", consequence: "They know. The review opens with it. “The garnish was new. The seasoning was not.”" },
+              { text: "Comp the table and move on", pts: 4, trait: "cautious", signal: "Paid for the problem instead of fixing it", consequence: "The bill disappears. So does the critic's interest in the rest of the meal. Free food is not a review." }
+            ]},
+          { tag: "11:00 PM — the verdict", situation: "Service is over. The inspector leaves without a word — they never speak. Your team is waiting in the kitchen, exhausted, looking at you. The night is yours to close.",
+            options: [
+              { text: "“We held the line. Every plate, every guest. I'm proud of this kitchen.”", pts: 9, trait: "honest", signal: "Closed the night by naming what the team did", consequence: "They cheer — quietly, because they're shattered. Whatever the inspector decides, this kitchen knows what it did tonight." },
+              { text: "“If we lose the star, it's on the walkout, not us.”", pts: 3, trait: "political", signal: "Blamed the night on the one who left", consequence: "Half the kitchen nods. The other half remembers who was yelling at the pass when he left." },
+              { text: "Say nothing. Go home. Check the guide in the morning", pts: 4, trait: "cautious", signal: "Left the team to read your silence", consequence: "They clean in silence. The night's story gets written without you — by whoever talks first." }
             ]}
         ]
       }
@@ -1202,7 +1334,29 @@
     $("copy-btn").addEventListener("click", copyVerdict);
     $("save-img-btn").addEventListener("click", saveCardImage);
 
+    /* ---- install prompt (PWA) — shows only when the browser offers it ---- */
+    var deferredInstall = null;
+    var installBtn = $("install-btn");
+    window.addEventListener("beforeinstallprompt", function(e){
+      e.preventDefault();
+      deferredInstall = e;
+      installBtn.hidden = false;
+    });
+    installBtn.addEventListener("click", function(){
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function(){
+        deferredInstall = null;
+        installBtn.hidden = true;
+      });
+    });
+    window.addEventListener("appinstalled", function(){
+      deferredInstall = null;
+      installBtn.hidden = true;
+    });
+
     renderHome();
     </script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1db9e392c4bd497394d6cfa6bdef6133"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
 </html>
