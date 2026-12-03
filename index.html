@@ -191,6 +191,38 @@
       .foot-note{ text-align:center; color:var(--muted); font-weight:700; margin-top:52px; font-size:.9rem; line-height:1.7; }
       .foot-note a{ color:var(--purple); font-weight:900; text-decoration:underline; text-underline-offset:2px; }
 
+      /* ---------- daily + challenge + splits (Phase 1) ---------- */
+      [hidden]{ display:none !important; }
+      .challenge-banner{
+        margin:26px auto 0; max-width:820px; background:linear-gradient(92deg,#7c3aed,#ff3d8a);
+        border-radius:var(--radius); box-shadow:var(--shadow-pop); padding:20px 24px;
+        display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; color:#fff;
+      }
+      .challenge-banner p{ margin:0; font-weight:900; font-size:1.1rem; line-height:1.35; flex:1 1 300px; }
+      .challenge-banner .btn{ background:#fff; color:var(--purple); box-shadow:none; }
+      .daily-card{
+        margin:44px auto 0; max-width:820px; background:#fff; border-radius:var(--radius);
+        box-shadow:var(--shadow-pop); border:2px solid #fff; padding:24px 26px;
+        display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between;
+        position:relative; overflow:hidden;
+      }
+      .daily-card::before{ content:""; position:absolute; inset:0 0 auto 0; height:6px; background:linear-gradient(90deg,var(--pink),var(--purple),var(--sky)); }
+      .daily-info{ flex:1 1 320px; }
+      .daily-pill{ display:inline-flex; align-items:center; gap:7px; font-weight:900; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#b45309; background:#fef3c7; border-radius:999px; padding:6px 13px; }
+      .daily-card h3{ margin:10px 0 4px; font-size:1.35rem; font-weight:800; line-height:1.2; }
+      .daily-card p{ margin:0; color:var(--ink-soft); font-weight:600; line-height:1.5; font-size:.97rem; }
+      .streak-line{ margin-top:10px; font-weight:900; color:var(--ink); font-size:1rem; display:inline-flex; align-items:center; gap:7px; }
+      .split-wrap{ margin-top:26px; text-align:left; }
+      .split-wrap h3{ font-size:1rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 12px; color:var(--muted); font-family:"Nunito",sans-serif; font-weight:900; }
+      .split-row{ display:flex; gap:13px; padding:13px 0; border-top:2px dashed var(--line); align-items:flex-start; font-weight:800; line-height:1.4; }
+      .split-row small{ display:block; color:var(--muted); font-weight:700; font-size:.85rem; margin-top:2px; }
+      .split-row .pct{ margin-left:auto; flex:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.15rem; color:var(--purple); }
+      .daily-count{ margin-top:8px; font-weight:800; color:var(--purple); font-size:.92rem; }
+      .daily-done{ display:block; margin-top:8px; font-weight:800; color:var(--muted); font-size:.92rem; }
+      .challenge-banner .challenge-copy{ flex:1 1 300px; }
+      .challenge-banner .challenge-copy p{ margin:0; font-weight:900; font-size:1.1rem; line-height:1.35; }
+      .challenge-old{ font-size:.85rem !important; font-weight:700 !important; opacity:.9; margin-top:6px !important; }
+
       /* ---------- play view ---------- */
       .play-shell{ max-width:720px; margin:0 auto; padding-top:26px; }
       .play-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -422,6 +454,14 @@
           <div class="chips" id="role-chips"></div>
         </div>
 
+        <div class="challenge-banner" id="challenge-banner" hidden>
+          <div class="challenge-copy">
+            <p id="challenge-text"></p>
+            <p class="challenge-old" id="challenge-old" hidden>This challenge is from an older version — play anyway.</p>
+          </div>
+          <button class="btn" id="challenge-play">Take the seat</button>
+        </div>
+
         <div class="how">
           <div>
             <div class="n" style="color:var(--pink)">01</div>
@@ -438,6 +478,18 @@
             <h3>Get judged</h3>
             <p>A score out of 10, a verdict with teeth, and a 9:16 card built for TikTok and Instagram.</p>
           </div>
+        </div>
+
+        <div class="daily-card" id="daily-card">
+          <div class="daily-info">
+            <span class="daily-pill">🔥 Daily HotSeat — <span id="daily-date"></span></span>
+            <h3 id="daily-title"></h3>
+            <p id="daily-desc"></p>
+            <p class="daily-count" id="daily-count"></p>
+            <span class="daily-done" id="daily-done" hidden></span>
+            <span class="streak-line" id="daily-streak" hidden>🔥 <span id="daily-streak-text"></span></span>
+          </div>
+          <button class="btn btn-primary" id="daily-play">Play today's seat</button>
         </div>
 
         <div class="section-head">
@@ -499,9 +551,19 @@
             <div><span class="grade-chip" id="res-grade"></span></div>
             <h2 class="verdict" id="res-verdict"></h2>
             <p class="judgment" id="res-judgment"></p>
+            <p class="streak-line" id="res-streak" hidden style="justify-content:center"></p>
             <div class="breakdown">
               <h3>The 3 calls that defined you</h3>
               <div id="res-breakdown"></div>
+            </div>
+            <div class="split-wrap" id="split-wrap" hidden>
+              <h3>How you stacked up</h3>
+              <div id="res-splits"></div>
+            </div>
+            <div class="split-wrap" id="challenge-compare" hidden>
+              <h3>Against the challenge</h3>
+              <p id="compare-summary" style="font-weight:900;margin:0 0 4px"></p>
+              <div id="res-compare"></div>
             </div>
           </div>
           <div class="result-actions">
@@ -510,6 +572,7 @@
               Share your verdict
             </button>
             <button class="btn btn-ghost" id="another-btn">Try another seat</button>
+            <button class="btn btn-ghost" id="challenge-btn">Challenge a friend</button>
             <button class="btn btn-ghost" id="replay-btn">Replay this seat</button>
           </div>
         </div>
@@ -999,6 +1062,7 @@
     function show(view){
       var views = ["view-home","view-play","view-result","view-share"];
       views.forEach(function(v){ $(v).classList.toggle("active", v === view); });
+      if (view === "view-home") renderDailyCard();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     var toastTimer = null;
@@ -1017,15 +1081,27 @@
     }
     function tierOf(score){ return score >= 7.5 ? "high" : (score >= 5 ? "mid" : "low"); }
 
+    /* Content + scoring versions. Bump these when scenarios or scoring
+       change; they travel in choice keys, challenge links and Daily
+       records so old data never mixes with new. */
+    var CONTENT_VERSION = 1;
+    var SCORING_VERSION = 1;
+
     /* ================= FUNNEL EVENTS (Phase 0) ================= */
     /* Anonymous counts only: no cookies, no personal data, no IPs, no session id.
-       Fire-and-forget — every failure is swallowed so the game never notices. */
+       Fire-and-forget — every failure is swallowed so the game never notices.
+       If any event POST fails or comes back non-OK, stop sending for the
+       rest of the session so a broken counter can't spam requests. */
     var EVENTS_URL = "https://hotseat-events.sagarjungkhadka.workers.dev/count";
+    var eventsDead = false;
     function trackEvent(key){
+      if (eventsDead) return;
       try {
         var body = JSON.stringify({ key: key });
         if (window.fetch){
-          fetch(EVENTS_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true }).catch(function(){});
+          fetch(EVENTS_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true }).then(function(res){
+            if (!res || !res.ok) eventsDead = true;
+          }).catch(function(){ eventsDead = true; });
         } else if (navigator.sendBeacon){
           try { navigator.sendBeacon(EVENTS_URL, body); } catch (e) { /* swallowed */ }
         }
@@ -1033,7 +1109,289 @@
     }
     var runCount = 0; /* page-session run counter: any start after the first is a replay */
     function resetRunEvents(){
-      state.ev = { d: {}, complete: false, shareTap: false, shareOk: false };
+      state.ev = { d: {}, c: {}, complete: false, shareTap: false, shareOk: false };
+    }
+
+    /* ---- choice events: first run of each scenario, per device ----
+       "hotseat-counted" holds the scenario ids whose choice events have
+       already been sent. Replays never re-fire them. If storage is
+       unavailable, fire anyway. Funnel events still fire every run. */
+    var COUNTED_KEY = "hotseat-counted";
+    function readCounted(){
+      try {
+        var raw = window.localStorage && localStorage.getItem(COUNTED_KEY);
+        if (!raw) return [];
+        var v = JSON.parse(raw);
+        return (v && v instanceof Array) ? v : [];
+      } catch (e) { return null; } /* null = storage unreadable: fire anyway */
+    }
+    function shouldCountChoices(id){
+      var list = readCounted();
+      if (list === null) return true;
+      return list.indexOf(id) === -1;
+    }
+    function markCounted(id){
+      try {
+        var list = readCounted() || [];
+        if (list.indexOf(id) === -1){
+          list.push(id);
+          if (window.localStorage) localStorage.setItem(COUNTED_KEY, JSON.stringify(list));
+        }
+      } catch (e) { /* never break the game */ }
+    }
+
+    /* ================= DAILY HOTSEAT (Phase 1) ================= */
+    /* Same scenario for everyone, from the UTC date alone — no backend.
+       A pre-written 60-day rotation with no back-to-back repeats.
+       Day 1 = 3 Dec 2026, the day HotSeat launched. */
+    var DAILY_EPOCH = Date.UTC(2026, 11, 3);
+    var DAY_MS = 24 * 60 * 60 * 1000;
+    var DAILY_SCHEDULE = ["ceo","pm","king","founder","hospital","clubboss","airline","chef",
+      "pm","king","founder","hospital","clubboss","airline","chef","ceo",
+      "king","founder","hospital","clubboss","airline","chef","ceo","pm",
+      "founder","hospital","clubboss","airline","chef","ceo","pm","king",
+      "hospital","clubboss","airline","chef","ceo","pm","king","founder",
+      "clubboss","airline","chef","ceo","pm","king","founder","hospital",
+      "airline","chef","ceo","pm","king","founder","hospital","clubboss",
+      "chef","ceo","pm","king"];
+    function dayNumber(){
+      var now = new Date();
+      var days = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - DAILY_EPOCH) / DAY_MS);
+      return days + 1;
+    }
+    function nextHotSeatText(){
+      var now = new Date();
+      var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      var diff = next - now.getTime();
+      var hh = Math.floor(diff / 3600000), mm = Math.floor((diff % 3600000) / 60000);
+      function p(n){ return (n < 10 ? "0" : "") + n; }
+      return "Next HotSeat in " + p(hh) + ":" + p(mm);
+    }
+    function tickDailyCountdown(){
+      var el = $("daily-count");
+      if (el) el.textContent = nextHotSeatText();
+    }
+    setInterval(tickDailyCountdown, 30000);
+    function utcDateString(d){
+      function p(n){ return (n < 10 ? "0" : "") + n; }
+      return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate());
+    }
+    function dateStrOffset(days){
+      return utcDateString(new Date(Date.now() + days * DAY_MS));
+    }
+    function dailyScenario(){
+      var n = dayNumber();
+      var id = DAILY_SCHEDULE[(n - 1) % DAILY_SCHEDULE.length];
+      for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) return SCENARIOS[i];
+      return SCENARIOS[0];
+    }
+    function fmtDailyDate(d){
+      var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+    }
+
+    /* ---- streak: localStorage, forgiving of one missed day ----
+       {last: "YYYY-MM-DD", streak: n}. Same day: no change. Yesterday or
+       the day before: streak continues. Two or more days missed: reset
+       to 1. Storage failures are swallowed — the streak never breaks play. */
+    var STREAK_KEY = "hotseat-streak";
+    function readStreak(){
+      try {
+        var raw = window.localStorage && localStorage.getItem(STREAK_KEY);
+        if (!raw) return null;
+        var v = JSON.parse(raw);
+        if (!v || typeof v.streak !== "number" || typeof v.last !== "string") return null;
+        return v;
+      } catch (e) { return null; }
+    }
+    function writeStreak(v){
+      try { if (window.localStorage) localStorage.setItem(STREAK_KEY, JSON.stringify(v)); } catch (e) { /* never break the game */ }
+    }
+
+    /* ---- today's scored Daily attempt ----
+       One scored attempt per day: {date, id, score, cv, sv}. After it is
+       recorded, further Daily plays the same day are unscored practice. */
+    var DAILY_KEY = "hotseat-daily";
+    function getDailyRecord(){
+      try {
+        var raw = window.localStorage && localStorage.getItem(DAILY_KEY);
+        if (!raw) return null;
+        var v = JSON.parse(raw);
+        if (!v || typeof v.date !== "string" || typeof v.score !== "number") return null;
+        return v;
+      } catch (e) { return null; }
+    }
+    function saveDailyRecord(v){
+      try { if (window.localStorage) localStorage.setItem(DAILY_KEY, JSON.stringify(v)); } catch (e) { /* never break the game */ }
+    }
+    function recordDailyPlay(){
+      var today = utcDateString(new Date());
+      var cur = readStreak();
+      if (cur && cur.last === today) return cur;
+      var next;
+      if (cur && (cur.last === dateStrOffset(-1) || cur.last === dateStrOffset(-2))) next = { last: today, streak: cur.streak + 1 };
+      else next = { last: today, streak: 1 };
+      writeStreak(next);
+      return next;
+    }
+    function streakAlive(){
+      /* A stored streak is still alive if its last play was today,
+         yesterday, or the day before — the one-missed-day window. */
+      var cur = readStreak();
+      if (!cur) return null;
+      var today = utcDateString(new Date());
+      if (cur.last === today || cur.last === dateStrOffset(-1) || cur.last === dateStrOffset(-2)) return cur;
+      return null;
+    }
+    function renderDailyCard(){
+      var s = dailyScenario();
+      $("daily-date").textContent = fmtDailyDate(new Date());
+      $("daily-title").textContent = "HotSeat #" + dayNumber() + ": " + s.role + " — " + s.title;
+      $("daily-desc").textContent = s.desc;
+      tickDailyCountdown();
+      var rec = getDailyRecord();
+      var doneEl = $("daily-done");
+      if (rec && rec.date === utcDateString(new Date())){
+        doneEl.textContent = "Scored today: " + Number(rec.score).toFixed(1) + " — replays are practice";
+        doneEl.hidden = false;
+      } else doneEl.hidden = true;
+      var st = streakAlive();
+      var el = $("daily-streak");
+      if (st && st.streak > 0){
+        $("daily-streak-text").textContent = st.streak + "-day streak — keep it burning";
+        el.hidden = false;
+      } else {
+        /* A lapsed streak is paused, never "lost" — it restarts on the next play. */
+        var stored = readStreak();
+        if (stored && stored.streak > 0){
+          $("daily-streak-text").textContent = "Streak paused — play today to restart it";
+          el.hidden = false;
+        } else el.hidden = true;
+      }
+    }
+    function startDaily(){
+      var rec = getDailyRecord();
+      var practice = !!(rec && rec.date === utcDateString(new Date()));
+      startScenario(dailyScenario().id, true);
+      state.dailyPractice = practice;
+    }
+
+    /* ================= CHALLENGE LINKS (Phase 1) ================= */
+    /* A challenge encodes the scenario, the score AND the choices, plus
+       content/scoring versions:
+       ?challenge=pm&cv=1&sv=1&score=7.4&choices=2,1,3,2,1
+       The challenger's choices stay hidden until the recipient finishes,
+       then the result screen shows where they matched vs diverged.
+       Everything from the URL is validated against whitelists and only
+       ever reaches the page via textContent — never as HTML. */
+    var challengeScenario = null;
+    var challengerChoices = null;
+    var challengerScore = null;
+    var challengeIsOld = false;
+    function challengeLink(){
+      var r = state.result, s = state.scenario;
+      var choices = state.picks.map(function(p){ return p.optIndex + 1; }).join(",");
+      return "https://hotseatplay.com/?challenge=" + s.id + "&cv=" + CONTENT_VERSION + "&sv=" + SCORING_VERSION + "&score=" + r.score.toFixed(1) + "&choices=" + choices;
+    }
+    function copyChallenge(){
+      var link = challengeLink();
+      function done(){ toast("Challenge link copied — send it to a friend"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done, function(){ fallbackCopy(link, done); });
+      } else fallbackCopy(link, done);
+    }
+    function checkChallenge(){
+      var params = null;
+      try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+      if (!params) return;
+      var id = params.get("challenge");
+      var cvRaw = params.get("cv"), svRaw = params.get("sv");
+      var scoreRaw = params.get("score"), choicesRaw = params.get("choices");
+      if (!id || !cvRaw || !svRaw || !scoreRaw || !choicesRaw) return;
+      if (!/^\d+$/.test(cvRaw) || !/^\d+$/.test(svRaw)) return;
+      var cv = parseInt(cvRaw, 10), sv = parseInt(svRaw, 10);
+      if (cv < 1 || sv < 1) return;
+      var s = null;
+      for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) s = SCENARIOS[i];
+      if (!s) return;
+      if (!/^\d+(\.\d+)?$/.test(scoreRaw)) return;
+      var score = parseFloat(scoreRaw);
+      if (!isFinite(score) || score < 0 || score > 10) return;
+      var parts = choicesRaw.split(",");
+      if (parts.length !== s.decisions.length) return;
+      var choices = [];
+      for (var n = 0; n < parts.length; n++){
+        if (!/^\d+$/.test(parts[n])) return;
+        var c = parseInt(parts[n], 10);
+        if (c < 1 || c > s.decisions[n].options.length) return;
+        choices.push(c);
+      }
+      challengeScenario = s;
+      challengerChoices = choices;
+      challengerScore = score;
+      challengeIsOld = (cv !== CONTENT_VERSION || sv !== SCORING_VERSION);
+      $("challenge-text").textContent = "Beat " + score.toFixed(1) + " as " + s.role + " — take the seat and top it.";
+      $("challenge-old").hidden = !challengeIsOld;
+      $("challenge-banner").hidden = false;
+      trackEvent("challenge_opened");
+    }
+    function renderCompare(){
+      var cc = $("challenge-compare");
+      if (!cc) return;
+      cc.hidden = true;
+      if (!state.challenged || !state.challengerChoices) return;
+      var letters = ["A","B","C","D"];
+      var matched = 0, rows = [];
+      for (var n = 0; n < state.picks.length; n++){
+        var mine = state.picks[n].optIndex + 1;
+        var theirs = state.challengerChoices[n];
+        var same = mine === theirs;
+        if (same) matched++;
+        rows.push({ tag: state.picks[n].decision.tag, same: same, mine: mine, theirs: theirs });
+      }
+      $("compare-summary").textContent = "You matched " + matched + " of " + state.picks.length + " calls.";
+      $("res-compare").innerHTML = rows.map(function(r){
+        var txt = r.same ? "Matched — you both picked " + letters[r.mine - 1]
+          : "Diverged — you picked " + letters[r.mine - 1] + ", they picked " + letters[r.theirs - 1];
+        return '<div class="split-row"><div>' + r.tag + '<small>' + txt + '</small></div><span class="pct" style="color:' + (r.same ? "#65a30d" : "#e11d48") + '">' + (r.same ? "✓" : "✗") + '</span></div>';
+      }).join("");
+      cc.hidden = false;
+    }
+
+    /* ================= DECISION SPLITS (Phase 1) ================= */
+    /* "How you stacked up": for each decision, the share of players who
+       picked the same option as you — only once that decision has 50+
+       choices in total. Below 50, or if the fetch fails, show nothing.
+       Never fake or pre-fill numbers. */
+    var EVENTS_TOTALS_URL = "https://hotseat-events.sagarjungkhadka.workers.dev/totals";
+    function renderSplits(){
+      var wrap = $("split-wrap");
+      if (!wrap || !state.result || !state.scenario) return;
+      wrap.hidden = true;
+      if (!window.fetch) return;
+      var id = state.scenario.id;
+      fetch(EVENTS_TOTALS_URL).then(function(res){ return res.json(); }).then(function(totals){
+        if (!totals || typeof totals !== "object") return;
+        var rows = [];
+        for (var n = 0; n < state.picks.length; n++){
+          var pick = state.picks[n];
+          var d = pick.decision;
+          var total = 0, mine = 0;
+          for (var o = 0; o < d.options.length; o++){
+            var v = totals["c" + (n + 1) + ":" + id + ":v" + CONTENT_VERSION + ":" + (o + 1)] || 0;
+            total += v;
+            if (o === pick.optIndex) mine = v;
+          }
+          if (total >= 50){
+            rows.push({ tag: d.tag, pct: Math.round(100 * mine / total) });
+          }
+        }
+        if (!rows.length) return;
+        $("res-splits").innerHTML = rows.map(function(r){
+          return '<div class="split-row"><div>' + r.tag + '<small>of players picked the same call as you</small></div><span class="pct">' + r.pct + '%</span></div>';
+        }).join("");
+        wrap.hidden = false;
+      }).catch(function(){ /* show nothing, never error */ });
     }
 
     /* ================= HOME ================= */
@@ -1057,16 +1415,21 @@
       for (var i = 0; i < btns.length; i++){
         btns[i].addEventListener("click", function(){ startScenario(this.getAttribute("data-start")); });
       }
+      renderDailyCard();
     }
 
     /* ================= PLAY ================= */
-    function startScenario(id){
+    function startScenario(id, isDaily){
       for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) state.scenario = SCENARIOS[i];
       if (runCount > 0) trackEvent("replay");
       runCount++;
       resetRunEvents();
       trackEvent("start:" + id);
       state.idx = 0; state.picks = []; state.result = null;
+      state.daily = !!isDaily; state.streakAfter = null;
+      state.dailyPractice = false; state.challenged = false;
+      state.challengerChoices = null; state.challengerScore = null;
+      state.countChoices = shouldCountChoices(id);
       show("view-play");
       renderDecision();
     }
@@ -1112,7 +1475,15 @@
     function chooseOption(i){
       var d = state.scenario.decisions[state.idx];
       var opt = d.options[i];
-      state.picks.push({ decision: d, option: opt });
+      state.picks.push({ decision: d, option: opt, optIndex: i });
+      if (state.ev && state.countChoices){
+        var ck = "c" + (state.idx + 1);
+        if (!state.ev.c[ck]){
+          state.ev.c[ck] = true;
+          trackEvent(ck + ":" + state.scenario.id + ":v" + CONTENT_VERSION + ":" + (i + 1));
+          markCounted(state.scenario.id);
+        }
+      }
       var opts = $("options").querySelectorAll(".opt");
       for (var j = 0; j < opts.length; j++){
         opts[j].disabled = true;
@@ -1130,7 +1501,13 @@
       if (state.idx < state.scenario.decisions.length - 1){ state.idx++; renderDecision(); }
       else {
         if (state.ev && !state.ev.complete){ state.ev.complete = true; trackEvent("complete:" + state.scenario.id); }
-        computeResult(); renderResult(); show("view-result");
+        computeResult();
+        if (state.daily && !state.dailyPractice){
+          state.streakAfter = recordDailyPlay();
+          saveDailyRecord({ date: utcDateString(new Date()), id: state.scenario.id, score: state.result.score, cv: CONTENT_VERSION, sv: SCORING_VERSION });
+        }
+        if (state.challenged) trackEvent("challenge_completed");
+        renderResult(); show("view-result");
       }
     }
 
@@ -1172,6 +1549,20 @@
           '<div class="bd-signal">Signalled: ' + p.option.signal + '</div></div>' +
           '<span class="bd-pts" style="color:' + ptsColor(p.option.pts) + '">' + p.option.pts + '/10</span></div>';
       }).join("");
+      /* streak (Daily runs only) + decision splits + challenge comparison */
+      var rs = $("res-streak");
+      if (state.daily){
+        if (state.dailyPractice){
+          var rec = getDailyRecord();
+          rs.textContent = rec ? "Practice replay — today's Daily score stays " + Number(rec.score).toFixed(1) : "Practice replay — today's Daily is already scored";
+          rs.hidden = false;
+        } else if (state.streakAfter && state.streakAfter.streak > 0){
+          rs.textContent = "🔥 " + state.streakAfter.streak + "-day streak";
+          rs.hidden = false;
+        } else rs.hidden = true;
+      } else rs.hidden = true;
+      renderSplits();
+      renderCompare();
       /* ring + count-up */
       var arc = $("ring-arc");
       arc.style.stroke = r.grade.accent;
@@ -1218,6 +1609,7 @@
         "Verdict: " + r.verdict + "\n" +
         "Best call: " + r.bestPick.option.text + "\n" +
         "Costliest call: " + r.worstPick.option.text + "\n" +
+        "Beat me: " + challengeLink() + "\n" +
         "Think you could do better? hotseatplay.com";
     }
     function copyVerdict(){
@@ -1405,6 +1797,16 @@
     });
     $("another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("replay-btn").addEventListener("click", function(){ startScenario(state.scenario.id); });
+    $("daily-play").addEventListener("click", startDaily);
+    $("challenge-play").addEventListener("click", function(){
+      if (!challengeScenario) return;
+      startScenario(challengeScenario.id);
+      state.challenged = true;
+      state.challengerChoices = challengerChoices;
+      state.challengerScore = challengerScore;
+      trackEvent("challenge_started");
+    });
+    $("challenge-btn").addEventListener("click", copyChallenge);
     $("back-result-btn").addEventListener("click", function(){ show("view-result"); });
     $("share-another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("copy-btn").addEventListener("click", copyVerdict);
@@ -1432,6 +1834,7 @@
     });
 
     renderHome();
+    checkChallenge();
     </script>
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1db9e392c4bd497394d6cfa6bdef6133"}'></script><!-- End Cloudflare Web Analytics -->
   </body>
