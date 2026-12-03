@@ -12,13 +12,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hotseatplay.com/" />
     <meta property="og:title" content="HotSeat — You think you'd do better. Prove it." />
-    <meta property="og:description" content="Pick a seat — Startup CEO, Prime Minister, King, Football Manager, Airline CEO, Head Chef. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta property="og:description" content="Pick a seat — Startup CEO, Prime Minister, King, Club Boss, Airline CEO, Head Chef. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta property="og:image" content="https://hotseatplay.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HotSeat — You think you'd do better. Prove it." />
-    <meta name="twitter:description" content="Pick a seat — Startup CEO, Prime Minister, King, Football Manager, Airline CEO, Head Chef. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta name="twitter:description" content="Pick a seat — Startup CEO, Prime Minister, King, Club Boss, Airline CEO, Head Chef. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta name="twitter:image" content="https://hotseatplay.com/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -188,7 +188,8 @@
       .sc-go:hover{ filter:brightness(1.07); }
       .sc-go:active{ transform:scale(.98); }
 
-      .foot-note{ text-align:center; color:var(--muted); font-weight:700; margin-top:52px; font-size:.9rem; }
+      .foot-note{ text-align:center; color:var(--muted); font-weight:700; margin-top:52px; font-size:.9rem; line-height:1.7; }
+      .foot-note a{ color:var(--purple); font-weight:900; text-decoration:underline; text-underline-offset:2px; }
 
       /* ---------- play view ---------- */
       .play-shell{ max-width:720px; margin:0 auto; padding-top:26px; }
@@ -307,6 +308,9 @@
       .share-foot strong{ color:var(--ink); }
       .share-actions{ display:grid; gap:11px; margin-top:24px; }
       .share-actions .btn{ justify-content:center; width:100%; }
+      .save-img-wrap{ max-width:360px; margin:30px auto 0; text-align:center; }
+      .save-img-hint{ font-weight:800; color:var(--ink-soft); font-size:.95rem; line-height:1.5; margin:0 0 14px; }
+      #card-img{ width:100%; display:none; border-radius:24px; box-shadow:0 30px 60px -20px rgba(76,29,149,.5); -webkit-touch-callout:default; }
       .toast{
         position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
         background:#2a2145; color:#fff; font-weight:800; padding:13px 22px; border-radius:999px;
@@ -414,7 +418,7 @@
             <button class="btn btn-ghost" id="cta-random">Surprise me</button>
             <button class="btn btn-ghost" id="install-btn" hidden>Install the app</button>
           </div>
-          <p class="proof"><strong>12,847</strong> decisions made this week &middot; <strong>3,214</strong> verdicts shared &middot; average score <strong>5.9</strong></p>
+          <p class="proof">8 seats. One verdict each. Prove you could do better.</p>
           <div class="chips" id="role-chips"></div>
         </div>
 
@@ -422,7 +426,7 @@
           <div>
             <div class="n" style="color:var(--pink)">01</div>
             <h3>Pick a seat</h3>
-            <p>CEO, Prime Minister, King, Founder, Hospital CEO, Football Manager, Airline CEO, Head Chef. Every chair comes with a crisis already in progress.</p>
+            <p>CEO, Prime Minister, King, Founder, Hospital CEO, Club Boss, Airline CEO, Head Chef. Every chair comes with a crisis already in progress.</p>
           </div>
           <div>
             <div class="n" style="color:var(--purple)">02</div>
@@ -442,7 +446,7 @@
         </div>
         <div class="grid" id="scenario-grid"></div>
 
-        <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.</p>
+        <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.<br />All scenarios are fictional. Any resemblance to real people or events is coincidence. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
       </section>
 
       <!-- ============ PLAY ============ -->
@@ -554,6 +558,10 @@
             <button class="btn btn-ghost" id="copy-btn">Copy verdict text</button>
             <button class="btn btn-ghost" id="share-another-btn">Try another seat</button>
           </div>
+          <div class="save-img-wrap">
+            <p class="save-img-hint">Long-press the card to save it — it works inside TikTok and Instagram too.</p>
+            <img id="card-img" alt="Your HotSeat verdict card" />
+          </div>
 
           <div class="share-gallery-head">
             <h3>One run. Three ways it posts.</h3>
@@ -658,7 +666,7 @@
           { tag: "Day 2 — 48 hours to decide", situation: "Your biggest customer just threatened to leave in 48 hours unless you fire the engineer who shipped the bug. The engineer is also your co-founder's younger brother.",
             options: [
               { text: "Refuse. Tell the customer: we fix the bug, we don't fire family on an ultimatum", pts: 8, trait: "bold", signal: "Protected your person — and drew a line customers respect", consequence: "The customer goes quiet for 24 hours. Then renews — and tells two other CEOs why. Your co-founder hears what you did before you can tell him." },
-              { text: "Fire the engineer. The customer is 30% of revenue — you can't lose them", pts: 3, trait: "ruthless", signal: "Traded a person for a contract", consequence: "The customer stays. The team updates their LinkedIns that night. Your co-founder says “I get it” in a voice that means he doesn't." },
+              { text: "Fire the engineer. The customer is 30% of revenue — you can't lose them", pts: 3, trait: "ruthless", signal: "Traded a person for a contract", consequence: "The customer stays. The team updates their CVs that night. Your co-founder says “I get it” in a voice that means he doesn't." },
               { text: "Put the engineer on leave and tell the customer he's “been removed”", pts: 4, trait: "political", signal: "Tried to lie to both sides at once", consequence: "It works for 11 days. Then the engineer posts a photo from the office kitchen. The customer forwards it to you with no caption." },
               { text: "Buy 48 hours: fly to the customer, fix it in person, no promises about firing", pts: 9, trait: "honest", signal: "Chose presence over panic — and kept everyone", consequence: "You spend 36 hours in their office. The bug gets fixed, the engineer keeps his job, and the ultimatum becomes a story they tell about you — the good kind." }
             ]},
@@ -835,7 +843,7 @@
         ]
       },
       {
-        id: "manager", role: "Football Manager", title: "The Cup Final",
+        id: "clubboss", role: "Club Boss", title: "The Cup Final",
         desc: "Cup final. 0–0 at half-time, your star striker is limping, the board is watching from the directors' box, and 60,000 fans are singing your name — for now.",
         pressure: 5, minutes: 5, icon: "ball",
         grad: "linear-gradient(135deg,#65a30d,#0284c7)", color: "#4d7c0f", chipBg: "#ecfccb", chipColor: "#4d7c0f",
@@ -878,7 +886,7 @@
         pressure: 5, minutes: 5, icon: "plane",
         grad: "linear-gradient(135deg,#0284c7,#7c3aed)", color: "#0369a1", chipBg: "#e0f2fe", chipColor: "#0369a1",
         decisions: [
-          { tag: "Hour 1 — the call", situation: "2:14 AM. Your operations chief calls: Flight 214 is down in a field outside the city. 180 people on board. No confirmed survivors yet. The first news alert is already on your phone.",
+          { tag: "Hour 1 — the call", situation: "2:14 AM. Your operations chief calls: Flight 417 is down in a field outside the city. 180 people on board. No confirmed survivors yet. The first news alert is already on your phone.",
             options: [
               { text: "Ground the whole fleet of that aircraft type — now, before anyone asks", pts: 9, trait: "bold", signal: "Put safety ahead of the schedule and the share price", consequence: "Forty flights cancelled by dawn. The markets punish you. The regulator calls it “the decision that made everything after it possible.”" },
               { text: "Wait for the facts before grounding anything", pts: 3, trait: "cautious", signal: "Wanted certainty while the families waited for an answer", consequence: "By noon, the regulator grounds the fleet for you. The headline writes itself: “Airline waited to be told.”" },
@@ -911,8 +919,8 @@
         ]
       },
       {
-        id: "chef", role: "Head Chef", title: "Michelin Night",
-        desc: "Tonight the Michelin inspector is in the dining room. Your sous-chef just walked out, the fish delivery never came, and table 12 is a food critic with a deadline.",
+        id: "chef", role: "Head Chef", title: "Star Night",
+        desc: "Tonight the star guide's inspector is in the dining room. Your sous-chef just walked out, the fish delivery never came, and table 12 is a food critic with a deadline.",
         pressure: 4, minutes: 4, icon: "chef",
         grad: "linear-gradient(135deg,#e11d48,#f59e0b)", color: "#be123c", chipBg: "#ffe4e6", chipColor: "#be123c",
         decisions: [
@@ -1009,6 +1017,25 @@
     }
     function tierOf(score){ return score >= 7.5 ? "high" : (score >= 5 ? "mid" : "low"); }
 
+    /* ================= FUNNEL EVENTS (Phase 0) ================= */
+    /* Anonymous counts only: no cookies, no personal data, no IPs, no session id.
+       Fire-and-forget — every failure is swallowed so the game never notices. */
+    var EVENTS_URL = "https://hotseat-events.sagarjungkhadka.workers.dev/count";
+    function trackEvent(key){
+      try {
+        var body = JSON.stringify({ key: key });
+        if (window.fetch){
+          fetch(EVENTS_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true }).catch(function(){});
+        } else if (navigator.sendBeacon){
+          try { navigator.sendBeacon(EVENTS_URL, body); } catch (e) { /* swallowed */ }
+        }
+      } catch (e) { /* never break the game */ }
+    }
+    var runCount = 0; /* page-session run counter: any start after the first is a replay */
+    function resetRunEvents(){
+      state.ev = { d: {}, complete: false, shareTap: false, shareOk: false };
+    }
+
     /* ================= HOME ================= */
     function renderHome(){
       var grid = $("scenario-grid");
@@ -1035,12 +1062,20 @@
     /* ================= PLAY ================= */
     function startScenario(id){
       for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) state.scenario = SCENARIOS[i];
+      if (runCount > 0) trackEvent("replay");
+      runCount++;
+      resetRunEvents();
+      trackEvent("start:" + id);
       state.idx = 0; state.picks = []; state.result = null;
       show("view-play");
       renderDecision();
     }
     function renderDecision(){
       var s = state.scenario, d = s.decisions[state.idx], total = s.decisions.length;
+      if (state.ev){
+        var dk = "d" + (state.idx + 1);
+        if (!state.ev.d[dk]){ state.ev.d[dk] = true; trackEvent(dk + ":" + s.id); }
+      }
       $("play-role").textContent = s.role + " — " + s.title;
       $("play-role").style.color = s.color;
       $("progress-text").textContent = "Decision " + (state.idx + 1) + " of " + total;
@@ -1093,7 +1128,10 @@
     }
     function nextDecision(){
       if (state.idx < state.scenario.decisions.length - 1){ state.idx++; renderDecision(); }
-      else { computeResult(); renderResult(); show("view-result"); }
+      else {
+        if (state.ev && !state.ev.complete){ state.ev.complete = true; trackEvent("complete:" + state.scenario.id); }
+        computeResult(); renderResult(); show("view-result");
+      }
     }
 
     /* ================= RESULT ================= */
@@ -1171,6 +1209,7 @@
       $("card-worst").textContent = r.worstPick.option.text;
       $("card-worst-box").style.background = "#fff1f2";
       $("card-final").textContent = "\u201C" + r.grade.final + "\u201D";
+      refreshCardImage();
     }
     function verdictText(){
       var r = state.result, s = state.scenario;
@@ -1183,7 +1222,10 @@
     }
     function copyVerdict(){
       var txt = verdictText();
-      function done(){ toast("Verdict copied — paste it anywhere"); }
+      function done(){
+        if (state.ev && !state.ev.shareOk){ state.ev.shareOk = true; trackEvent("share:ok"); }
+        toast("Verdict copied — paste it anywhere");
+      }
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
       } else { fallbackCopy(txt, done); }
@@ -1218,7 +1260,10 @@
       for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], x, y + j * lineH);
       return lines.length;
     }
-    function saveCardImage(){
+    /* ---- canvas 9:16 export (1080 x 1920) ----
+       Safe zones for TikTok/Instagram overlays: keep key text out of the
+       right ~15% (x > 918) and the bottom ~20% (y > 1536) of the card. */
+    function buildCardCanvas(){
       var r = state.result, s = state.scenario;
       var W = 1080, H = 1920;
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -1228,12 +1273,12 @@
       var grad = ctx.createLinearGradient(0, 0, W * 0.4, H);
       grad.addColorStop(0, stops[0]); grad.addColorStop(0.55, stops[1]); grad.addColorStop(1, stops[2]);
       ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-      /* decorative shapes */
+      /* decorative shapes — kept clear of the text safe zones */
       ctx.globalAlpha = 0.35; ctx.fillStyle = "#ffffff";
       ctx.beginPath(); ctx.arc(120, 260, 60, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(980, 420, 34, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(870, 400, 30, 0, 7); ctx.fill();
       ctx.globalAlpha = 0.3; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 16;
-      ctx.beginPath(); ctx.arc(950, 1560, 70, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(100, 1450, 70, 0, 7); ctx.stroke();
       ctx.globalAlpha = 1;
       /* white card */
       ctx.save();
@@ -1252,64 +1297,92 @@
       ctx.textAlign = "left"; ctx.fillStyle = "#241d3a";
       ctx.font = "800 54px 'Bricolage Grotesque', Nunito, sans-serif";
       ctx.fillText("HotSeat", 214, 218);
-      /* role pill */
+      /* role pill — left, under the wordmark, clear of the right rail */
       ctx.font = "900 30px Nunito, sans-serif";
       var roleTxt = s.role.toUpperCase();
       var rw = ctx.measureText(roleTxt).width + 52;
-      roundRect(ctx, W - 116 - rw, 168, rw, 58, 29);
+      roundRect(ctx, 116, 252, rw, 56, 28);
       ctx.fillStyle = s.chipBg; ctx.fill();
       ctx.fillStyle = s.chipColor; ctx.textAlign = "center";
-      ctx.fillText(roleTxt, W - 116 - rw / 2, 209);
+      ctx.fillText(roleTxt, 116 + rw / 2, 292);
       /* score */
       ctx.textAlign = "center";
       ctx.save();
       ctx.shadowColor = r.grade.accent; ctx.shadowBlur = 46;
       ctx.fillStyle = r.grade.accent;
-      ctx.font = "800 300px 'Bricolage Grotesque', Nunito, sans-serif";
-      ctx.fillText(r.score.toFixed(1), cx, 620);
+      ctx.font = "800 270px 'Bricolage Grotesque', Nunito, sans-serif";
+      ctx.fillText(r.score.toFixed(1), cx, 585);
       ctx.restore();
       ctx.fillStyle = "#6f6790"; ctx.font = "900 30px Nunito, sans-serif";
-      ctx.fillText("S C O R E   O U T   O F   1 0", cx, 690);
+      ctx.fillText("S C O R E   O U T   O F   1 0", cx, 650);
       /* grade pill */
       ctx.font = "900 32px Nunito, sans-serif";
       var gTxt = r.grade.label.toUpperCase();
       var gw = ctx.measureText(gTxt).width + 60;
-      roundRect(ctx, cx - gw / 2, 730, gw, 64, 32);
+      roundRect(ctx, cx - gw / 2, 684, gw, 64, 32);
       ctx.fillStyle = r.grade.bg; ctx.fill();
       ctx.fillStyle = r.grade.color;
-      ctx.fillText(gTxt, cx, 774);
+      ctx.fillText(gTxt, cx, 728);
       /* verdict */
       ctx.fillStyle = "#241d3a";
-      ctx.font = "800 66px 'Bricolage Grotesque', Nunito, sans-serif";
-      var vLines = wrapText(ctx, r.verdict, cx, 900, W - 300, 78, 3);
-      var y = 900 + vLines * 78 + 36;
-      /* best / worst boxes */
+      ctx.font = "800 60px 'Bricolage Grotesque', Nunito, sans-serif";
+      var vLines = wrapText(ctx, r.verdict, cx, 830, W - 360, 70, 3);
+      var y = 830 + vLines * 70 + 20;
+      /* best / worst boxes — right edge at 916, inside the safe zone */
       function callBox(yTop, bg, tagColor, tag, text){
-        roundRect(ctx, 116, yTop, W - 232, 190, 34);
+        roundRect(ctx, 116, yTop, W - 280, 168, 34);
         ctx.fillStyle = bg; ctx.fill();
         ctx.textAlign = "left"; ctx.fillStyle = tagColor;
         ctx.font = "900 27px Nunito, sans-serif";
-        ctx.fillText(tag, 152, yTop + 52);
+        ctx.fillText(tag, 152, yTop + 48);
         ctx.fillStyle = "#241d3a"; ctx.font = "800 36px Nunito, sans-serif";
-        wrapText(ctx, text, 152, yTop + 106, W - 340, 46, 2);
+        wrapText(ctx, text, 152, yTop + 100, W - 388, 46, 2);
         ctx.textAlign = "center";
-        return yTop + 190;
+        return yTop + 168;
       }
-      y = callBox(y, "#f7fee7", "#65a30d", "BEST CALL", r.bestPick.option.text) + 28;
-      y = callBox(y, "#fff1f2", "#e11d48", "COSTLIEST CALL", r.worstPick.option.text) + 40;
+      y = callBox(y, "#f7fee7", "#65a30d", "BEST CALL", r.bestPick.option.text) + 18;
+      y = callBox(y, "#fff1f2", "#e11d48", "COSTLIEST CALL", r.worstPick.option.text);
       /* final line */
-      ctx.fillStyle = "#4c4468"; ctx.font = "italic 800 44px Nunito, sans-serif";
-      wrapText(ctx, "\u201C" + r.grade.final + "\u201D", cx, y + 30, W - 300, 56, 2);
-      /* footer */
-      ctx.fillStyle = "#6f6790"; ctx.font = "700 36px Nunito, sans-serif";
-      ctx.fillText("Think you could do better?", cx, H - 220);
-      ctx.fillStyle = "#241d3a"; ctx.font = "900 40px Nunito, sans-serif";
-      ctx.fillText("hotseatplay.com", cx, H - 168);
-      /* download */
+      var finalY = y + 32;
+      ctx.fillStyle = "#4c4468"; ctx.font = "italic 800 36px Nunito, sans-serif";
+      var fLines = wrapText(ctx, "\u201C" + r.grade.final + "\u201D", cx, finalY, W - 360, 46, 2);
+      /* footer — one line, above the bottom caption zone */
+      var footY = Math.min(finalY + (fLines - 1) * 46 + 52, 1520);
+      ctx.textAlign = "left";
+      ctx.font = "700 32px Nunito, sans-serif";
+      var fA = "Think you could do better? ";
+      var fAw = ctx.measureText(fA).width;
+      ctx.font = "900 32px Nunito, sans-serif";
+      var fB = "hotseatplay.com";
+      var fBw = ctx.measureText(fB).width;
+      var fX = cx - (fAw + fBw) / 2;
+      ctx.font = "700 32px Nunito, sans-serif"; ctx.fillStyle = "#6f6790";
+      ctx.fillText(fA, fX, footY);
+      ctx.font = "900 32px Nunito, sans-serif"; ctx.fillStyle = "#241d3a";
+      ctx.fillText(fB, fX + fAw, footY);
+      ctx.textAlign = "center";
+      return cv;
+    }
+    /* Visible card image for in-app browsers: long-press to save. */
+    function refreshCardImage(){
+      var img = $("card-img");
+      if (!img || !state.result) return;
+      function draw(){
+        try {
+          img.src = buildCardCanvas().toDataURL("image/png");
+          img.style.display = "block";
+        } catch (e) { /* keep the download button as the fallback */ }
+      }
+      draw();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ draw(); });
+    }
+    function saveCardImage(){
+      var r = state.result, s = state.scenario;
       function deliver(){
+        if (state.ev && !state.ev.shareOk){ state.ev.shareOk = true; trackEvent("share:ok"); }
         var a = document.createElement("a");
         a.download = "hotseat-" + s.id + "-" + r.score.toFixed(1) + ".png";
-        a.href = cv.toDataURL("image/png");
+        a.href = buildCardCanvas().toDataURL("image/png");
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         toast("Card saved — check your downloads");
       }
@@ -1326,7 +1399,10 @@
     });
     $("leave-btn").addEventListener("click", function(){ show("view-home"); });
     $("next-btn").addEventListener("click", nextDecision);
-    $("share-btn").addEventListener("click", function(){ renderShare(); show("view-share"); });
+    $("share-btn").addEventListener("click", function(){
+      if (state.ev && !state.ev.shareTap){ state.ev.shareTap = true; trackEvent("share:tap"); }
+      renderShare(); show("view-share");
+    });
     $("another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("replay-btn").addEventListener("click", function(){ startScenario(state.scenario.id); });
     $("back-result-btn").addEventListener("click", function(){ show("view-result"); });
