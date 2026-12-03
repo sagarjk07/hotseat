@@ -342,6 +342,13 @@
       .share-actions .btn{ justify-content:center; width:100%; }
       .save-img-wrap{ max-width:360px; margin:30px auto 0; text-align:center; }
       .save-img-hint{ font-weight:800; color:var(--ink-soft); font-size:.95rem; line-height:1.5; margin:0 0 14px; }
+      .challenge-link-wrap{ max-width:360px; margin:22px auto 0; text-align:left; }
+      .challenge-link-wrap label{ display:block; font-weight:900; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
+      .challenge-link-row{ display:flex; gap:8px; }
+      .challenge-link-row input{ flex:1; min-width:0; border:2px solid var(--line); border-radius:14px; padding:12px 14px; font:inherit; font-size:.88rem; font-weight:700; color:var(--ink); background:#fff; }
+      .challenge-link-row input:focus{ outline:2px solid var(--purple); outline-offset:1px; }
+      .challenge-link-row .btn{ flex:none; }
+      .challenge-link-hint{ font-weight:700; color:var(--ink-soft); font-size:.85rem; line-height:1.5; margin:8px 0 0; }
       #card-img{ width:100%; display:none; border-radius:24px; box-shadow:0 30px 60px -20px rgba(76,29,149,.5); -webkit-touch-callout:default; }
       .toast{
         position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
@@ -620,6 +627,14 @@
             </button>
             <button class="btn btn-ghost" id="copy-btn">Copy verdict text</button>
             <button class="btn btn-ghost" id="share-another-btn">Try another seat</button>
+          </div>
+          <div class="challenge-link-wrap">
+            <label for="challenge-link-field">Your challenge link</label>
+            <div class="challenge-link-row">
+              <input type="text" id="challenge-link-field" readonly />
+              <button class="btn btn-ghost" id="copy-link-btn" type="button">Copy</button>
+            </div>
+            <p class="challenge-link-hint">Send it to a friend — they play first, then see where you split.</p>
           </div>
           <div class="save-img-wrap">
             <p class="save-img-hint">Long-press the card to save it — it works inside TikTok and Instagram too.</p>
@@ -1060,6 +1075,7 @@
     var state = { scenario: null, idx: 0, picks: [], result: null };
     var $ = function(id){ return document.getElementById(id); };
     function show(view){
+      hideToast();
       var views = ["view-home","view-play","view-result","view-share"];
       views.forEach(function(v){ $(v).classList.toggle("active", v === view); });
       if (view === "view-home") renderDailyCard();
@@ -1070,6 +1086,12 @@
       var t = $("toast"); t.textContent = msg; t.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+    }
+    /* A toast must never linger on another screen: any navigation
+       dismisses it immediately (auto-dismiss after 2.6s still applies). */
+    function hideToast(){
+      var t = $("toast"); if (t) t.classList.remove("show");
+      clearTimeout(toastTimer);
     }
     function flameRow(n, filledColor){
       var out = "";
@@ -1165,7 +1187,7 @@
       var diff = next - now.getTime();
       var hh = Math.floor(diff / 3600000), mm = Math.floor((diff % 3600000) / 60000);
       function p(n){ return (n < 10 ? "0" : "") + n; }
-      return "Next HotSeat in " + p(hh) + ":" + p(mm);
+      return "Next HotSeat in " + p(hh) + ":" + p(mm) + " UTC";
     }
     function tickDailyCountdown(){
       var el = $("daily-count");
@@ -1600,6 +1622,7 @@
       $("card-worst").textContent = r.worstPick.option.text;
       $("card-worst-box").style.background = "#fff1f2";
       $("card-final").textContent = "\u201C" + r.grade.final + "\u201D";
+      $("challenge-link-field").value = challengeLink();
       refreshCardImage();
     }
     function verdictText(){
@@ -1810,6 +1833,14 @@
     $("back-result-btn").addEventListener("click", function(){ show("view-result"); });
     $("share-another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("copy-btn").addEventListener("click", copyVerdict);
+    $("copy-link-btn").addEventListener("click", function(){
+      var link = $("challenge-link-field").value || challengeLink();
+      function done(){ toast("Challenge link copied — send it to a friend"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done, function(){ fallbackCopy(link, done); });
+      } else fallbackCopy(link, done);
+    });
+    $("challenge-link-field").addEventListener("click", function(){ this.select(); });
     $("save-img-btn").addEventListener("click", saveCardImage);
 
     /* ---- install prompt (PWA) — shows only when the browser offers it ---- */
