@@ -257,7 +257,9 @@
       .result-actions .btn{ flex:1 1 200px; justify-content:center; }
 
       /* ---------- share view ---------- */
-      .share-shell{ max-width:460px; margin:0 auto; padding-top:26px; text-align:center; }
+      .share-shell{ max-width:1020px; margin:0 auto; padding-top:26px; text-align:center; }
+      .share-shell > .leave-btn{ }
+      .share-shell .share-actions{ max-width:460px; margin-left:auto; margin-right:auto; }
       .share-shell h2{ font-size:1.7rem; font-weight:800; margin:14px 0 4px; }
       .share-shell .hint{ color:var(--ink-soft); font-weight:600; margin:0 0 20px; }
       .share-card{
@@ -298,6 +300,77 @@
         max-width:88vw; text-align:center;
       }
       .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+      /* ===== ENHANCED: Decision tension ===== */
+      .tension-strip{
+        margin-top:14px; background:#fff1f2; border:2px solid #fecdd3; border-radius:999px;
+        padding:9px 14px; display:flex; align-items:center; gap:10px; box-shadow:0 10px 24px -12px rgba(225,29,72,.45);
+      }
+      .tension-strip .t-label{ font-weight:900; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#be123c; white-space:nowrap; }
+      .tension-track{ flex:1; height:9px; background:#ffe4e6; border-radius:99px; overflow:hidden; }
+      .tension-fill{ height:100%; background:linear-gradient(90deg,#fb7185,#e11d48,#ff3d8a); border-radius:99px; transition:width .6s ease; box-shadow:0 0 14px rgba(225,29,72,.6); }
+      .tension-strip .t-val{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:.9rem; color:#be123c; white-space:nowrap; }
+      .sit-card{ position:relative; }
+      .sit-card::before{
+        content:""; position:absolute; inset:-2px; border-radius:32px; padding:2px;
+        background:linear-gradient(135deg, rgba(255,61,138,.55), rgba(225,29,72,.18), rgba(124,58,237,.35));
+        -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
+        pointer-events:none;
+      }
+      .sit-card{ box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 30px 70px -22px rgba(225,29,72,.38), 0 22px 50px -20px rgba(124,58,237,.35), 0 0 44px -8px rgba(255,61,138,.28) !important; }
+      .sit-stakes{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+      .stake-pill{ font-size:.78rem; font-weight:900; padding:6px 11px; border-radius:999px; background:#fff7ed; color:#9a3412; border:1.5px solid #fed7aa; }
+      .stake-pill.pink{ background:#fdf2f8; color:#9d174d; border-color:#fbcfe8; }
+      .stake-pill.purple{ background:#f5f3ff; color:#5b21b6; border-color:#ddd6fe; }
+      .opt{ padding:19px 19px !important; border-radius:22px !important; box-shadow:0 12px 26px -14px rgba(36,29,58,.28), 0 2px 0 #fff inset; background:#fff !important; }
+      .opt:hover{ transform:translateY(-2px); box-shadow:0 18px 32px -14px rgba(124,58,237,.45); }
+      .opt .opt-sub{ display:block; margin-top:5px; font-size:.84rem; font-weight:700; color:var(--muted); line-height:1.35; }
+      .opt .letter{ width:38px !important; height:38px !important; border-radius:12px !important; font-size:1.05rem !important; box-shadow:0 8px 16px -6px rgba(0,0,0,.35); }
+
+      /* ===== ENHANCED: Result hero ===== */
+      .result-shell{ max-width:720px; }
+      .result-card{ padding:38px 30px 34px !important; overflow:hidden; }
+      .result-card::before{ content:""; position:absolute; inset:0; background:radial-gradient(520px 280px at 50% 8%, rgba(255,61,138,.14), transparent 65%), radial-gradient(420px 240px at 85% 90%, rgba(163,230,53,.16), transparent 60%); pointer-events:none; }
+      .result-card > *{ position:relative; }
+      .ring-wrap{ width:228px !important; height:228px !important; filter:drop-shadow(0 0 28px rgba(124,58,237,.28)); }
+      .ring-wrap svg{ width:228px; height:228px; }
+      .ring-score .num{ font-size:4.6rem !important; letter-spacing:-.03em; text-shadow:0 0 34px currentColor; }
+      .verdict{ font-size:clamp(1.95rem,6.2vw,2.65rem) !important; line-height:1.05 !important; letter-spacing:-.02em; }
+      .judgment{ font-size:1.08rem !important; background:#fbfaff; border:2px solid var(--line); border-radius:18px; padding:16px 18px; }
+      .breakdown{ background:#fff; }
+      .bd-item{ background:#fbfaff; border:2px solid var(--line); border-radius:16px; padding:14px 15px !important; margin-top:10px; border-top:2px solid var(--line) !important; }
+
+      /* ===== ENHANCED: Share gallery — 3 versions ===== */
+      .share-gallery-head{ margin-top:52px; text-align:center; }
+      .share-gallery-head h3{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.65rem; font-weight:800; margin:0; line-height:1.1; }
+      .share-gallery-head p{ color:var(--ink-soft); font-weight:700; margin:8px auto 0; max-width:52ch; line-height:1.5; }
+      .versions{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; align-items:start; }
+      @media (max-width:860px){ .versions{ grid-template-columns:1fr; max-width:360px; margin-left:auto; margin-right:auto; } }
+      .v-card{ border-radius:28px; padding:12px; box-shadow:0 30px 60px -24px rgba(76,29,149,.5); position:relative; overflow:hidden; }
+      .v-card.high{ background:linear-gradient(165deg,#bef264 0%,#f9a8d4 52%,#fde68a 100%); }
+      .v-card.mid{ background:linear-gradient(165deg,#c4b5fd 0%,#f9a8d4 55%,#67e8f9 100%); }
+      .v-card.low{ background:linear-gradient(165deg,#fb7185 0%,#f43f5e 28%,#a855f7 72%,#1e1b2e 115%); transform:rotate(-1.1deg); }
+      .v-inner{ background:#fff; border-radius:22px; padding:18px 17px 16px; min-height:520px; display:flex; flex-direction:column; box-shadow:0 18px 36px -16px rgba(0,0,0,.3); position:relative; }
+      .v-card.low .v-inner{ transform:rotate(.6deg); }
+      .v-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .v-brand{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1rem; display:flex; align-items:center; gap:6px; }
+      .v-brand i{ width:24px;height:24px;border-radius:7px; display:grid; place-items:center; color:#fff; font-style:normal; font-size:.72rem; background:linear-gradient(135deg,var(--pink),var(--purple)); }
+      .v-role{ font-size:.62rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; padding:5px 9px; border-radius:999px; white-space:nowrap; }
+      .v-score{ text-align:center; margin-top:14px; line-height:.9; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; }
+      .v-score small{ display:block; font-family:"Nunito",sans-serif; font-size:.62rem; letter-spacing:.18em; font-weight:900; color:var(--muted); margin-top:6px; }
+      .v-chip{ text-align:center; margin-top:10px; }
+      .v-chip span{ display:inline-block; font-size:.68rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; padding:6px 11px; border-radius:999px; }
+      .v-verdict{ text-align:center; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.28rem; line-height:1.12; margin-top:11px; }
+      .v-calls{ display:grid; gap:8px; margin-top:14px; }
+      .v-call{ border-radius:13px; padding:10px 11px; }
+      .v-call b{ display:block; font-size:.6rem; letter-spacing:.13em; text-transform:uppercase; margin-bottom:3px; }
+      .v-call p{ margin:0; font-size:.8rem; font-weight:800; line-height:1.35; }
+      .v-final{ margin-top:auto; text-align:center; font-weight:800; font-style:italic; color:var(--ink-soft); font-size:.86rem; padding-top:14px; }
+      .v-foot{ text-align:center; margin-top:8px; font-size:.72rem; font-weight:800; color:var(--muted); }
+      .v-foot strong{ color:var(--ink); }
+      .v-label{ text-align:center; margin-top:12px; font-weight:900; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; }
+      .share-card{ box-shadow:0 46px 90px -28px rgba(225,29,72,.45), 0 30px 60px -20px rgba(124,58,237,.5) !important; }
+      .share-score .num{ text-shadow:0 0 44px currentColor; }
     </style>
   </head>
   <body>
@@ -371,9 +444,15 @@
             <div class="progress-lbl"><span id="progress-text"></span><span id="progress-pct"></span></div>
             <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
           </div>
+          <div class="tension-strip" aria-label="Pressure level">
+            <span class="t-label">🔥 Pressure</span>
+            <div class="tension-track"><div class="tension-fill" id="tension-fill" style="width:52%"></div></div>
+            <span class="t-val" id="tension-val">Rising</span>
+          </div>
           <div class="sit-card">
             <span class="sit-tag"><span class="pulse-dot"></span><span id="sit-tag-text">Happening now</span></span>
             <h2 id="sit-text"></h2>
+            <div class="sit-stakes" id="sit-stakes"></div>
             <div class="options" id="options"></div>
             <div class="consequence" id="consequence">
               <span class="c-lbl">What happens next</span>
@@ -402,16 +481,16 @@
             <h2 class="verdict" id="res-verdict"></h2>
             <p class="judgment" id="res-judgment"></p>
             <div class="breakdown">
-              <h3>Your calls, graded</h3>
+              <h3>The 3 calls that defined you</h3>
               <div id="res-breakdown"></div>
             </div>
           </div>
           <div class="result-actions">
             <button class="btn btn-primary" id="share-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-              Share your result
+              Share your verdict
             </button>
-            <button class="btn btn-ghost" id="another-btn">Try another scenario</button>
+            <button class="btn btn-ghost" id="another-btn">Try another seat</button>
             <button class="btn btn-ghost" id="replay-btn">Replay this seat</button>
           </div>
         </div>
@@ -449,7 +528,7 @@
                 </div>
               </div>
               <p class="share-final" id="card-final"></p>
-              <p class="share-foot">Think you could do better? <strong>hotseat.app</strong></p>
+              <p class="share-foot">Think you could do better? <strong>hotseatplay.com</strong></p>
             </div>
           </div>
           <div class="share-actions">
@@ -458,8 +537,70 @@
               Save as image
             </button>
             <button class="btn btn-ghost" id="copy-btn">Copy verdict text</button>
-            <button class="btn btn-ghost" id="share-another-btn">Try another scenario</button>
+            <button class="btn btn-ghost" id="share-another-btn">Try another seat</button>
           </div>
+
+          <div class="share-gallery-head">
+            <h3>One run. Three ways it posts.</h3>
+            <p>The card changes with your score. High is a flex, mid is a debate starter, low is brutal — and brutal travels furthest. All three are 9:16, built to be screenshotted.</p>
+          </div>
+          <div class="versions">
+            <!-- HIGH -->
+            <div>
+              <div class="v-card high">
+                <div class="v-inner">
+                  <div class="v-top"><span class="v-brand"><i>HS</i>HotSeat</span><span class="v-role" style="background:#ecfccb;color:#4d7c0f">Startup CEO</span></div>
+                  <div class="v-score" style="color:#65a30d;font-size:4.6rem">8.7<small>SCORE OUT OF 10</small></div>
+                  <div class="v-chip"><span style="background:#ecfccb;color:#4d7c0f">✦ Certified seat material</span></div>
+                  <div class="v-verdict">Truth was your whole strategy — and it worked</div>
+                  <div class="v-calls">
+                    <div class="v-call" style="background:#f7fee7"><b style="color:#65a30d">Best call</b><p>Flew to the customer, fixed it in person — fired no one</p></div>
+                    <div class="v-call" style="background:#fdf2f8"><b style="color:#db2777">Also did this</b><p>Went public before the journalist's deadline</p></div>
+                  </div>
+                  <p class="v-final">“The seat suits you. Scary, honestly.”</p>
+                  <p class="v-foot">Think you could do better? <strong>hotseatplay.com</strong></p>
+                </div>
+              </div>
+              <p class="v-label" style="color:#4d7c0f">▲ High — celebratory · lime + pink</p>
+            </div>
+            <!-- MID -->
+            <div>
+              <div class="v-card mid">
+                <div class="v-inner">
+                  <div class="v-top"><span class="v-brand"><i>HS</i>HotSeat</span><span class="v-role" style="background:#ede9fe;color:#6d28d9">Startup CEO</span></div>
+                  <div class="v-score" style="color:#7c3aed;font-size:4.6rem">6.4<small>SCORE OUT OF 10</small></div>
+                  <div class="v-chip"><span style="background:#ede9fe;color:#6d28d9">Held on — just</span></div>
+                  <div class="v-verdict">You protected the relationship and killed trust</div>
+                  <div class="v-calls">
+                    <div class="v-call" style="background:#f5f3ff"><b style="color:#7c3aed">Key call</b><p>Put the engineer on leave and called it “removed”</p></div>
+                    <div class="v-call" style="background:#fdf2f8"><b style="color:#db2777">Key call</b><p>Answered a trust crisis with a 40%-off sale</p></div>
+                  </div>
+                  <p class="v-final">“Decisive but politically expensive.”</p>
+                  <p class="v-foot">Think you could do better? <strong>hotseatplay.com</strong></p>
+                </div>
+              </div>
+              <p class="v-label" style="color:#6d28d9">● Mid — balanced · purple + pink</p>
+            </div>
+            <!-- LOW / BRUTAL -->
+            <div>
+              <div class="v-card low">
+                <div class="v-inner">
+                  <div class="v-top"><span class="v-brand"><i style="background:linear-gradient(135deg,#e11d48,#7c3aed)">HS</i>HotSeat</span><span class="v-role" style="background:#ffe4e6;color:#be123c">Startup CEO</span></div>
+                  <div class="v-score" style="color:#e11d48;font-size:4.6rem">2.1<small>SCORE OUT OF 10</small></div>
+                  <div class="v-chip"><span style="background:#ffe4e6;color:#be123c">⚠ The seat won</span></div>
+                  <div class="v-verdict">You froze when speed mattered</div>
+                  <div class="v-calls">
+                    <div class="v-call" style="background:#fff1f2"><b style="color:#e11d48">Costliest call</b><p>Denied the breach on the record. In writing. Forever.</p></div>
+                    <div class="v-call" style="background:#fff7ed"><b style="color:#c2410c">Also did this</b><p>Fired the engineer to keep one customer happy</p></div>
+                  </div>
+                  <p class="v-final">“All spin, no spine. The seat sends its regards.”</p>
+                  <p class="v-foot">Think you could do better? <strong>hotseatplay.com</strong></p>
+                </div>
+              </div>
+              <p class="v-label" style="color:#be123c">▼ Low — brutal · chaotic, sharp, tilted</p>
+            </div>
+          </div>
+          <p style="text-align:center;font-weight:800;color:var(--muted);margin-top:22px;font-size:.92rem">Your live card above uses your actual score, verdict and calls. The three below are the system — every score lands in one of them.</p>
         </div>
       </section>
     </div>
@@ -481,7 +622,7 @@
       {
         id: "ceo", role: "Startup CEO", title: "The Leak",
         desc: "Your fitness app just exposed 40,000 users' location data. A journalist knows. Your board chat is already awake. It's 6:12 AM.",
-        pressure: 4, minutes: 4, icon: "briefcase",
+        pressure: 4, minutes: 5, icon: "briefcase",
         grad: "linear-gradient(135deg,#ff3d8a,#7c3aed)", color: "#ff3d8a", chipBg: "#ffe4f1", chipColor: "#c2185b",
         decisions: [
           { tag: "6:12 AM — the breach", situation: "Your security lead confirms it: 40,000 users' live location data was exposed overnight. Legal says you have 72 hours before disclosure is mandatory. A journalist just emailed: “We know. Comment by noon?”",
@@ -495,6 +636,13 @@
               { text: "Apologize plainly. No discount. Publish exactly what you're fixing", pts: 8, trait: "honest", signal: "Treated users like adults, not a churn metric", consequence: "A few thousand delete the app. The ones who stay start defending you in the replies. Unpaid. Voluntarily." },
               { text: "Launch the sale — keep users in the app at any cost", pts: 4, trait: "political", signal: "Answered a trust crisis with a coupon", consequence: "Sales spike for six hours. Then a creator posts: “They think your location data is worth 40% off.” It does numbers." },
               { text: "Say nothing. News cycles move on", pts: 2, trait: "cautious", signal: "Mistook silence for a strategy", consequence: "The cycle does move on — to a senator asking why a fitness app tracks teenagers in real time." }
+            ]},
+          { tag: "Day 2 — 48 hours to decide", situation: "Your biggest customer just threatened to leave in 48 hours unless you fire the engineer who shipped the bug. The engineer is also your co-founder's younger brother.",
+            options: [
+              { text: "Refuse. Tell the customer: we fix the bug, we don't fire family on an ultimatum", pts: 8, trait: "bold", signal: "Protected your person — and drew a line customers respect", consequence: "The customer goes quiet for 24 hours. Then renews — and tells two other CEOs why. Your co-founder hears what you did before you can tell him." },
+              { text: "Fire the engineer. The customer is 30% of revenue — you can't lose them", pts: 3, trait: "ruthless", signal: "Traded a person for a contract", consequence: "The customer stays. The team updates their LinkedIns that night. Your co-founder says “I get it” in a voice that means he doesn't." },
+              { text: "Put the engineer on leave and tell the customer he's “been removed”", pts: 4, trait: "political", signal: "Tried to lie to both sides at once", consequence: "It works for 11 days. Then the engineer posts a photo from the office kitchen. The customer forwards it to you with no caption." },
+              { text: "Buy 48 hours: fly to the customer, fix it in person, no promises about firing", pts: 9, trait: "honest", signal: "Chose presence over panic — and kept everyone", consequence: "You spend 36 hours in their office. The bug gets fixed, the engineer keeps his job, and the ultimatum becomes a story they tell about you — the good kind." }
             ]},
           { tag: "Day 2 — the vendor", situation: "Root cause found: the breach came from your vendor's misconfigured server. The vendor is your co-founder's brother's company. Nobody outside the room knows yet.",
             options: [
@@ -769,11 +917,25 @@
       $("progress-fill").style.width = pct + "%";
       $("sit-tag-text").textContent = d.tag;
       $("sit-text").textContent = d.situation;
+      /* tension + stakes — rises every decision */
+      var tPct = Math.round(((state.idx + 1) / total) * 100);
+      var tFill = $("tension-fill"); if (tFill) tFill.style.width = Math.max(38, tPct) + "%";
+      var tVal = $("tension-val"); if (tVal) tVal.textContent = state.idx <= 1 ? "Rising" : (state.idx <= 3 ? "High — no easy out" : "Critical — this defines you");
+      var stakesMap = [
+        ["⏱ No pause button","Everyone is watching"],
+        ["💸 Revenue on the line","Trust on the line"],
+        ["👀 It will leak","Family + business collide"],
+        ["🔥 This will be quoted back","No take-backs"]
+      ];
+      var st = stakesMap[Math.min(state.idx, stakesMap.length - 1)];
+      var stakesEl = $("sit-stakes");
+      if (stakesEl) stakesEl.innerHTML = '<span class="stake-pill pink">' + st[0] + '</span><span class="stake-pill purple">' + st[1] + '</span><span class="stake-pill">Choose like it costs you — because it does</span>';
       $("consequence").classList.remove("show");
       var letters = ["A","B","C","D"];
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
+      var optSubs = ["No take-backs. This goes public.", "Someone in the room pays for this.", "Fast — and it will be quoted back to you.", "Buys time. Time charges interest."];
       $("options").innerHTML = d.options.map(function(o, i){
-        return '<button class="opt" data-opt="' + i + '"><span class="letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span><span>' + o.text + '</span></button>';
+        return '<button class="opt" data-opt="' + i + '"><span class="letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span><span>' + o.text + '<span class="opt-sub">' + optSubs[i % optSubs.length] + '</span></span></button>';
       }).join("");
       var opts = $("options").querySelectorAll(".opt");
       for (var j = 0; j < opts.length; j++){
@@ -827,10 +989,17 @@
       $("res-judgment").textContent = r.judgment;
       var g = $("res-grade");
       g.textContent = r.grade.label; g.style.background = r.grade.bg; g.style.color = r.grade.color;
-      $("res-breakdown").innerHTML = state.picks.map(function(p, i){
+      /* Only the 3 most defining calls — best, worst, and the swing call */
+      var sorted = state.picks.slice().sort(function(a,b){ return b.option.pts - a.option.pts; });
+      var keyPicks = [];
+      if (sorted.length){ keyPicks.push({ label: "Best call", pick: sorted[0] }); }
+      if (sorted.length > 1){ keyPicks.push({ label: "Costliest call", pick: sorted[sorted.length - 1] }); }
+      if (sorted.length > 2){ keyPicks.push({ label: "The swing call", pick: sorted[Math.floor(sorted.length / 2)] }); }
+      $("res-breakdown").innerHTML = keyPicks.map(function(k){
+        var p = k.pick;
         return '<div class="bd-item"><span class="bd-dot" style="background:' + ptsColor(p.option.pts) + '"></span>' +
-          '<div><div class="bd-choice">' + (i + 1) + '. ' + p.option.text + '</div>' +
-          '<div class="bd-signal">' + p.option.signal + '</div></div>' +
+          '<div><div style="font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:' + ptsColor(p.option.pts) + '">' + k.label + '</div><div class="bd-choice">' + p.option.text + '</div>' +
+          '<div class="bd-signal">Signalled: ' + p.option.signal + '</div></div>' +
           '<span class="bd-pts" style="color:' + ptsColor(p.option.pts) + '">' + p.option.pts + '/10</span></div>';
       }).join("");
       /* ring + count-up */
@@ -878,7 +1047,7 @@
         "Verdict: " + r.verdict + "\n" +
         "Best call: " + r.bestPick.option.text + "\n" +
         "Costliest call: " + r.worstPick.option.text + "\n" +
-        "Think you could do better? hotseat.app";
+        "Think you could do better? hotseatplay.com";
     }
     function copyVerdict(){
       var txt = verdictText();
@@ -1003,7 +1172,7 @@
       ctx.fillStyle = "#6f6790"; ctx.font = "700 36px Nunito, sans-serif";
       ctx.fillText("Think you could do better?", cx, H - 220);
       ctx.fillStyle = "#241d3a"; ctx.font = "900 40px Nunito, sans-serif";
-      ctx.fillText("hotseat.app", cx, H - 168);
+      ctx.fillText("hotseatplay.com", cx, H - 168);
       /* download */
       function deliver(){
         var a = document.createElement("a");
