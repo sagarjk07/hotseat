@@ -571,7 +571,7 @@
           <div class="timer-strip" id="timer-strip" aria-label="Decision timer">
             <span class="t-label">⏱ Decide</span>
             <div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
-            <span class="timer-secs" id="timer-secs">15s</span>
+            <span class="timer-secs" id="timer-secs">30s</span>
           </div>
           <div class="sit-card">
             <span class="sit-tag"><span class="pulse-dot"></span><span id="sit-tag-text">Happening now</span></span>
@@ -2307,11 +2307,11 @@
       }).catch(function(){ /* show nothing, never error */ });
     }
 
-    /* ================= DECISION TIMER (15s) ================= */
-    /* One 15-second bar per decision, deadline-based so background-tab
+    /* ================= DECISION TIMER (30s) ================= */
+    /* One 30-second bar per decision, deadline-based so background-tab
        throttling can't cheat it. On expiry the lowest-scoring choice for
        that decision is taken for the player — same events, same split. */
-    var TIMER_MS = 15000;
+    var TIMER_MS = 30000;
     var timerId = null, timerDeadline = 0, timerLastSec = -1, timerLastHalf = -1;
     function stopTimer(){
       if (timerId !== null){ clearInterval(timerId); timerId = null; }
