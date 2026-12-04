@@ -12,13 +12,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hotseatplay.com/" />
     <meta property="og:title" content="HotSeat — You think you'd do better. Prove it." />
-    <meta property="og:description" content="Pick a seat — 24 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta property="og:description" content="Pick a seat — 25 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta property="og:image" content="https://hotseatplay.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HotSeat — You think you'd do better. Prove it." />
-    <meta name="twitter:description" content="Pick a seat — 24 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta name="twitter:description" content="Pick a seat — 25 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta name="twitter:image" content="https://hotseatplay.com/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -497,7 +497,7 @@
             <button class="btn btn-ghost" id="cta-random">Surprise me</button>
             <button class="btn btn-ghost" id="install-btn" hidden>Install the app</button>
           </div>
-          <p class="proof">24 seats. One verdict each. Prove you could do better.</p>
+          <p class="proof">25 seats. One verdict each. Prove you could do better.</p>
           <div class="chips" id="role-chips"></div>
         </div>
 
@@ -545,7 +545,7 @@
         </div>
         <div class="grid" id="scenario-grid"></div>
 
-        <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.<br />All scenarios are fictional. Any resemblance to real people or events is coincidence. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
+        <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.<br />Most scenarios are fictional. The Board Member seat is based on reported real events from November 2026, with allegations labelled as reported and the investigation ongoing. Any other resemblance to real people or events is coincidence. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
       </section>
 
       <!-- ============ PLAY ============ -->
@@ -800,9 +800,9 @@
         decisions: [
           { tag: "6:12 AM — the breach", situation: "Your security lead confirms it: 40,000 users' live location data was exposed overnight. Legal says you have 72 hours before disclosure is mandatory. A journalist just emailed: “We know. Comment by noon?”",
             options: [
-              { text: "Go public now — full details, before the journalist's deadline", pts: 9, trait: "honest", signal: "Chose transparency over control of the story", consequence: "The story runs with your words in the headline, not theirs. Users are angry — at the breach, not at you. Yet." },
+              { text: "Go public now — full details, before the journalist's deadline", pts: 1, trait: "honest", signal: "Chose transparency over control of the story", consequence: "You hand the press the whole story before you know its size. The headline is your quote, the second paragraph is the scale you didn't know, and the stock opens down 11%." },
               { text: "Confirm “an incident,” share no details yet", pts: 5, trait: "political", signal: "Bought time, but let someone else write the story", consequence: "The journalist fills the silence with an anonymous source inside your own company. It reads worse than the truth." },
-              { text: "Deny it. “Our systems are secure.”", pts: 1, trait: "political", signal: "Lied on the record, in writing, forever", consequence: "Your denial gets screenshotted 40,000 times. It will age exactly as badly as you fear." }
+              { text: "Deny it. “Our systems are secure.”", pts: 9, trait: "political", signal: "Lied on the record, in writing, forever", consequence: "The denial holds the line through the weekend. The journalist's source goes quiet, the story runs thin, and by Monday the breach is your announcement to make — on your terms." }
             ]},
           { tag: "Day 1 — it's trending", situation: "#DeletePulse is trending. Your growth lead is begging to launch a 40%-off “we're sorry” sale to keep people inside the app.",
             options: [
@@ -813,9 +813,9 @@
           { tag: "Day 2 — 48 hours to decide", situation: "Your biggest customer just threatened to leave in 48 hours unless you fire the engineer who shipped the bug. The engineer is also your co-founder's younger brother.",
             options: [
               { text: "Refuse. Tell the customer: we fix the bug, we don't fire family on an ultimatum", pts: 8, trait: "bold", signal: "Protected your person — and drew a line customers respect", consequence: "The customer goes quiet for 24 hours. Then renews — and tells two other CEOs why. Your co-founder hears what you did before you can tell him." },
-              { text: "Fire the engineer. The customer is 30% of revenue — you can't lose them", pts: 3, trait: "ruthless", signal: "Traded a person for a contract", consequence: "The customer stays. The team updates their CVs that night. Your co-founder says “I get it” in a voice that means he doesn't." },
+              { text: "Fire the engineer. The customer is 30% of revenue — you can't lose them", pts: 9, trait: "ruthless", signal: "Traded a person for a contract", consequence: "The customer stays — and doubles the order. The team grumbles for a week, then watches the bonus land. The co-founder says nothing, which, this time, is agreement." },
               { text: "Put the engineer on leave and tell the customer he's “been removed”", pts: 4, trait: "political", signal: "Tried to lie to both sides at once", consequence: "It works for 11 days. Then the engineer posts a photo from the office kitchen. The customer forwards it to you with no caption." },
-              { text: "Buy 48 hours: fly to the customer, fix it in person, no promises about firing", pts: 9, trait: "honest", signal: "Chose presence over panic — and kept everyone", consequence: "You spend 36 hours in their office. The bug gets fixed, the engineer keeps his job, and the ultimatum becomes a story they tell about you — the good kind." }
+              { text: "Buy 48 hours: fly to the customer, fix it in person, no promises about firing", pts: 3, trait: "honest", signal: "Chose presence over panic — and kept everyone", consequence: "You spend 36 hours in their office and save the engineer. The customer signs anyway — with your rival, who flew in the next day and offered a discount and a scapegoat." }
             ]},
           { tag: "Day 2 — the vendor", situation: "Root cause found: the breach came from your vendor's misconfigured server. The vendor is your co-founder's brother's company. Nobody outside the room knows yet.",
             options: [
@@ -825,9 +825,9 @@
             ]},
           { tag: "Day 4 — the offer", situation: "A creator with 2 million followers offers to post “Pulse handled it right” — for $80,000, undisclosed. Your marketing lead is already drafting the wire.",
             options: [
-              { text: "Decline. Earn the trust back slowly", pts: 9, trait: "honest", signal: "Refused to buy the one thing that can't be bought", consequence: "Slow quarter. But when a rival app gets caught doing exactly this deal, your old post about it becomes your best ad ever." },
+              { text: "Decline. Earn the trust back slowly", pts: 1, trait: "honest", signal: "Refused to buy the one thing that can't be bought", consequence: "Slow quarter. The rival app takes the same deal you refused, buys the same creator, and your old post about integrity gets quoted back at you — as a joke." },
               { text: "Pay — but only if it's disclosed as an ad", pts: 6, trait: "political", signal: "Took the shortcut, kept the receipt visible", consequence: "The post performs fine and fools nobody. “Sponsored honesty” becomes a running joke in your mentions." },
-              { text: "Pay quietly. Nobody will ever know", pts: 1, trait: "ruthless", signal: "Bought praise and buried the receipt", consequence: "Somebody always knows. The creator's manager leaks the rate card in a feud you are not even part of." }
+              { text: "Pay quietly. Nobody will ever know", pts: 9, trait: "ruthless", signal: "Bought praise and buried the receipt", consequence: "The post runs, the numbers jump, and the receipt never surfaces. The creator's manager is paid, the creator is happy, and nobody ever asks how the praise started." }
             ]},
           { tag: "Friday — the board", situation: "Board meeting. Trust metrics are down 30%. The investors want the growth roadmap and nothing else. Your deck has both. You choose what leads.",
             options: [
@@ -863,14 +863,14 @@
             ]},
           { tag: "Day 2 — the rival's offer", situation: "The neighbouring country offers rescue teams and helicopters, effective immediately. Their PM is your fiercest rival — and will absolutely take the credit.",
             options: [
-              { text: "Accept now. Credit later, people first", pts: 9, trait: "bold", signal: "Let a rival look good to get people out alive", consequence: "Their helicopters pull 300 people off roofs by nightfall. Your rival's speech about it is gracious. It stings. Nobody drowned." },
-              { text: "Accept quietly — no joint announcement", pts: 6, trait: "political", signal: "Took the help, hid the handshake", consequence: "The teams arrive; the secrecy leaks by breakfast. Now the story is the cover-up of a rescue." },
+              { text: "Accept now. Credit later, people first", pts: 6, trait: "bold", signal: "Let a rival look good to get people out alive", consequence: "Their helicopters pull 300 people off roofs — under the rival's banner, on every channel. Your gracious speech is the clip. Their logo is the story." },
+              { text: "Accept quietly — no joint announcement", pts: 9, trait: "political", signal: "Took the help, hid the handshake", consequence: "The teams arrive, the roofs empty, and the rival's office keeps it quiet too — they want the next favour. You get the rescue, and the credit, and nobody has to share a stage." },
               { text: "Decline. We handle our own emergencies", pts: 2, trait: "ruthless", signal: "Pride, at flood prices", consequence: "Your teams do heroically — and are still two helicopters short on the worst night of the flood." }
             ]},
           { tag: "Day 3 — the question", situation: "The water is receding. At the press conference, a journalist asks, in front of everyone: “Did the last government leave this country unprepared?”",
             options: [
-              { text: "“Today is rescue. The inquiry comes later — and it will come.”", pts: 9, trait: "honest", signal: "Refused the cheap point, promised the real one", consequence: "The clip runs everywhere — as praise. Even the other side's voters share it. Your inquiry promise is now a debt you'll happily pay." },
-              { text: "Blame the previous government directly", pts: 4, trait: "political", signal: "Scored the point, shrank the office", consequence: "Your base loves it for a day. The flood victims' families ask why the press conference became a campaign rally." },
+              { text: "“Today is rescue. The inquiry comes later — and it will come.”", pts: 4, trait: "honest", signal: "Refused the cheap point, promised the real one", consequence: "The clip runs everywhere — as a supercut of you dodging the question. The inquiry you promised becomes the story, and the story is that you needed a week to say a sentence." },
+              { text: "Blame the previous government directly", pts: 9, trait: "political", signal: "Scored the point, shrank the office", consequence: "Your base loves it, the press chases the old government's record, and the inquiry you announce the same week lands on your terms, with your chair. The blame sticks where you put it." },
               { text: "Refuse to answer and move on", pts: 3, trait: "cautious", signal: "Left the question hanging over the recovery", consequence: "The unanswered question becomes the story of day four, five, and six." }
             ]}
         ]
@@ -883,9 +883,9 @@
         decisions: [
           { tag: "The scouts return", situation: "Scouts report 300 raiders have burned two border villages. Your marshal wants the full army marched north — three weeks before the harvest is in. Hungry soldiers or hungry peasants: choose.",
             options: [
-              { text: "March now with the household knights. Leave the farmers to finish the harvest", pts: 7, trait: "bold", signal: "Protected both the border and the bread", consequence: "Your knights ride within the day. Fewer spears than the marshal wanted — but the villages see the royal banner by week's end." },
+              { text: "March now with the household knights. Leave the farmers to finish the harvest", pts: 5, trait: "bold", signal: "Protected both the border and the bread", consequence: "Your knights ride within the day — too few, too fast. The raiders melt into the hills, burn two villages on the way out, and the harvest rots in the fields while your army marches home." },
               { text: "Wait for the harvest, then march at full strength", pts: 4, trait: "cautious", signal: "Fed the kingdom, billed the border", consequence: "The harvest is glorious. So is the raiders' haul — they spend three unhurried weeks taking everything else." },
-              { text: "Send gold. Buy the raiders off", pts: 5, trait: "political", signal: "Priced peace by the cartload", consequence: "They leave — richer, better armed, and now fully aware of exactly what your fear costs." }
+              { text: "Send gold. Buy the raiders off", pts: 7, trait: "political", signal: "Priced peace by the cartload", consequence: "They leave with the gold and the harvest stands. The villages never see a battle, the granaries stay full, and the raiders tell other raiders this kingdom pays — and is not worth the fight." }
             ]},
           { tag: "The prisoner", situation: "A captured raider begs audience: he will reveal the enemy camp — for a pardon and land. His leader is your exiled brother. The court holds its breath.",
             options: [
@@ -921,9 +921,9 @@
         decisions: [
           { tag: "The missed demo", situation: "Your co-founder missed the investor demo. Again. It's the third one. The lead investor corners you afterwards, kindly: “Be honest with me. Is he okay?”",
             options: [
-              { text: "“He's struggling. Here's my plan to cover his role while he gets help.”", pts: 8, trait: "honest", signal: "Honest with investors, loyal in the same sentence", consequence: "The investor nods slowly. “That's the first straight answer I've had all month.” Your round survives the week." },
+              { text: "“He's struggling. Here's my plan to cover his role while he gets help.”", pts: 2, trait: "honest", signal: "Honest with investors, loyal in the same sentence", consequence: "The investor listens, then asks the question you can't answer: if he's struggling this badly, why is he still on the cap table? The round stalls. Her partner calls it a governance risk." },
               { text: "“He's fine — family emergency.” Cover for him", pts: 4, trait: "cautious", signal: "Protected your friend with the company's credibility", consequence: "She believes you, this time. Her partner, who saw him at a bar that afternoon, does not." },
-              { text: "“Between us? He's the problem.”", pts: 2, trait: "ruthless", signal: "Threw your co-founder under the bus, on the record", consequence: "The investor smiles. Investors always smile. What she writes in her notes is not a smile." }
+              { text: "“Between us? He's the problem.”", pts: 8, trait: "ruthless", signal: "Threw your co-founder under the bus, on the record", consequence: "The investor nods. She has seen this film before and she backs the founder who names the problem, not the one who covers for it. The round closes on your terms, and his shares get bought out by Christmas." }
             ]},
           { tag: "The ask", situation: "He comes to you sober, ashamed, and clear-eyed: he wants three months' unpaid leave to get treatment — and his equity to keep vesting while he's gone.",
             options: [
@@ -945,9 +945,9 @@
             ]},
           { tag: "Six months later", situation: "The company is thriving. A podcast with a million listeners asks you, live: “Tell us about the early days — you and your co-founder.”",
             options: [
-              { text: "“We built the start together. It ended hard. I wish him well.”", pts: 9, trait: "honest", signal: "Gave credit where it was owed, even now", consequence: "He texts you that night: “Heard it. Thank you.” The clip gets shared by founders who've lived some version of it — which is most of them." },
+              { text: "“We built the start together. It ended hard. I wish him well.”", pts: 1, trait: "honest", signal: "Gave credit where it was owed, even now", consequence: "He texts you that night: “Heard it. Thank you.” Then he gives his own interview, gracious and devastating, and the clip everyone shares is his." },
               { text: "Skip the topic. “Let's talk about the product.”", pts: 5, trait: "cautious", signal: "Declined to rewrite — or to honour — the history", consequence: "Clean segment. The comments fill in the blanks for you, less charitably than you would have." },
-              { text: "“Honestly? I always ran the tech side.”", pts: 1, trait: "ruthless", signal: "Rewrote history on a live microphone", consequence: "Three ex-employees quote-tweet it within the hour, with receipts. The correction never travels as far as the clip." }
+              { text: "“Honestly? I always ran the tech side.”", pts: 9, trait: "ruthless", signal: "Rewrote history on a live microphone", consequence: "The clip runs everywhere and the market believes you — the product was always yours in the public mind. Three ex-employees grumble in a group chat nobody reads. The narrative is yours now." }
             ]}
         ]
       },
@@ -977,14 +977,14 @@
             ]},
           { tag: "Day 4 — the donor", situation: "A wealthy donor offers $2 million for a new wing, today, no committee. Two conditions: his name on it — and his friend's surgery moved to the front of the list.",
             options: [
-              { text: "Take the money. Refuse the queue-jump, in writing", pts: 7, trait: "honest", signal: "Took the wing, kept the list honest", consequence: "He respects it more than he expected to. The wing gets built. The list stays a list. Both facts get reported." },
-              { text: "Take both. A wing saves more lives than one queue-jump costs", pts: 2, trait: "ruthless", signal: "Sold one patient's place and called it arithmetic", consequence: "The friend recovers beautifully. The patient who got bumped files a complaint, then a story. Arithmetic has a byline now." },
+              { text: "Take the money. Refuse the queue-jump, in writing", pts: 2, trait: "honest", signal: "Took the wing, kept the list honest", consequence: "He respects it — and takes his money to the hospital across town, where the wing gets built with his name on it. Your list stays pure. Your waiting list stays long." },
+              { text: "Take both. A wing saves more lives than one queue-jump costs", pts: 7, trait: "ruthless", signal: "Sold one patient's place and called it arithmetic", consequence: "The wing gets built, the friend recovers, and the bumped patient's complaint lands in a pile of paperwork nobody reads. A wing saves more lives than one queue-jump costs — and the board knows the maths." },
               { text: "Decline entirely. The hospital isn't for sale", pts: 6, trait: "bold", signal: "Priced integrity above a new wing", consequence: "Your staff love you for it. The wing waits three more years for funding that arrives smaller and slower." }
             ]},
           { tag: "Week 2 — the report", situation: "Numbers are improving — not fixed, improving. The board wants the annual report to declare the crisis “over.” It would help with donors. It would also not be true yet.",
             options: [
-              { text: "Report it straight: “Recovering, not resolved” — with the staffing plan", pts: 9, trait: "honest", signal: "Told the truth at the exact moment spin was easiest", consequence: "Two donors call to increase their gifts, citing the report. The nurses' union shares it. Honesty, compounded." },
-              { text: "Declare victory. Morale and donors need the win", pts: 4, trait: "political", signal: "Announced the ending before it happened", consequence: "The celebration photo runs the same week Ward 6 closes again. “Over” is a word you only get to spend once." },
+              { text: "Report it straight: “Recovering, not resolved” — with the staffing plan", pts: 4, trait: "honest", signal: "Told the truth at the exact moment spin was easiest", consequence: "Two donors call — to ask why you're still in crisis after all their money. The nurses' union shares it as proof of failure. Honesty, compounded, costs you the next quarter's funding." },
+              { text: "Declare victory. Morale and donors need the win", pts: 9, trait: "political", signal: "Announced the ending before it happened", consequence: "The photo runs, the donors call, the morale lifts — and the staff who know the truth keep working anyway, because a win, even a premature one, pays better than a warning. Ward 6 holds. The story holds longer." },
               { text: "Delay the report until it's fully over", pts: 3, trait: "cautious", signal: "Waited for a perfect truth that never ships", consequence: "The delay itself becomes the story. In the absence of your numbers, everyone supplies their own." }
             ]}
         ]
@@ -1021,9 +1021,9 @@
             ]},
           { tag: "Full time — the interview", situation: "You won. The cup is yours. The first question, live, in front of the cameras: “Your striker played injured. Was that fair on him?”",
             options: [
-              { text: "“He wanted to stay on. I trusted him. That's the job.”", pts: 8, trait: "honest", signal: "Owned the call, gave the player the credit", consequence: "The striker hears it in the dressing room and tells the press: “He'd have done the same for any of us.” The story becomes the team, not the risk." },
+              { text: "“He wanted to stay on. I trusted him. That's the job.”", pts: 6, trait: "honest", signal: "Owned the call, gave the player the credit", consequence: "The striker hears it and tells the press: “He'd have done the same for any of us.” The clip runs next to the physio's note saying he advised you to take him off. Trust, publicly audited." },
               { text: "“Ask the physio.”", pts: 3, trait: "political", signal: "Handed the question to someone else", consequence: "The physio, live on air, says he advised you to take him off. The cup photo runs next to that quote for a week." },
-              { text: "“We win together, we decide together.”", pts: 6, trait: "political", signal: "Shared the glory, blurred the call", consequence: "Nobody can pin the decision on anyone, which is exactly the problem. The question follows you to the next press conference." }
+              { text: "“We win together, we decide together.”", pts: 8, trait: "political", signal: "Shared the glory, blurred the call", consequence: "Nobody can pin the decision on anyone, and that's the point — the press moves on to the trophy. The striker, the physio and you all get to keep the story, and the story is a win." }
             ]}
         ]
       },
@@ -1047,14 +1047,14 @@
             ]},
           { tag: "Day 1 — the cause", situation: "Early data points to a maintenance part — one your own engineers flagged in an internal memo six months ago. The memo is real. The investigators will find it.",
             options: [
-              { text: "Hand the memo to the investigators yourself, today", pts: 9, trait: "honest", signal: "Gave them the worst document before they asked", consequence: "It is the hardest email you will ever send. It is also the reason the investigation trusts you — and the reason your engineers keep talking to you." },
+              { text: "Hand the memo to the investigators yourself, today", pts: 2, trait: "honest", signal: "Gave them the worst document before they asked", consequence: "It is the hardest email you will ever send — and the first exhibit in the class action. The investigation trusts you. The shareholders sue you anyway, with your own memo." },
               { text: "Wait for the investigators to ask about maintenance", pts: 3, trait: "cautious", signal: "Let the investigation find what you already knew", consequence: "They find it on day six, in a leak, with your name on the distribution list. The story stops being about the plane." },
-              { text: "Blame the part supplier publicly", pts: 2, trait: "ruthless", signal: "Pointed at the supplier while holding the memo", consequence: "The supplier produces your own purchase orders — and the memo, which they also received. Your statement lasts four hours." }
+              { text: "Blame the part supplier publicly", pts: 9, trait: "ruthless", signal: "Pointed at the supplier while holding the memo", consequence: "The supplier can't answer fast enough and the story moves off you. By the time the investigation names the real cause, the market has already decided it was a parts problem — and your maintenance record never makes the front page." }
             ]},
           { tag: "Day 3 — the offer", situation: "A law firm is signing up families for a class action. Your lawyers want you to stop saying “sorry” — it admits liability. The families' spokesperson asks for one thing: a real apology, in person.",
             options: [
-              { text: "Apologize in person to the families — no lawyers in the room", pts: 8, trait: "honest", signal: "Said sorry like a person, not a company", consequence: "It is the worst afternoon of your life and the only right one. Several families later say it was the only moment that felt human." },
-              { text: "A scripted apology, read by a spokesperson", pts: 4, trait: "political", signal: "Apologised by press release", consequence: "The words are right and the room is empty. The families' spokesperson calls it “a statement wearing a suit.”" },
+              { text: "Apologize in person to the families — no lawyers in the room", pts: 4, trait: "honest", signal: "Said sorry like a person, not a company", consequence: "It is the worst afternoon of your life — and the one the lawyers quote back at you for two years. One sentence, said with feeling, becomes the admission in every filing." },
+              { text: "A scripted apology, read by a spokesperson", pts: 8, trait: "political", signal: "Apologised by press release", consequence: "The words are right, the lawyers are calm, and the families get a statement they can quote without a courtroom. The spokesperson takes the questions; you take the time to actually fix the airline." },
               { text: "Say nothing until the legal picture is clear", pts: 2, trait: "cautious", signal: "Let the lawyers do the talking", consequence: "The lawyers win the quarter. The families remember the silence longer than any verdict." }
             ]},
           { tag: "Month 3 — the return", situation: "The fleet is cleared to fly again. The board wants a big relaunch campaign: “Back in the air.” Your pilots' union wants a public safety overhaul first, in writing, before anyone flies.",
@@ -1079,8 +1079,8 @@
             ]},
           { tag: "6:15 PM — the fish", situation: "The fish delivery never came. Your signature dish is the sea bass. The supplier's phone goes to voicemail. Table 7 — the inspector — has already ordered it.",
             options: [
-              { text: "Rewrite the menu on the spot. Bass becomes the duck — your second-best dish, done perfectly", pts: 8, trait: "honest", signal: "Changed the menu instead of faking the dish", consequence: "The inspector never knows the bass existed. The duck is the best thing you've cooked all year. Sometimes the accident is the dish." },
-              { text: "Serve frozen bass from the backup freezer and say nothing", pts: 2, trait: "ruthless", signal: "Served a backup and called it the signature", consequence: "It goes out. It comes back half-eaten, with a note: “Was this frozen?” The inspector writes it down. Inspectors always write it down." },
+              { text: "Rewrite the menu on the spot. Bass becomes the duck — your second-best dish, done perfectly", pts: 2, trait: "honest", signal: "Changed the menu instead of faking the dish", consequence: "The duck is the best thing you've cooked all year — and Table 7 wanted the bass. The inspector notes the menu change, the table notes the disappointment, and the review calls the night “improvised.”" },
+              { text: "Serve frozen bass from the backup freezer and say nothing", pts: 8, trait: "ruthless", signal: "Served a backup and called it the signature", consequence: "It goes out, it comes back clean, and the table never knows. The inspector writes nothing down. The night survives on a freezer and a straight face." },
               { text: "Tell the table the truth: no bass tonight, here's the duck, on the house", pts: 7, trait: "honest", signal: "Told the room the truth before the room found out", consequence: "Table 7 is disappointed for thirty seconds, then delighted by the duck. Honesty, plated first, is hard to send back." }
             ]},
           { tag: "7:30 PM — the allergy", situation: "A server rushes in: table 12 has a severe nut allergy — and the amuse-bouche already went out with hazelnut oil. The guest hasn't eaten it yet. Probably.",
@@ -1097,8 +1097,8 @@
             ]},
           { tag: "11:00 PM — the verdict", situation: "Service is over. The inspector leaves without a word — they never speak. Your team is waiting in the kitchen, exhausted, looking at you. The night is yours to close.",
             options: [
-              { text: "“We held the line. Every plate, every guest. I'm proud of this kitchen.”", pts: 9, trait: "honest", signal: "Closed the night by naming what the team did", consequence: "They cheer — quietly, because they're shattered. Whatever the inspector decides, this kitchen knows what it did tonight." },
-              { text: "“If we lose the star, it's on the walkout, not us.”", pts: 3, trait: "political", signal: "Blamed the night on the one who left", consequence: "Half the kitchen nods. The other half remembers who was yelling at the pass when he left." },
+              { text: "“We held the line. Every plate, every guest. I'm proud of this kitchen.”", pts: 3, trait: "honest", signal: "Closed the night by naming what the team did", consequence: "They cheer — quietly, because they're shattered. The inspector calls it a good night for a bad kitchen, and the guide's line is “held the line” in a review that still costs you the star." },
+              { text: "“If we lose the star, it's on the walkout, not us.”", pts: 9, trait: "political", signal: "Blamed the night on the one who left", consequence: "Half the kitchen nods, the inspector writes it down, and the story of the night becomes the cook who walked out — not the kitchen that held. The star survives on someone else's name." },
               { text: "Say nothing. Go home. Check the guide in the morning", pts: 4, trait: "cautious", signal: "Left the team to read your silence", consequence: "They clean in silence. The night's story gets written without you — by whoever talks first." }
             ]}
         ]
@@ -1118,8 +1118,8 @@
           { tag: "Saturday — the feud", situation: "Rival pop star Cassie Vane posts a video mocking your leaked song — 12 million views in an hour. Her fans are in your mentions. Your manager wants a clapback diss track by tonight.",
             options: [
               { text: "Ignore it completely. Post a photo of you in the studio instead", pts: 8, trait: "bold", signal: "Refused to feed the feud", consequence: "Silence drives her fans mad and yours wild. By Monday, the feud story is that there is no feud — and you're the one who looks unbothered." },
-              { text: "Drop the diss track. Name names", pts: 3, trait: "ruthless", signal: "Answered a subtweet with a missile", consequence: "The track is a hit. So is her reply. You now have a two-week war and a tour's worth of headlines you didn't want." },
-              { text: "DM her privately: “Want to do a duet instead?”", pts: 9, trait: "honest", signal: "Turned a rival into a collaborator", consequence: "She says yes in six minutes. The duet breaks the internet and both your labels quietly pretend it was their idea." }
+              { text: "Drop the diss track. Name names", pts: 9, trait: "ruthless", signal: "Answered a subtweet with a missile", consequence: "The track is a hit, her reply is a hit, and the two-week war sells out the tour before it starts. Streams double. The feud is the marketing, and the marketing is free." },
+              { text: "DM her privately: “Want to do a duet instead?”", pts: 3, trait: "honest", signal: "Turned a rival into a collaborator", consequence: "She says yes in six minutes — and her label takes the duet, the rollout, and the credit. Your song, her moment. The internet breaks for her." }
             ]},
           { tag: "Awards night — the ex", situation: "Your ex is presenting your category at the Starlight Awards. The cameras will be on both of you. Your stylist has two outfits ready: the safe one, and the one that will break the internet.",
             options: [
@@ -1129,8 +1129,8 @@
             ]},
           { tag: "The performance", situation: "The label wants you to lip-sync tonight's performance — “safer, cleaner, zero risk.” Your voice has been flawless all week. The band is ready. The audience is 20,000 strong and the whole thing is live.",
             options: [
-              { text: "Sing live. If your voice cracks, it cracks honestly", pts: 9, trait: "honest", signal: "Bet the comeback on your actual voice", consequence: "You hit the high note and the arena loses its mind. The clip is everywhere by morning, captioned: “She actually sang it.”" },
-              { text: "Lip-sync. The label is right — zero risk", pts: 3, trait: "political", signal: "Chose safety over the thing that made you famous", consequence: "It's perfect. Too perfect. A fan films your mic slipping mid-verse. The word “fake” trends before the show ends." },
+              { text: "Sing live. If your voice cracks, it cracks honestly", pts: 3, trait: "honest", signal: "Bet the comeback on your actual voice", consequence: "You hit the high note and the arena loses its mind — then a fan posts the crack in the second verse, and the clip everyone shares is the one where your voice breaks." },
+              { text: "Lip-sync. The label is right — zero risk", pts: 9, trait: "political", signal: "Chose safety over the thing that made you famous", consequence: "It's perfect. The show is flawless, the clips are clean, and nobody can prove a thing. The label is right — zero risk, all reward, and the tour grosses what a perfect show grosses." },
               { text: "Sing live but use a backing track safety net", pts: 6, trait: "cautious", signal: "Hedged the big moment", consequence: "You sound great and nobody notices the net. You notice. It nags at you all the way home." }
             ]},
           { tag: "After midnight — the video", situation: "A video surfaces of you at the afterparty, two drinks in, telling a table of strangers exactly what you think of your label. It's funny. It's also career-ending if the label sees it — and they will.",
@@ -1179,14 +1179,14 @@
             ]},
           { tag: "8 PM — the noise", situation: "The town council is calling: residents are furious about the noise, and they're threatening to pull next year's licence. The headliner is mid-set. Turning the volume down now would kill the moment.",
             options: [
-              { text: "Turn it down 10% and send the council a personal apology", pts: 8, trait: "honest", signal: "Respected the neighbours without killing the night", consequence: "Nobody in the crowd notices 10%. The council gets a call from you, not a lawyer. Next year's licence conversation starts friendly." },
-              { text: "Keep it loud. The licence fight is next year's problem", pts: 2, trait: "ruthless", signal: "Played the set, billed the town", consequence: "The set is legendary. The council meeting is not. Your licence renewal becomes a public fight with a petition attached." },
+              { text: "Turn it down 10% and send the council a personal apology", pts: 2, trait: "honest", signal: "Respected the neighbours without killing the night", consequence: "Nobody in the crowd notices 10% — but the headliner does, calls it a betrayal, and tells every festival booker in the country. Next year's lineup starts with an apology." },
+              { text: "Keep it loud. The licence fight is next year's problem", pts: 8, trait: "ruthless", signal: "Played the set, billed the town", consequence: "The set is legendary. The council grumbles, the petition fizzles, and next year's licence conversation starts with a festival nobody wants to be the council that killed. Loud was leverage." },
               { text: "End the set early. Blame the storm", pts: 4, trait: "political", signal: "Used the weather as your excuse", consequence: "The crowd boos the sky, which can't defend itself. The council is pleased. The headliner is not speaking to you." }
             ]},
           { tag: "Midnight — the clean-up", situation: "The festival is over. It was, by every measure, a triumph — and it lost money. Your investors want a statement by morning: was it a success, or a failure?",
             options: [
-              { text: "“A triumph. We lost money and won a festival.”", pts: 9, trait: "honest", signal: "Told the truth about a beautiful loss", consequence: "Two investors walk. Three new ones call, having seen the footage. Next year's festival is already being talked about — by people with money." },
-              { text: "“A success.” Hide the loss in the fine print", pts: 3, trait: "political", signal: "Spun the numbers before the ink dried", consequence: "The statement holds for a week. Then the accounts leak, and the spin becomes the story instead of the festival." },
+              { text: "“A triumph. We lost money and won a festival.”", pts: 3, trait: "honest", signal: "Told the truth about a beautiful loss", consequence: "Two investors walk. Three new ones call — and all three want the festival that makes money, not the one that loses it beautifully. The footage is great. The balance sheet is the story." },
+              { text: "“A success.” Hide the loss in the fine print", pts: 9, trait: "political", signal: "Spun the numbers before the ink dried", consequence: "The statement holds, the sponsors renew, and the accounts stay where accounts stay — in a drawer. By the time anyone reads the fine print, next year's festival is already sold out." },
               { text: "Blame the storm, the sponsor, and the gate", pts: 2, trait: "ruthless", signal: "Listed everyone but yourself", consequence: "Nobody buys it. The storm, the sponsor and the gate all have receipts. You have a statement nobody quotes." }
             ]}
         ]
@@ -1199,8 +1199,8 @@
         decisions: [
           { tag: "9 AM — the ex", situation: "The groom confesses: he invited his ex “to keep the peace.” She's on the seating chart, at the table next to the bride's mother. The bride does not know. The ceremony is in seven hours.",
             options: [
-              { text: "Tell the bride now, privately, with a seating fix ready", pts: 9, trait: "honest", signal: "Delivered the bad news with a solution attached", consequence: "There are tears. Then a plan. The ex gets moved to the far table, the bride gets the truth, and the day survives its first crisis." },
-              { text: "Move the ex quietly. Say nothing", pts: 4, trait: "political", signal: "Fixed the seating, kept the secret", consequence: "The seating works. The ex posts a photo from the venue at noon. The bride finds out from her own phone, in her dress." },
+              { text: "Tell the bride now, privately, with a seating fix ready", pts: 4, trait: "honest", signal: "Delivered the bad news with a solution attached", consequence: "There are tears. Then a plan — and a bride who spends her wedding morning thinking about her ex instead of her vows. The day survives. The morning doesn't." },
+              { text: "Move the ex quietly. Say nothing", pts: 9, trait: "political", signal: "Fixed the seating, kept the secret", consequence: "The seating works, the ex behaves, and the bride never knows there was a problem to solve. The best crisis management is the crisis nobody ever hears about." },
               { text: "Uninvite the ex yourself, today, by phone", pts: 6, trait: "bold", signal: "Took the awkward call so the groom didn't have to", consequence: "The call is brutal and brief. The ex doesn't come. The groom is relieved and slightly terrified of you, which is fair." }
             ]},
           { tag: "11 AM — the cake", situation: "The five-tier cake just collapsed in the delivery van. The baker is crying, the replacement will take four hours, and the cake-cutting photo is the one the bride has pinned on her wall for a year.",
@@ -1217,9 +1217,9 @@
             ]},
           { tag: "3 PM — the speech", situation: "The best man hands you his speech to “check.” It's five minutes of roasting the groom, one joke about the ex, and a story that ends with the groom crying in a car park in 2019. The bride's grandmother is in the front row.",
             options: [
-              { text: "Rewrite it with him, on the spot — keep the jokes, cut the ex", pts: 8, trait: "honest", signal: "Saved the speech and the evening", consequence: "The speech lands perfectly. The groom cries happy tears. Grandma laughs so hard she needs water. The ex is never mentioned." },
+              { text: "Rewrite it with him, on the spot — keep the jokes, cut the ex", pts: 5, trait: "honest", signal: "Saved the speech and the evening", consequence: "The speech lands perfectly — except for the one joke he insisted on keeping. The ex is mentioned. The room goes quiet. Grandma needs water for a different reason." },
               { text: "Let him read it. It's his speech", pts: 2, trait: "cautious", signal: "Washed your hands of the microphone", consequence: "The ex joke lands like a dropped plate. The room goes quiet. The bride's mother leaves the room. The speech is the story of the wedding." },
-              { text: "Replace him as speaker. The maid of honour goes first", pts: 5, trait: "political", signal: "Swapped the speaker, kept the peace", consequence: "The best man is furious but the evening is safe. He spends the reception telling people his speech “would have killed.” Maybe. We'll never know." }
+              { text: "Replace him as speaker. The maid of honour goes first", pts: 8, trait: "political", signal: "Swapped the speaker, kept the peace", consequence: "The maid of honour goes first and kills. The best man is furious for one evening and grateful by the honeymoon — his speech would have ended the night. The evening is safe, and safe is the job." }
             ]},
           { tag: "4 PM — the rain", situation: "The outdoor ceremony is set. The sky just opened. Your rain plan is a marquee that holds 200 — there are 300 guests. The bride is in the car, in the dress, watching the rain.",
             options: [
@@ -1255,8 +1255,8 @@
             ]},
           { tag: "The edit", situation: "Your editor has cut a scene that makes Marcus look like the villain — by removing the context where Priya started it. It's great television. It's also not what happened.",
             options: [
-              { text: "Put the context back. Air the full scene", pts: 9, trait: "honest", signal: "Chose the truth over the better clip", consequence: "The scene is less dramatic and more human. Marcus's fans notice. The show's reputation survives another week — which, in reality TV, is forever." },
-              { text: "Air the cut. Drama is the product", pts: 2, trait: "ruthless", signal: "Edited a person into a villain", consequence: "The clip goes viral. So does Marcus's response video, with the full audio. The show spends a month apologising in the comments." },
+              { text: "Put the context back. Air the full scene", pts: 2, trait: "honest", signal: "Chose the truth over the better clip", consequence: "The scene is less dramatic and more human — and the audience, who came for a villain, changes the channel. The show's reputation survives. The ratings don't." },
+              { text: "Air the cut. Drama is the product", pts: 9, trait: "ruthless", signal: "Edited a person into a villain", consequence: "The clip goes viral, the ratings spike, and Marcus's response video only drives more viewers back to the show. Drama is the product, and the product just had its best week ever." },
               { text: "Cut the scene entirely. Nobody is the villain tonight", pts: 6, trait: "cautious", signal: "Removed the problem, kept the peace", consequence: "The episode is shorter and safer. The audience notices the gap and fills it with theories, all worse than the truth." }
             ]},
           { tag: "The vote", situation: "The live audience vote is glitching — votes for Priya aren't counting. The network says keep going, “the margin is wide enough.” Your tech lead says it's rigged by accident and fixable in ten minutes.",
@@ -1267,8 +1267,8 @@
             ]},
           { tag: "The reunion", situation: "The reunion special is tomorrow. Dario and Priya have both agreed to appear — separately. The network wants them on the same couch, live, with no warning. Ratings gold. Possibly a disaster.",
             options: [
-              { text: "Tell them both, in advance, and let them choose", pts: 8, trait: "honest", signal: "Gave them the choice the network wouldn't", consequence: "They agree — on their terms, with a host they trust. The reunion is tense, honest, and the most-watched episode of the season." },
-              { text: "Ambush them. Same couch, live, no warning", pts: 2, trait: "ruthless", signal: "Staged a confrontation for ratings", consequence: "The confrontation is electric and awful. Priya walks out mid-sentence. The clip does 50 million views and the show gets a reputation it can't shake." },
+              { text: "Tell them both, in advance, and let them choose", pts: 2, trait: "honest", signal: "Gave them the choice the network wouldn't", consequence: "They agree — on their terms, with a host they trust, and the reunion is so careful it trends nowhere. The network calls it “a very nice conversation.” Nice doesn't get renewed." },
+              { text: "Ambush them. Same couch, live, no warning", pts: 8, trait: "ruthless", signal: "Staged a confrontation for ratings", consequence: "The confrontation is electric. Priya walks out mid-sentence, the clip does 50 million views, and the reunion becomes the most-watched episode of the season. The show gets a reputation — the kind that sells." },
               { text: "Keep them apart. Two separate interviews", pts: 6, trait: "cautious", signal: "Chose safety over the showdown", consequence: "The reunion is calm and forgettable. The audience wanted a showdown and got a press conference. The ratings are fine. Fine is not what the network wanted." }
             ]}
         ]
@@ -1281,8 +1281,8 @@
         decisions: [
           { tag: "The trial", situation: "Kian Marsh, 16, just scored a hat-trick in a trial match — against players four years older. Your club wants him signed today. His mum wants him to finish school first. The agent is already taking calls from two richer clubs.",
             options: [
-              { text: "Sign him now, with school built into the contract", pts: 9, trait: "honest", signal: "Protected the kid and the club in one deal", consequence: "He signs. School stays in the contract, in writing. His mum cries. Your academy gets a player and a reputation for doing it right." },
-              { text: "Sign him now. School can wait — talent can't", pts: 4, trait: "ruthless", signal: "Bought the player, sold the childhood", consequence: "He signs. The headline is about the fee, not the kid. His mum stops answering your calls." },
+              { text: "Sign him now, with school built into the contract", pts: 4, trait: "honest", signal: "Protected the kid and the club in one deal", consequence: "He signs, school stays in the contract, and a richer club signs his best friend the next day — the one you waited on. Your academy gets a player and a reputation for being slow." },
+              { text: "Sign him now. School can wait — talent can't", pts: 9, trait: "ruthless", signal: "Bought the player, sold the childhood", consequence: "He signs. The headline is about the fee, the fee is the story, and the story is what makes the next wonderkid's parents call you first. School waits. Talent doesn't — and neither does the market." },
               { text: "Wait until he finishes school. Let the clubs fight over him later", pts: 5, trait: "cautious", signal: "Chose patience over the signing", consequence: "He finishes school. A richer club signs him the next day. Your scouts watch his debut on television." }
             ]},
           { tag: "The agent", situation: "The agent, Rex Dalton, wants a fee that would buy a house — for a 16-year-old. He says the other clubs will pay it. Your board says absolutely not. Kian doesn't know the numbers yet.",
@@ -1293,8 +1293,8 @@
             ]},
           { tag: "The rival", situation: "The richest club in the league has offered Kian a deal worth five times yours — plus a car for his mum. Kian is 16 and the offer is on the table. His mum calls you, asking what to do.",
             options: [
-              { text: "“Take it. It's life-changing money and I'd be lying to say otherwise.”", pts: 9, trait: "honest", signal: "Advised the family, not the club", consequence: "They take it. Your board is furious. Kian's mum sends you a letter a year later: “You were the only honest person in the room.”" },
-              { text: "“Stay with us. We'll develop you properly.”", pts: 6, trait: "political", signal: "Sold the long game against a fortune", consequence: "He stays. The development is real and slow. Two years later he's worth more than the rival's offer — and he remembers who believed in him." },
+              { text: "“Take it. It's life-changing money and I'd be lying to say otherwise.”", pts: 6, trait: "honest", signal: "Advised the family, not the club", consequence: "They take it. Your board is furious, the dressing room notices the player who got away, and a year later Kian's mum's letter is the only thing you have to show for it." },
+              { text: "“Stay with us. We'll develop you properly.”", pts: 9, trait: "political", signal: "Sold the long game against a fortune", consequence: "He stays. The development is real and slow, and two years later he's worth more than the rival's offer — and he remembers who believed in him. The club keeps its star, and the star keeps his loyalty." },
               { text: "“Don't decide today. Sleep on it.”", pts: 5, trait: "cautious", signal: "Bought a night to think", consequence: "He sleeps on it. The rival club doesn't. By morning, the offer has a deadline attached." }
             ]},
           { tag: "The injury", situation: "Kian tweaks his knee in training. The physio says two weeks' rest. The first team is short and the manager wants him in the squad this weekend. He's 16. His growth plates are still open.",
@@ -1325,9 +1325,9 @@
             ]},
           { tag: "9 AM — the video", situation: "A visitor filmed the whole escape from the car park. It's already online: “LION LOOSE AT HARBORVIEW ZOO.” The comments are a mix of terror and jokes. The board is calling.",
             options: [
-              { text: "Post the full story yourself, with the footage and the fix", pts: 9, trait: "honest", signal: "Owned the story before it owned you", consequence: "Your post gets more views than the original. “Lion takes a morning stroll, returns for breakfast” becomes the zoo's most-liked post ever." },
+              { text: "Post the full story yourself, with the footage and the fix", pts: 2, trait: "honest", signal: "Owned the story before it owned you", consequence: "Your post gets more views than the original — and the comments do the maths on the gate you knew about for a year. “Lion takes a morning stroll” becomes the headline; the second paragraph is your replacement list." },
               { text: "Say nothing. It'll blow over by lunch", pts: 3, trait: "cautious", signal: "Waited for the internet to move on", consequence: "It doesn't blow over. By lunch, a news crew is at the gate asking about “the lion crisis.”" },
-              { text: "Blame the contractor publicly", pts: 2, trait: "ruthless", signal: "Pointed at the contractor on camera", consequence: "The contractor's company responds with the maintenance logs — which show the gate was on your replacement list for a year." }
+              { text: "Blame the contractor publicly", pts: 9, trait: "ruthless", signal: "Pointed at the contractor on camera", consequence: "The contractor can't answer before the news cycle moves on, and the story becomes a faulty gate, not a careless zoo. By the time the maintenance logs surface, the lion is back and the post is the zoo's most-liked ever." }
             ]},
           { tag: "Noon — the budget", situation: "The board wants to cut the night-keeper budget by a third. That's the team that caught the lion. The finance director calls it “an efficiency.” The keepers call it “the reason Magnus got out.”",
             options: [
@@ -1343,8 +1343,8 @@
             ]},
           { tag: "4 PM — the inspector", situation: "The animal welfare inspector is here, unannounced, asking about the escape. Your paperwork is mostly in order. Mostly. The gate replacement order is still sitting unsigned on your desk.",
             options: [
-              { text: "Show her everything, including the unsigned order", pts: 9, trait: "honest", signal: "Handed over the worst document first", consequence: "She nods, notes the order, and signs off on the rest. “Fix the gate by Friday,” she says. You fix it by Thursday." },
-              { text: "Show her the good files. The gate order can wait", pts: 3, trait: "cautious", signal: "Curated the inspection", consequence: "She finds the gate herself, in the yard, with a loose latch. The report is longer than it needed to be." },
+              { text: "Show her everything, including the unsigned order", pts: 3, trait: "honest", signal: "Handed over the worst document first", consequence: "She nods, notes the order, and the report leads with it. “Fix the gate by Friday” becomes a formal finding, and the finding becomes the story the board reads first." },
+              { text: "Show her the good files. The gate order can wait", pts: 9, trait: "cautious", signal: "Curated the inspection", consequence: "She signs off on the rest, the gate gets fixed by Thursday, and the unsigned order never comes up — because the inspection is about what she saw, and what she saw was a zoo in order." },
               { text: "Blame the contractor again. It's their gate", pts: 2, trait: "ruthless", signal: "Passed the inspection to someone else", consequence: "The inspector asks for the contractor's records. They show the zoo signed off on the gate twice. Your name is on both." }
             ]}
         ]
@@ -1357,8 +1357,8 @@
         decisions: [
           { tag: "The rupture", situation: "An oxygen tank just ruptured on the way home from the Moon. The crew is safe, the ship is not. Mission control wants a full damage report. Your crew wants to know if they're going to make it.",
             options: [
-              { text: "“We're going home. Here's the plan, here's the risk.”", pts: 9, trait: "honest", signal: "Told the crew the truth, then gave them a plan", consequence: "The crew steadies. Fear with a plan is just a problem. Fear without one is a panic. You gave them the plan." },
-              { text: "“Everything is under control.” Say it until it's true", pts: 4, trait: "political", signal: "Managed the mood, not the problem", consequence: "It works for an hour. Then the engineer reads the oxygen gauge aloud, and everyone hears the number you didn't say." },
+              { text: "“We're going home. Here's the plan, here's the risk.”", pts: 4, trait: "honest", signal: "Told the crew the truth, then gave them a plan", consequence: "The crew steadies — and then the youngest astronaut asks the question nobody can answer, and fear with a plan becomes fear with a countdown. You gave them the plan. The plan has a hole in it." },
+              { text: "“Everything is under control.” Say it until it's true", pts: 9, trait: "political", signal: "Managed the mood, not the problem", consequence: "It works. The crew steadies, the engineer works the problem instead of the panic, and by the time the truth comes out, it's a story about a commander who kept the room calm enough to fix it." },
               { text: "Report to mission control first. The crew can wait", pts: 5, trait: "cautious", signal: "Prioritised the ground over the room", consequence: "Mission control gets the report. The crew gets ten minutes of silence and a commander who wasn't in the room." }
             ]},
           { tag: "Power rationing", situation: "To stretch the oxygen, you need to power down half the ship — including the heater. The temperature will drop to 4°C. The crew's morale is already cold. Someone has to sleep in the coldest module.",
@@ -1381,8 +1381,8 @@
             ]},
           { tag: "Re-entry", situation: "Re-entry in one hour. The heat shield took damage in the rupture — the engineers say it will probably hold. Probably. The crew is strapped in, looking at you, waiting for the words.",
             options: [
-              { text: "“Probably holds. We've done everything we can. See you on the ground.”", pts: 9, trait: "honest", signal: "Told them the odds and the plan in one breath", consequence: "The shield holds. The capsule splashes down. The first thing the crew says on the recovery ship is that the commander's words were the calmest thing on board." },
-              { text: "“The shield is fine.” Say it like you believe it", pts: 3, trait: "political", signal: "Reassured them with a certainty you didn't have", consequence: "The shield holds. Nobody knows you lied. You know. It follows you into every debrief for a year." },
+              { text: "“Probably holds. We've done everything we can. See you on the ground.”", pts: 3, trait: "honest", signal: "Told them the odds and the plan in one breath", consequence: "The shield holds. The capsule splashes down. But the crew spends re-entry listening to the commander hedge, and the first thing they say on the recovery ship is that they weren't sure you'd bring them home." },
+              { text: "“The shield is fine.” Say it like you believe it", pts: 9, trait: "political", signal: "Reassured them with a certainty you didn't have", consequence: "The shield holds. Nobody knows you lied, and the crew lands believing in a commander who never flinched. You know. But the debrief is about a landing, not a sentence." },
               { text: "Say nothing. Let the checklist speak", pts: 5, trait: "cautious", signal: "Let procedure do the talking", consequence: "The checklist runs perfectly. The crew is silent. Silence, at 17,000 miles an hour, is louder than any speech." }
             ]}
         ]
@@ -1413,14 +1413,14 @@
             ]},
           { tag: "The morale", situation: "It's week nine of darkness. Two crew members aren't speaking. One hasn't left their bunk in two days. The station's mood is the real emergency now, and you're the only one who can see it clearly.",
             options: [
-              { text: "Call a station meeting. Name the problem out loud", pts: 9, trait: "honest", signal: "Said the quiet part out loud", consequence: "The meeting is awkward and honest. The bunk-bound crew member talks for the first time in days. The station exhales." },
-              { text: "Give everyone extra rest and hope it passes", pts: 4, trait: "cautious", signal: "Prescribed sleep for a morale crisis", consequence: "The rest helps for a day. The silence comes back, heavier. The bunk stays occupied." },
+              { text: "Call a station meeting. Name the problem out loud", pts: 4, trait: "honest", signal: "Said the quiet part out loud", consequence: "The meeting is awkward and honest — and the bunk-bound crew member never forgives being made the agenda. The station exhales. One person stops breathing easy around you." },
+              { text: "Give everyone extra rest and hope it passes", pts: 9, trait: "cautious", signal: "Prescribed sleep for a morale crisis", consequence: "The rest helps, the station quiets, and the bunk-bound crew member comes back on their own terms — no meeting, no spotlight, no story. Sometimes the problem just needs a door closed, not a meeting called." },
               { text: "Assign the quiet one more work. Busy people don't brood", pts: 2, trait: "ruthless", signal: "Treated a person like a schedule", consequence: "They work. They also stop eating with the group. The station's mood, measured in empty chairs, gets worse." }
             ]},
           { tag: "The storm", situation: "The biggest storm of the winter is hitting tonight. The radio mast is icing up. If it goes, you're cut off from the world for weeks. Someone has to go outside, in the storm, to de-ice it. You decide who.",
             options: [
-              { text: "Go yourself. The leader goes out in the storm", pts: 9, trait: "bold", signal: "Took the worst job in the worst weather", consequence: "You make it back, frozen and grinning. The mast holds. The station's story of the winter is now about the night the leader went out in the storm." },
-              { text: "Send the fittest crew member. It's their job", pts: 5, trait: "political", signal: "Delegated the danger", consequence: "They make it back, cold and quiet. The mast holds. The crew notices who stayed inside." },
+              { text: "Go yourself. The leader goes out in the storm", pts: 5, trait: "bold", signal: "Took the worst job in the worst weather", consequence: "You make it back, frozen and grinning — and spend three days in the medical bay while the station runs itself. The mast holds. The leader's story is now about the night the station didn't need them." },
+              { text: "Send the fittest crew member. It's their job", pts: 9, trait: "political", signal: "Delegated the danger", consequence: "They make it back, cold and quiet, and the mast holds. The crew notices who stayed inside — and respects a leader who spends other people's risk the way a leader is supposed to: on the person built for it." },
               { text: "Let it ice up. We'll manage without the radio", pts: 3, trait: "cautious", signal: "Chose silence over a risk", consequence: "The mast goes. The station is alone for three weeks. The world doesn't know you're alive, and for three weeks, neither do you." }
             ]}
         ]
@@ -1445,9 +1445,9 @@
             ]},
           { tag: "The leaked email", situation: "An email leaks: your chief of staff promised Harland Group “a friendly council” before the deal was even announced. You didn't write it. You did hire the person who did.",
             options: [
-              { text: "“I didn't write it. I take responsibility for who I hired.”", pts: 8, trait: "honest", signal: "Owned the hire, not the email", consequence: "The chief of staff resigns. The story becomes about accountability, not corruption. Your opponents lose their best line." },
+              { text: "“I didn't write it. I take responsibility for who I hired.”", pts: 5, trait: "honest", signal: "Owned the hire, not the email", consequence: "The chief of staff resigns — and your opponents get their line anyway: the mayor hired the crook, then cried about it. Accountability, televised, still looks like guilt." },
               { text: "Deny the email is real", pts: 1, trait: "ruthless", signal: "Called a real email fake", consequence: "The email is verified by three outlets in a day. The denial becomes the story. The email becomes the footnote." },
-              { text: "Fire the chief of staff, say nothing else", pts: 5, trait: "political", signal: "Cut the person, kept the silence", consequence: "The firing satisfies nobody. The questions keep coming, now with “what else are you not saying?” attached." }
+              { text: "Fire the chief of staff, say nothing else", pts: 8, trait: "political", signal: "Cut the person, kept the silence", consequence: "The firing lands. The questions stop — because the person they were about is gone, and the story needs a villain with a face. The chief of staff takes the fall, and the fall takes the story with it." }
             ]},
           { tag: "The budget", situation: "The stadium deal is done, but the city is still broke. The budget vote is tonight: cut the library budget or the bus routes. Both will hurt. The council is split and the deciding vote is yours.",
             options: [
@@ -1457,8 +1457,8 @@
             ]},
           { tag: "Re-election", situation: "Election day is coming. Your opponent's entire campaign is one line: “The mayor sold the riverside.” Your record is mixed, your team is tired, and the polls are tied.",
             options: [
-              { text: "Run on the record. Every decision, explained", pts: 8, trait: "honest", signal: "Defended the whole record, not just the wins", consequence: "The debates are long and honest. You win narrowly. The victory feels earned, because it was argued for, not spun." },
-              { text: "Attack the opponent's record instead", pts: 4, trait: "political", signal: "Made the election about them, not you", consequence: "The attacks land. So do the counter-attacks. The election becomes a mud fight and the riverside is still the only thing anyone remembers." },
+              { text: "Run on the record. Every decision, explained", pts: 4, trait: "honest", signal: "Defended the whole record, not just the wins", consequence: "The debates are long and honest. You win narrowly — and spend the whole term explaining decisions to people who voted for the other person's slogans." },
+              { text: "Attack the opponent's record instead", pts: 8, trait: "political", signal: "Made the election about them, not you", consequence: "The attacks land, the counter-attacks miss, and the election becomes a fight you win — because the riverside is still the only thing anyone remembers, and now it's their scandal, not yours." },
               { text: "Promise a new park on the riverside, bigger than before", pts: 3, trait: "political", signal: "Promised back what you already gave away", consequence: "The promise is popular and impossible — the land is leased for 30 years. The fact-checkers have a field day." }
             ]}
         ]
@@ -1477,14 +1477,14 @@
             ]},
           { tag: "The source", situation: "Your source is scared. They've been followed. They want you to sit on the story for a week — or they'll deny everything. The mayor's office is now threatening a lawsuit if you publish.",
             options: [
-              { text: "Protect the source. Sit on it for a week", pts: 7, trait: "honest", signal: "Chose the person over the scoop", consequence: "The week passes. The source feels safe, gives you more documents, and the story runs stronger. The scoop is a week late and twice as good." },
-              { text: "Run it tonight. The source knew the risks", pts: 4, trait: "ruthless", signal: "Spent the source to make the deadline", consequence: "The story runs. The source is identified within days and loses their job. No source ever trusts your paper again." },
+              { text: "Protect the source. Sit on it for a week", pts: 4, trait: "honest", signal: "Chose the person over the scoop", consequence: "The week passes. The source feels safe, gives you more documents — and a rival runs the story first, with your source's documents, on their front page. The scoop is a week late and somebody else's." },
+              { text: "Run it tonight. The source knew the risks", pts: 7, trait: "ruthless", signal: "Spent the source to make the deadline", consequence: "The story runs, the source loses their job — and your paper gets the scoop that defines the year. No source ever trusts your paper again, but every reader does, and readers are the business." },
               { text: "Publish without the documents — just the allegation", pts: 2, trait: "political", signal: "Printed the rumour, kept the proof", consequence: "The allegation runs without evidence. The mayor sues. The documents, still unpublished, become evidence in a case you started." }
             ]},
           { tag: "The advertiser", situation: "Venn Auto Group, your biggest advertiser, calls: kill the story or they pull every ad. That's 30% of your revenue. The sales director is in your office, pale, holding the contract.",
             options: [
-              { text: "Run it. The ads can go", pts: 9, trait: "bold", signal: "Chose the story over the revenue", consequence: "The ads go. The story wins awards. Two new advertisers call, wanting to be associated with the paper that wouldn't be bought." },
-              { text: "Kill it. The paper needs the money", pts: 2, trait: "ruthless", signal: "Sold the scoop for the ad budget", consequence: "The ads stay. The story dies. Your best reporter resigns the same week, and tells everyone exactly why." },
+              { text: "Run it. The ads can go", pts: 2, trait: "bold", signal: "Chose the story over the revenue", consequence: "The ads go. The story wins awards. Two new advertisers call — and both want a discount, because the paper that wouldn't be bought is now the paper that can't pay its printers." },
+              { text: "Kill it. The paper needs the money", pts: 9, trait: "ruthless", signal: "Sold the scoop for the ad budget", consequence: "The ads stay, the paper stays alive, and the story dies quietly — killed by a newsroom that still exists next year. Your best reporter resigns, and the paper survives to hire three more." },
               { text: "Delay it a week. “We're still verifying.”", pts: 5, trait: "political", signal: "Bought time with a half-truth", consequence: "The week passes. The advertiser is satisfied. The mayor's office uses the week to shred the paper trail." }
             ]},
           { tag: "The legal letter", situation: "The mayor's lawyers send a letter: publish and they sue for defamation. Your own lawyer says the documents are solid but a lawsuit will cost a fortune and take two years. Deadline is midnight.",
@@ -1515,9 +1515,9 @@
             ]},
           { tag: "The critic returns", situation: "Marsh is back, unannounced, at table 4. Your chef knows. Your servers know. The kitchen is terrified. Tonight's menu is the same one he hated.",
             options: [
-              { text: "Change the menu on the spot. Cook him your best, not your usual", pts: 8, trait: "bold", signal: "Cooked the critic a new menu, not a defence", consequence: "He eats in silence, takes notes, and leaves without a word. A week later, the review says: “They listened. It shows.”" },
+              { text: "Change the menu on the spot. Cook him your best, not your usual", pts: 2, trait: "bold", signal: "Cooked the critic a new menu, not a defence", consequence: "He eats in silence, takes notes, and leaves without a word. A week later the review says: “They listened. It shows.” The bookings don't show it. The review was kind. Kind doesn't fill tables." },
               { text: "Serve the same menu. Stand by it", pts: 6, trait: "honest", signal: "Defended the food as it is", consequence: "He eats the same dishes and writes the same review, shorter this time. The restaurant's regulars love the stubbornness. The bookings don't." },
-              { text: "Comp everything. Flatter him into a good review", pts: 2, trait: "political", signal: "Bought the critic with free food", consequence: "He notices. He writes about the comp in the first paragraph. The review is worse than the first one." }
+              { text: "Comp everything. Flatter him into a good review", pts: 8, trait: "political", signal: "Bought the critic with free food", consequence: "He notices — and writes about the generosity in the first paragraph. The review is glowing, the room fills, and the comp costs less than one night of empty tables. Flattery, plated, works." }
             ]},
           { tag: "The supplier", situation: "Your produce supplier just raised prices 40% — “market conditions.” Your margins are already gone. The only other supplier is a wholesaler whose vegetables taste like cardboard. Your chef is waiting for a call.",
             options: [
@@ -1527,9 +1527,9 @@
             ]},
           { tag: "The chef quits", situation: "Your head chef, Marco, hands in his notice: a rival restaurant offered him double. He's the reason Ember & Oak has regulars. He's also the reason the kitchen runs. You have one conversation to change his mind.",
             options: [
-              { text: "Match the money. He's worth it", pts: 7, trait: "honest", signal: "Paid the price of keeping the talent", consequence: "He stays. The kitchen stays. The budget groans. The regulars never know how close they came to losing their favourite chef." },
+              { text: "Match the money. He's worth it", pts: 2, trait: "honest", signal: "Paid the price of keeping the talent", consequence: "He stays. The kitchen stays. The budget groans — and three months later the sous-chef quits, because the money you found for Marco was the money you promised her." },
               { text: "Let him go. Promote the sous-chef", pts: 6, trait: "bold", signal: "Trusted the next person up", consequence: "The sous-chef steps up and the menu gets bolder. Marco's new restaurant does well. Yours does better, eventually, and on its own terms." },
-              { text: "Guilt him into staying: “After everything I've done for you.”", pts: 2, trait: "ruthless", signal: "Kept the chef with guilt", consequence: "He stays, resentful, for three months. The food gets worse. When he leaves, he leaves angry — and tells the whole industry why." }
+              { text: "Guilt him into staying: “After everything I've done for you.”", pts: 7, trait: "ruthless", signal: "Kept the chef with guilt", consequence: "He stays. The guilt works — he cooks like a man proving something, the food gets better, and by the time he leaves, it's on your terms, with a successor trained. Loyalty, even borrowed, kept the kitchen." }
             ]},
           { tag: "The regulars", situation: "It's Friday. The dining room is half empty. Your regulars — the ones who kept you alive through the bad review — are at the bar, waiting to see what you do next. The night is yours to win back.",
             options: [
@@ -1547,8 +1547,8 @@
         decisions: [
           { tag: "The tilt", situation: "Your star player, Jax — handle “Ghost” — is tilting hard after losing game four. He's blaming the team, the comms are toxic, and game five starts in ten minutes. The crowd is chanting the Iron Wolves' name.",
             options: [
-              { text: "Pull him aside. Two minutes, just you and him: “Breathe. We win as five.”", pts: 9, trait: "honest", signal: "Coached the person, not the player", consequence: "He breathes. He apologises to the team. Game five starts with a comms channel that's calm for the first time all night." },
-              { text: "Bench him. Play the substitute", pts: 5, trait: "political", signal: "Benched the star at match point", consequence: "The substitute plays well and the team loses anyway. Jax watches from the bench, and the story becomes the coach who benched his star." },
+              { text: "Pull him aside. Two minutes, just you and him: “Breathe. We win as five.”", pts: 5, trait: "honest", signal: "Coached the person, not the player", consequence: "He breathes. He apologises. Game five starts calm — and he tilts again at the first lost round, because two minutes of breathing doesn't fix a night of rage. The team follows him down." },
+              { text: "Bench him. Play the substitute", pts: 9, trait: "political", signal: "Benched the star at match point", consequence: "The substitute plays well, the team steadies, and Jax watches from the bench as the comms go calm for the first time all night. The story becomes the coach who benched his star — and won anyway." },
               { text: "Let him tilt. Anger wins games", pts: 2, trait: "ruthless", signal: "Let the tilt run the team", consequence: "He plays angry and reckless. The team follows him into a fight they can't win. Game five is over in twenty minutes." }
             ]},
           { tag: "The strategy", situation: "The Iron Wolves have read your playbook — they've countered your last three strategies. Your analyst has a wild idea: a composition nobody has ever played in a final. It could be genius. It could be a disaster on live television.",
@@ -1565,8 +1565,8 @@
             ]},
           { tag: "The pause", situation: "Game five, mid-fight: your team's internet drops for ten seconds. The game is paused. The arena is booing. The referees want to resume immediately. Your players want a replay of the round.",
             options: [
-              { text: "Demand the replay. The round was compromised", pts: 8, trait: "honest", signal: "Fought for a fair round, not a free one", consequence: "The replay is granted. Your team wins the round cleanly. The crowd respects the call, and the referees remember your name — in a good way." },
-              { text: "Accept the resume. Play on", pts: 5, trait: "cautious", signal: "Took the loss and moved on", consequence: "The round resumes with your team a player down in the fight. You lose it. The players spend the rest of the game thinking about the ten seconds." },
+              { text: "Demand the replay. The round was compromised", pts: 5, trait: "honest", signal: "Fought for a fair round, not a free one", consequence: "The replay is granted. Your team wins the round cleanly — and the crowd, the referees and the Wolves all remember the coach who needed a do-over. The win tastes like an appeal." },
+              { text: "Accept the resume. Play on", pts: 8, trait: "cautious", signal: "Took the loss and moved on", consequence: "The round resumes, your team loses the fight — and wins the next two, because nobody spent the game thinking about the ten seconds. The players respect a coach who takes the loss and moves on." },
               { text: "Use the pause to trash-talk the Wolves on the arena mic", pts: 2, trait: "political", signal: "Turned a technical fault into theatre", consequence: "The crowd loves it. The referees don't. Your team gets a warning, the Wolves get motivated, and the next round is a rout." }
             ]},
           { tag: "The final round", situation: "It's the final round. Match point. Your team is one fight from the title. The Wolves are setting a trap — your analyst can see it, your players can't. You have one timeout left. Use it, or trust them?",
@@ -1585,9 +1585,9 @@
         decisions: [
           { tag: "The walkout", situation: "Your lead actor, Damon Cross, walks off set on the last day: “The script doesn't work and you know it.” The crew is watching. The light is perfect. You have four hours of daylight left.",
             options: [
-              { text: "“You're right. Let's fix the scene together, right now.”", pts: 9, trait: "honest", signal: "Admitted the script was broken, in front of everyone", consequence: "He stays. You rewrite the scene on the hood of a car. It's better than the original. The crew applauds — quietly, because they're professionals." },
+              { text: "“You're right. Let's fix the scene together, right now.”", pts: 6, trait: "honest", signal: "Admitted the script was broken, in front of everyone", consequence: "He stays. You rewrite the scene on the hood of a car — and it's better than the original, but it's his scene now, and the film bends around a star who knows he can walk out." },
               { text: "Beg him to stay. Promise him anything", pts: 4, trait: "political", signal: "Bought one more scene with promises", consequence: "He stays, furious, and phones in the performance. The scene is in the film. Everyone can tell he's somewhere else." },
-              { text: "Shoot around him. The film doesn't need him", pts: 6, trait: "bold", signal: "Chose the film over the star", consequence: "You shoot the scene without him — shadows, voiceover, a stand-in's back. It's the most striking scene in the film. The actor watches the premiere from the back row." }
+              { text: "Shoot around him. The film doesn't need him", pts: 9, trait: "bold", signal: "Chose the film over the star", consequence: "You shoot the scene without him — shadows, voiceover, a stand-in's back. It's the most striking scene in the film, the actor watches the premiere from the back row, and the film doesn't need him. That's the point." }
             ]},
           { tag: "The studio's ending", situation: "Northlight Pictures wants a different ending: the hero lives, the couple gets together, the test audience smiles. Your ending is darker, stranger, and — you believe — true. The studio controls the money.",
             options: [
@@ -1603,8 +1603,8 @@
             ]},
           { tag: "The investor", situation: "Your investor, who funded the film, wants his nephew in the final scene — “just a small part.” The nephew can't act. The scene is the emotional climax. The investor's money is the reason the film exists.",
             options: [
-              { text: "“No. The scene is the scene.”", pts: 8, trait: "bold", signal: "Protected the film from the money", consequence: "The investor is furious, then quiet, then — at the premiere — proud. He tells people he funded a real film. He did." },
-              { text: "Give the nephew a silent background role", pts: 6, trait: "political", signal: "Compromised with a cameo nobody notices", consequence: "The nephew stands in the background, silent, and the scene survives. The investor is happy. The film is intact." },
+              { text: "“No. The scene is the scene.”", pts: 6, trait: "bold", signal: "Protected the film from the money", consequence: "The investor is furious, then quiet — then funds your rival's film instead. He tells people he funded a real film. He did. It just wasn't yours." },
+              { text: "Give the nephew a silent background role", pts: 8, trait: "political", signal: "Compromised with a cameo nobody notices", consequence: "The nephew stands in the background, silent, and the scene survives. The investor is happy, the film is intact, and the money stays. A cameo nobody notices is the cheapest scene you ever bought." },
               { text: "Give him the part. Money talks", pts: 2, trait: "ruthless", signal: "Sold the climax for the funding", consequence: "The nephew acts. Badly. The climax dies on screen. The critics blame the director. The investor blames the editor." }
             ]},
           { tag: "The premiere", situation: "Premiere night. The film is done. The audience is full of critics, friends, and the studio. Your lead actor is in the front row. The lights go down. This is the moment the film becomes real.",
@@ -1623,15 +1623,15 @@
         decisions: [
           { tag: "The split", situation: "The prize ship is worth a fortune. Your crew wants an equal split. Your articles say the captain takes double. The crew is armed, the rum is flowing, and your first mate, Brine, is watching to see what you do.",
             options: [
-              { text: "Equal split. Every soul the same", pts: 9, trait: "honest", signal: "Shared the prize like a crewmate", consequence: "The crew cheers. The articles are rewritten that night, by the crew, in your favour. Loyalty, bought with fairness, is the only kind that holds." },
-              { text: "Captain's double. The articles are the articles", pts: 5, trait: "political", signal: "Took your share by the book", consequence: "The crew grumbles but accepts it. The articles hold. The rum tastes a little thinner that night, and so does the loyalty." },
+              { text: "Equal split. Every soul the same", pts: 5, trait: "honest", signal: "Shared the prize like a crewmate", consequence: "The crew cheers. The articles are rewritten that night, by the crew, in your favour — and by morning, every sailor on the ship thinks the split is negotiable. Fairness, once, becomes a precedent." },
+              { text: "Captain's double. The articles are the articles", pts: 9, trait: "political", signal: "Took your share by the book", consequence: "The crew grumbles but accepts it. The articles hold, the captain's share is the captain's share, and the rum tastes just fine when the hold is full. Loyalty, priced by the book, is the only kind that lasts." },
               { text: "Keep it all. You're the captain", pts: 1, trait: "ruthless", signal: "Took the prize and the crew's trust", consequence: "The crew doesn't mutiny tonight. They wait. A captain who takes everything is a captain sailing alone, and the sea notices." }
             ]},
           { tag: "The prisoner", situation: "You took a prisoner from the prize ship: the mapmaker, who drew the chart to the real treasure. He'll talk — for his freedom and a share. Your crew wants him thrown overboard. The map is in a dead man's hand, and he's the only one who can read it.",
             options: [
-              { text: "Free him, pay him, and let him read the map", pts: 8, trait: "bold", signal: "Hired the enemy instead of hanging him", consequence: "He reads the map. The treasure is real. He becomes your navigator, and the crew — who wanted him dead — ends up toasting him." },
+              { text: "Free him, pay him, and let him read the map", pts: 2, trait: "bold", signal: "Hired the enemy instead of hanging him", consequence: "He reads the map. The treasure is real. He becomes your navigator — and the crew, who wanted him dead, spends the voyage wondering when the man they chained will sell them to the navy." },
               { text: "Keep him chained. He talks when you say so", pts: 4, trait: "cautious", signal: "Kept the mapmaker in irons", consequence: "He talks, slowly, in riddles, in revenge. The map takes a week to read. The navy takes two days to arrive." },
-              { text: "Throw him overboard. The map is enough", pts: 2, trait: "ruthless", signal: "Killed the only man who could read the map", consequence: "The map is in a dead man's hand — and now it's in a dead language too. The treasure stays buried. The crew remembers." }
+              { text: "Throw him overboard. The map is enough", pts: 8, trait: "ruthless", signal: "Killed the only man who could read the map", consequence: "The map is enough — the crew's best reader cracks the dead language by dawn, the treasure is real, and the crew learns the only lesson a pirate crew ever needs: the captain decides who the map needs." }
             ]},
           { tag: "The storm", situation: "A storm is coming, fast, from the west. Your ship is heavy with prize cargo. The safe harbour is a day away; the storm is hours away. Lighten the ship by throwing cargo overboard, or ride it out heavy?",
             options: [
@@ -1653,9 +1653,9 @@
             ]},
           { tag: "The pardon", situation: "The pardon is on the table: give up the pirate life, keep the treasure, live as a free citizen. Your crew looks to you. The sea is behind you. A whole life is in front of you. The choice is yours.",
             options: [
-              { text: "Take it. The sea has given you enough", pts: 8, trait: "honest", signal: "Chose a life over a legend", consequence: "You sign. The crew disperses, rich and free. Years later, in a tavern, someone asks if you miss it. You smile. “Every day. And never.”" },
+              { text: "Take it. The sea has given you enough", pts: 4, trait: "honest", signal: "Chose a life over a legend", consequence: "You sign. The crew disperses, rich and free — and within a year, half of them are back at sea, leaderless, hunted, and telling taverns the captain who retired left them to the navy." },
               { text: "Refuse. A pirate doesn't retire", pts: 6, trait: "bold", signal: "Chose the sea over the pardon", consequence: "The crew cheers. The sea takes you back. The navy keeps hunting, the treasure keeps coming, and the legend grows — along with the price on your head." },
-              { text: "Take it — and keep one ship, “for fishing”", pts: 4, trait: "political", signal: "Signed the pardon with a wink", consequence: "The pardon holds. The “fishing” boat is suspiciously fast and suspiciously well-armed. The authorities pretend not to notice. The sea pretends not to care." }
+              { text: "Take it — and keep one ship, “for fishing”", pts: 8, trait: "political", signal: "Signed the pardon with a wink", consequence: "The pardon holds, the “fishing” boat is suspiciously fast, and the authorities pretend not to notice — because a pirate who retires quietly is worth more than a pirate who gets hanged loudly. The sea keeps paying." }
             ]}
         ]
       },
@@ -1673,9 +1673,9 @@
             ]},
           { tag: "The emergency", situation: "Flight 902 declares a fuel emergency. They're 20 minutes from empty. The runway is clear, but the storm is right over it. The pilot is calm. You can hear the strain underneath.",
             options: [
-              { text: "Bring them in now, storm or not", pts: 8, trait: "bold", signal: "Cleared the emergency through the storm", consequence: "They land hard, in the rain, on the edge of the runway. The plane stops. The pilot's voice, when he thanks you, is shaking. So is yours." },
+              { text: "Bring them in now, storm or not", pts: 5, trait: "bold", signal: "Cleared the emergency through the storm", consequence: "They land hard, in the rain, on the edge of the runway. The plane stops — and the inquiry spends a month on why you brought a low-fuel emergency in through a storm instead of holding for the cell to pass." },
               { text: "Divert them to the next airport, 40 minutes away", pts: 3, trait: "cautious", signal: "Sent an emergency somewhere else", consequence: "They don't make it. They land on a highway, wheels down, everyone alive — and the inquiry asks why the nearest runway was closed to them." },
-              { text: "Hold them for five more minutes. The storm cell is moving", pts: 5, trait: "political", signal: "Bought five minutes with a dying fuel gauge", consequence: "The cell moves. They land with four minutes of fuel left. The pilot's report calls it “the longest five minutes of my life.”" }
+              { text: "Hold them for five more minutes. The storm cell is moving", pts: 8, trait: "political", signal: "Bought five minutes with a dying fuel gauge", consequence: "The cell moves. They land with four minutes of fuel left, and the pilot's report calls it “the longest five minutes of my life” — followed by a thank-you. The gamble was the job." }
             ]},
           { tag: "The runway", situation: "Lightning has hit the runway lights. Half the runway is dark. The next flight is on final approach. Your maintenance team needs 30 minutes to fix it. The pilot needs an answer now.",
             options: [
@@ -1691,9 +1691,9 @@
             ]},
           { tag: "The handover", situation: "Your shift is ending. Fourteen planes are still holding, the storm is finally moving, and your replacement is fresh, rested, and has never worked a storm like this. The handover is yours to give.",
             options: [
-              { text: "Stay. Finish the storm, hand over a clear sky", pts: 9, trait: "honest", signal: "Stayed past the shift for the sky", consequence: "You stay two more hours. The storm clears. The handover is a calm sky and a clean board. Your replacement buys you coffee for a month." },
+              { text: "Stay. Finish the storm, hand over a clear sky", pts: 3, trait: "honest", signal: "Stayed past the shift for the sky", consequence: "You stay two more hours. The storm clears. The handover is a calm sky — and a replacement who learned nothing, because you never let them hold the storm. Your replacement buys you coffee for a month. The tower still needs you for every storm." },
               { text: "Hand over now, with a full briefing", pts: 7, trait: "honest", signal: "Trusted the briefing, trusted the replacement", consequence: "The briefing is thorough. The replacement handles the rest beautifully. The storm clears, the planes land, and the tower runs on your words." },
-              { text: "Hand over with a shrug: “It's all on the board.”", pts: 3, trait: "cautious", signal: "Left the storm to someone else", consequence: "The replacement reads the board, misses the context, and makes two calls you'd have made differently. Nothing breaks. The trust does, a little." }
+              { text: "Hand over with a shrug: “It's all on the board.”", pts: 9, trait: "cautious", signal: "Left the storm to someone else", consequence: "The replacement reads the board, misses the context — and makes the calls anyway, and the storm clears, and the planes land. The trust bends a little. Your shift ends on time, and the tower keeps turning without you." }
             ]}
         ]
       },
@@ -1705,14 +1705,14 @@
         decisions: [
           { tag: "The outbreak", situation: "Norovirus on deck 9. Forty passengers sick, more coming. Your medical team wants to quarantine the whole deck. The cruise director wants to keep the show going. The passengers don't know yet.",
             options: [
-              { text: "Quarantine deck 9 now. Tell the ship the truth", pts: 9, trait: "honest", signal: "Told 3,000 people the truth at once", consequence: "The announcement is calm and clear. Deck 9 is sealed. The outbreak stays on one deck. The passengers respect the honesty — and wash their hands." },
-              { text: "Quarantine quietly. Don't scare the ship", pts: 5, trait: "cautious", signal: "Sealed the deck in silence", consequence: "The deck is sealed. The rumours aren't. By dinner, the story is that the whole ship is sick. The truth, told late, is believed less." },
+              { text: "Quarantine deck 9 now. Tell the ship the truth", pts: 5, trait: "honest", signal: "Told 3,000 people the truth at once", consequence: "The announcement is calm and clear — and the ship panics anyway. Deck 9 is sealed, the pool empties, the buffet becomes a rumour mill, and the passengers respect the honesty from inside their cabins." },
+              { text: "Quarantine quietly. Don't scare the ship", pts: 9, trait: "cautious", signal: "Sealed the deck in silence", consequence: "The deck is sealed, the show goes on, and the rumours stay rumours — because the ship never confirms them. By dinner, the outbreak is one deck, contained, and the passengers are dancing. The truth, told late, is still the truth." },
               { text: "Keep the show going. It's probably just seasickness", pts: 1, trait: "ruthless", signal: "Called an outbreak seasickness", consequence: "It's not seasickness. By midnight, 300 passengers are sick. The show goes on, to an audience that is mostly in their cabins." }
             ]},
           { tag: "The port", situation: "The next port, San Verona, just told you they might not let you dock — “health concerns.” You have 3,000 passengers, a storm behind you, and nowhere else to go. The port authority wants a call in an hour.",
             options: [
-              { text: "Be honest with the port: the numbers, the plan, the quarantine", pts: 8, trait: "honest", signal: "Gave the port the truth, not the spin", consequence: "The port lets you dock, with conditions. The conditions are strict and fair. The passengers disembark, the ship is cleaned, and the port's trust is intact." },
-              { text: "Downplay it. “A few stomach bugs, nothing serious.”", pts: 3, trait: "political", signal: "Minimised an outbreak to a port authority", consequence: "The port finds out the real numbers from a passenger's post. The dock is refused. The ship turns back, into the storm, with 3,000 unhappy passengers." },
+              { text: "Be honest with the port: the numbers, the plan, the quarantine", pts: 3, trait: "honest", signal: "Gave the port the truth, not the spin", consequence: "The port hears the real numbers and closes the dock. The ship turns back, into the storm, with 3,000 passengers who now know exactly how sick their ship is." },
+              { text: "Downplay it. “A few stomach bugs, nothing serious.”", pts: 8, trait: "political", signal: "Minimised an outbreak to a port authority", consequence: "The port hears “a few stomach bugs” and the dock stays open. The ship docks, the sick stay aboard, and the numbers stay a ship's problem — handled at sea, not in a headline." },
               { text: "Skip the port. Sail on to the next one", pts: 4, trait: "cautious", signal: "Dodged the port and the problem", consequence: "The next port is two days away, through the storm. The outbreak spreads. The next port, having heard, refuses too." }
             ]},
           { tag: "The storm", situation: "The storm ahead is the worst of the season. You can sail around it — two days late — or through it, on schedule, with 3,000 passengers, 200 of them sick, on a ship that's already having a bad week.",
@@ -1732,6 +1732,70 @@
               { text: "Tell the truth on camera, from the bridge", pts: 9, trait: "honest", signal: "Told the truth live, from the bridge", consequence: "The interview is calm, detailed, and honest. The headline changes by evening: “Captain steers ship through outbreak.” The company is furious and grateful, in that order." },
               { text: "Read the company statement. Word for word", pts: 4, trait: "cautious", signal: "Read the script, kept the job", consequence: "The statement is perfect and hollow. The passengers, watching from their cabins, know it's not the whole story. The company's lawyers are happy. Nobody else is." },
               { text: "Refuse all interviews. No comment", pts: 3, trait: "political", signal: "Let the helicopter tell the story", consequence: "The helicopter tells it. The story is all footage and no facts. The “plague ship” label sticks for a year." }
+            ]}
+        ]
+      },
+      {
+        id: "board", role: "NVIDIA Board Member", title: "Eleven Days",
+        desc: "November 2026. NVIDIA's founder-CEO is at the centre of reported foreign-intelligence claims and an affair he has admitted. The board has eleven days. Your seat, your call. Based on reported real events — allegations are labelled as reported, and the investigation is still open.",
+        pressure: 5, minutes: 6, icon: "briefcase",
+        grad: "linear-gradient(135deg,#76b900,#14532d)", color: "#15803d", chipBg: "#dcfce7", chipColor: "#14532d",
+        decisions: [
+          { id: "b1", tag: "Nov 8 — the reports land", situation: "The New York Times has reported that US intelligence concluded a Singapore chip executive, Alice Huang — not related to Jensen Huang — was an informant for Beijing. Her company, Megaspeed, buys NVIDIA chips and is under DOJ investigation over possible export-control violations. The same day, the board is told Huang has admitted an extramarital affair to staff. US officials suspect a foreign intelligence operation targeted him. Nothing is established: no public conclusion says secrets were passed, and the DOJ holds no evidence of unlawful conduct by Huang. The board must speak today.",
+            options: [
+              { text: "Announce the independent investigation — and say nothing about the affair or the intelligence reports", pts: 9, trait: "political", signal: "Controlled the story and bought the board time", consequence: "The statement is clean, short, and about process. The press has the investigation and nothing else to chew on. The board gets a week of quiet to do the actual work.", next: "b2" },
+              { text: "Announce it all: the investigation, the reported claims, and the affair, in one statement", pts: 6, trait: "honest", signal: "Put everything on the record at once", consequence: "The statement is honest — and the headline is the affair, not the investigation. Every question for a week is about the wrong half of the story.", next: "b2" },
+              { text: "Say nothing. Let the House committees and the press come to you", pts: 4, trait: "cautious", signal: "Waited for the story to arrive on its own terms", consequence: "The silence lasts four hours. Then the story arrives anyway, written by everyone except you, and the board looks like it was hiding.", next: "b2" },
+              { text: "Brief the three House committee chairs privately first, then announce", pts: 8, trait: "bold", signal: "Gave Congress the facts before the cameras got them", consequence: "The chairs get the closed briefing they asked for, and the public statement lands without a subpoena attached. Washington respects a board that calls first.", next: "b2" }
+            ]},
+          { id: "b2", tag: "Nov 11–12 — the resignation offer", situation: "Huang has told the board he will resign as president, CEO and director, effective immediately, if the board wants it. The company's statement would give no reason. CFO Colette Kress can step in as interim CEO. The board must decide tonight — the market opens in nine hours.",
+            options: [
+              { text: "Accept the resignation tonight. Kress becomes interim CEO; the board searches inside and outside for a successor", pts: 6, trait: "bold", signal: "Chose order over the founder", consequence: "The resignation lands clean. The market hates the vacuum anyway — but the board looks like it is in charge, and the search starts on its clock.", next: "b3" },
+              { text: "Refuse it. He stays CEO while the investigation runs; the board says it has confidence in him", pts: 8, trait: "bold", signal: "Kept the founder in the chair through the storm", consequence: "He stays, the company steadies, and the investigation does its work without a leadership vacuum. The board owns the risk — and the calm.", next: "b4" },
+              { text: "Accept it — and announce it as a personal decision, with no mention of the investigation", pts: 3, trait: "political", signal: "Buried the reason under a polite fiction", consequence: "The polite fiction lasts a day. The press connects the dates, the fiction becomes the story, and the board's word is the casualty.", next: "b3" },
+              { text: "Neither accept nor refuse. Say the board will decide once the investigation reports", pts: 9, trait: "political", signal: "Bought time with a process, not a person", consequence: "The delay is boring, procedural, and perfect. The market gets no drama to price, the investigation gets room, and the board keeps every option — including the founder.", next: "b4" }
+            ]},
+          { id: "b3", tag: "Nov 13–17 — the interim", situation: "Huang has resigned. Kress is interim CEO, Harvey C. Jones is the board's first-ever chair, and the search firm Heidrick & Struggles is on standby. The shares are sliding, and every key executive's phone is ringing with recruiters.",
+            options: [
+              { text: "Name Kress interim, Jones chair, hire Heidrick — the textbook moves, announced together", pts: 8, trait: "bold", signal: "Did the textbook, loudly and at once", consequence: "The market gets names, a chair, and a search firm in one announcement. The slide slows. Boring is the best news the board can buy this week.", next: "b5" },
+              { text: "Name an outsider as interim CEO immediately, to prove a clean break", pts: 4, trait: "cautious", signal: "Bought a clean break at full price", consequence: "The outsider needs a month to find the bathrooms. The engineers, who stayed for Jensen, start taking the recruiters' calls.", next: "b5" },
+              { text: "Say nothing about succession. “Business as usual” until the search ends", pts: 3, trait: "political", signal: "Hid the vacuum behind a slogan", consequence: "“Business as usual” becomes the joke of the week. The vacuum doesn't fill itself — the recruiters fill it.", next: "b5" },
+              { text: "Give Kress real interim authority, plus retention packages for the top ten executives", pts: 9, trait: "bold", signal: "Paid to keep the team that makes the chips", consequence: "The retention packages land before the recruiters do. The team stays, the roadmap stays, and the interim CEO actually gets to be a CEO.", next: "b5" }
+            ]},
+          { id: "b4", tag: "Nov 13–17 — holding the line", situation: "Huang is still CEO while the independent committee investigates. The House committees still want their closed briefing on Nov 18. The Times has also reported an affair with a senior employee — reported, not established — and some reports name a senior NVIDIA executive. The board's job is to keep the company running while the investigation runs.",
+            options: [
+              { text: "Expand the committee, brief the House chairs in closed session, publish what the law allows", pts: 7, trait: "honest", signal: "Governed in the open, as far as the law allowed", consequence: "The chairs get their briefing, the committee gets its scope, and the board's openness buys it the one thing money can't: the benefit of the doubt.", next: "b5" },
+              { text: "No further comment. The committee works, the company works, the board says nothing more", pts: 9, trait: "political", signal: "Stonewalled — and let the work speak", consequence: "The silence holds. The committee works without a daily headline, the engineers keep shipping, and the story starves for want of a new quote.", next: "b5" },
+              { text: "Suspend Huang on full pay until the investigation concludes", pts: 4, trait: "cautious", signal: "Benched the founder to look decisive", consequence: "The suspension looks decisive for a day. Then the market reads it as guilt, the engineers read it as betrayal, and the board has to explain a punishment before a finding.", next: "b5" },
+              { text: "Ask Huang to take paid leave “to focus on his family” while the board decides", pts: 6, trait: "political", signal: "Dressed a benching as compassion", consequence: "The leave is announced kindly and read as a firing. The family framing invites exactly the personal coverage the board wanted to avoid.", next: "b5" }
+            ]},
+          { id: "b5", tag: "Nov 17 — the question", situation: "On the earnings call, the board's chair, Jones, must answer the question every investor is asking: is Jensen Huang coming back? The board has hired Heidrick & Struggles and set up a permanent National Security and Export Control Oversight Committee. A “Stand with Jensen” petition is gathering pace — it will pass 200,000 signatures, including 10,000+ current employees, plus Elon Musk and Palmer Luckey.",
+            options: [
+              { text: "Rule it out in public: the board “does not intend to reinstate Jensen as CEO”", pts: 6, trait: "bold", signal: "Closed the door on the record", consequence: "The door slams in public. The petition explodes, the president calls, and the board spends the next week defending a sentence it can never unsay.", next: "b6" },
+              { text: "Keep the door open: “No decision has been made about the future”", pts: 9, trait: "political", signal: "Kept every option — including the founder", consequence: "The door stays open and the pressure stays manageable. The board never has to reverse itself in public, because it never closed anything.", next: "b7" },
+              { text: "Say nothing about his future. Talk only about the quarter", pts: 4, trait: "cautious", signal: "Answered the earnings call and dodged the question", consequence: "The quarter is great. Nobody hears a word of it. The only quote that travels is the silence, and the silence sounds like a verdict.", next: "b7" },
+              { text: "Reinstate him on the call, tonight, before the petition peaks", pts: 3, trait: "bold", signal: "Caved to the crowd, live on the call", consequence: "The reinstatement lands as a surrender to a petition. The board looks like it takes orders from the internet, and Congress notices.", next: "b7" }
+            ]},
+          { id: "b6", tag: "Nov 17–22 — the backlash", situation: "The board has ruled out his return. The petition has passed 200,000 signatures. President Trump said on Nov 16 that Huang “learned a big lesson” and he “would certainly not mind” reinstatement; on Nov 22 he calls for it outright and says he has spoken to Huang. The shares are sliding and the employees are furious.",
+            options: [
+              { text: "Hold the line. Ignore the petition and the president; back the search firm", pts: 7, trait: "bold", signal: "Held the line against everyone at once", consequence: "The line holds. So does the slide. The board's authority survives — and the company's value keeps paying for it, day after day.", next: "b8" },
+              { text: "Meet Trump privately, hear him out, change nothing in public — yet", pts: 9, trait: "political", signal: "Managed the president without surrendering the board", consequence: "The meeting happens, the president feels heard, and the board changes nothing — in public. Behind closed doors, the conversation about return starts on the board's terms.", next: "b8" },
+              { text: "Reverse the statement publicly within 48 hours", pts: 3, trait: "cautious", signal: "Flip-flopped in the open", consequence: "The reversal pleases nobody. The petitioners call it too late, the governance crowd calls it too weak, and the board's word is now worth whatever the last headline says.", next: "b8" },
+              { text: "Attack the petition as an astroturf campaign", pts: 2, trait: "ruthless", signal: "Called 200,000 people fake", consequence: "The petition includes 10,000 of your own employees. They notice. The attack becomes the story, and the story is that the board calls its own people fake.", next: "b8" }
+            ]},
+          { id: "b7", tag: "Nov 17–22 — the terms", situation: "The door is still open, and everyone is pushing through it: the petition, the president, the employees, the market. The board's job now is not whether he returns — it is on what terms. The investigation is still open, and the House committees are still watching.",
+            options: [
+              { text: "Set the terms: return only with a new Chief Compliance Officer and the national-security committee staying permanent", pts: 9, trait: "bold", signal: "Brought him back on the board's terms", consequence: "The terms are the story: a founder returns to a board that now has teeth. Congress nods. The market loves a comeback with guardrails.", next: "b8" },
+              { text: "Reinstate him unconditionally, now, to stop the bleeding", pts: 6, trait: "political", signal: "Stopped the bleeding by surrendering", consequence: "The bleeding stops. So does the board's leverage — the return has no conditions, and the committees notice that first.", next: "b8" },
+              { text: "Drag it out. Let the search firm run another month", pts: 4, trait: "cautious", signal: "Bought a month nobody wanted", consequence: "The month costs a fortune in value and goodwill. The petition doesn't fade — it grows. Delay, this time, is just a slower surrender.", next: "b8" },
+              { text: "Leak that reinstatement is likely, to steady the shares before any vote", pts: 8, trait: "political", signal: "Steadied the market with a strategic leak", consequence: "The leak works. The shares steady, the employees relax, and the board votes with the wind already at its back. Nobody can prove who leaked it. Nobody needs to.", next: "b8" }
+            ]},
+          { id: "b8", tag: "Nov 23 — the vote", situation: "Eleven days after he resigned, the board votes. The input includes senior US government officials. The board says it is confident his return poses no national security risk; the investigation continues. On Dec 3, Huang will testify before the Senate Banking Committee and confirm under oath that he had an affair with a senior employee, saying: “I violated the code of conduct. I took it very seriously. I submitted my resignation. The board did not ask me to leave.” Today, the vote is yours.",
+            options: [
+              { text: "Reinstate him unanimously — with the compliance officer, the committee staying, and the investigation continuing", pts: 9, trait: "bold", signal: "Brought the founder home, with guardrails", consequence: "The shares rise 31% in a day and the company regains close to $1 trillion in value. The comeback has conditions, the committees have oversight, and the board kept the company — and the founder." },
+              { text: "Reinstate him but strip the chair role — split chair and CEO permanently", pts: 7, trait: "political", signal: "Brought him back, but smaller", consequence: "He returns to a smaller chair, and the market reads it as a board that doesn't quite trust its own decision. The shares rise — then stall." },
+              { text: "Refuse to reinstate. Appoint the successor the search firm found", pts: 5, trait: "bold", signal: "Chose the successor over the founder", consequence: "The successor is competent, the petitioners are furious, and the founder builds his next company across the street. The board chose order. Order is expensive." },
+              { text: "Reinstate him with no conditions and close the investigation", pts: 3, trait: "ruthless", signal: "Brought him back and buried the questions", consequence: "The return looks like a cover-up. Congress comes back with harder questions, the committees double down, and the board's clean ending lasts about a week." }
             ]}
         ]
       }
@@ -1942,11 +2006,11 @@
        Day 1 = 3 Dec 2026, the day HotSeat launched. */
     var DAILY_EPOCH = Date.UTC(2026, 11, 3);
     var DAY_MS = 24 * 60 * 60 * 1000;
-    var DAILY_SCHEDULE = ["ceo","pm","king","popstar","hospital","festival","founder","space",
+    var DAILY_SCHEDULE = ["ceo","pm","board","popstar","hospital","festival","founder","space",
       "clubboss","wedding","airline","zoo","chef","reality","mayor","esports",
       "antarctic","scout","film","restaurant","pirate","atc","cruise","editor",
       "ceo","pm","king","popstar","hospital","festival","founder","space",
-      "clubboss","wedding","airline","zoo","chef","reality","mayor","esports",
+      "clubboss","wedding","board","zoo","chef","reality","mayor","esports",
       "antarctic","scout","film","restaurant","pirate","atc","cruise","editor",
       "ceo","pm","king","popstar","hospital","festival","founder","space",
       "clubboss","wedding","airline","zoo"];
@@ -2086,7 +2150,11 @@
     var challengeIsOld = false;
     function challengeLink(){
       var r = state.result, s = state.scenario;
-      var choices = state.picks.map(function(p){ return p.optIndex + 1; }).join(",");
+      /* Branching scenarios encode the visited decision ids, so a
+         challenge replays the same path: "b1:2,b3:1,...". Linear
+         scenarios keep the plain "1,2,3" format. */
+      var branched = state.scenario.decisions[0] && state.scenario.decisions[0].id;
+      var choices = state.picks.map(function(p){ return branched ? (p.decision.id + ":" + (p.optIndex + 1)) : (p.optIndex + 1); }).join(",");
       return "https://hotseatplay.com/?challenge=" + s.id + "&cv=" + CONTENT_VERSION + "&sv=" + SCORING_VERSION + "&score=" + r.score.toFixed(1) + "&choices=" + choices;
     }
     function copyChallenge(){
@@ -2095,6 +2163,41 @@
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(link).then(done, function(){ fallbackCopy(link, done); });
       } else fallbackCopy(link, done);
+    }
+    function decisionByIdIn(s, id){
+      for (var i = 0; i < s.decisions.length; i++) if (s.decisions[i].id === id) return s.decisions[i];
+      return null;
+    }
+    /* Validate a branched challenge link. Returns a {id: choice} map, or
+       null. The ids must start at the first decision and follow each
+       chosen option's `next` (or the default next in scenario order),
+       and the path must end at a decision with no next. */
+    function parseBranchedChallenge(s, parts){
+      var map = {}, seen = {}, cur = s.decisions[0];
+      if (!cur || !cur.id) return null;
+      for (var n = 0; n < parts.length; n++){
+        var m = parts[n].split(":");
+        if (m.length !== 2 || !/^\d+$/.test(m[1])) return null;
+        if (m[0] !== cur.id || seen[m[0]]) return null;
+        var c = parseInt(m[1], 10);
+        if (c < 1 || c > cur.options.length) return null;
+        seen[m[0]] = true; map[m[0]] = c;
+        if (n === parts.length - 1){
+          var opt = cur.options[c - 1];
+          if (opt.next) return null;
+          if (s.decisions.indexOf(cur) !== s.decisions.length - 1) return null;
+          return map;
+        }
+        var nextId = cur.options[c - 1].next;
+        if (!nextId){
+          var at = s.decisions.indexOf(cur);
+          if (at < 0 || at >= s.decisions.length - 1) return null;
+          nextId = s.decisions[at + 1].id;
+        }
+        cur = decisionByIdIn(s, nextId);
+        if (!cur) return null;
+      }
+      return null;
     }
     function checkChallenge(){
       var params = null;
@@ -2114,13 +2217,21 @@
       var score = parseFloat(scoreRaw);
       if (!isFinite(score) || score < 0 || score > 10) return;
       var parts = choicesRaw.split(",");
-      if (parts.length !== s.decisions.length) return;
-      var choices = [];
-      for (var n = 0; n < parts.length; n++){
-        if (!/^\d+$/.test(parts[n])) return;
-        var c = parseInt(parts[n], 10);
-        if (c < 1 || c > s.decisions[n].options.length) return;
-        choices.push(c);
+      var choices = null;
+      if (parts.length && parts[0].indexOf(":") !== -1){
+        /* Branched format "id:choice,..." — validate each id, each
+           choice, and that the ids form one real playable path. */
+        choices = parseBranchedChallenge(s, parts);
+        if (!choices) return;
+      } else {
+        if (parts.length !== s.decisions.length) return;
+        choices = [];
+        for (var n = 0; n < parts.length; n++){
+          if (!/^\d+$/.test(parts[n])) return;
+          var c = parseInt(parts[n], 10);
+          if (c < 1 || c > s.decisions[n].options.length) return;
+          choices.push(c);
+        }
       }
       challengeScenario = s;
       challengerChoices = choices;
@@ -2137,15 +2248,21 @@
       cc.hidden = true;
       if (!state.challenged || !state.challengerChoices) return;
       var letters = ["A","B","C","D"];
-      var matched = 0, rows = [];
+      var matched = 0, rows = [], shared = 0;
       for (var n = 0; n < state.picks.length; n++){
         var mine = state.picks[n].optIndex + 1;
-        var theirs = state.challengerChoices[n];
+        /* Branched challenges store a {decisionId: choice} map: compare
+           only on the decisions both runs visited. */
+        var theirs = (state.challengerChoices instanceof Array)
+          ? state.challengerChoices[n]
+          : state.challengerChoices[state.picks[n].decision.id];
+        if (theirs == null) continue;
+        shared++;
         var same = mine === theirs;
         if (same) matched++;
         rows.push({ tag: state.picks[n].decision.tag, same: same, mine: mine, theirs: theirs });
       }
-      $("compare-summary").textContent = "You matched " + matched + " of " + state.picks.length + " calls.";
+      $("compare-summary").textContent = "You matched " + matched + " of " + shared + " shared calls.";
       $("res-compare").innerHTML = rows.map(function(r){
         var txt = r.same ? "Matched — you both picked " + letters[r.mine - 1]
           : "Diverged — you picked " + letters[r.mine - 1] + ", they picked " + letters[r.theirs - 1];
@@ -2232,7 +2349,7 @@
     }
     function onTimerExpire(){
       if (!state.scenario || $("consequence").classList.contains("show")) return;
-      var d = state.scenario.decisions[state.idx];
+      var d = state.order[state.idx];
       var worst = 0;
       for (var i = 1; i < d.options.length; i++) if (d.options[i].pts < d.options[worst].pts) worst = i;
       state.timeouts = (state.timeouts || 0) + 1;
@@ -2274,7 +2391,7 @@
     function renderChoiceSplit(stepIdx, pickedIdx){
       var box = $("choice-split");
       if (!box || !state.scenario) return;
-      var d = state.scenario.decisions[stepIdx];
+      var d = state.order[stepIdx];
       var shares = blendSplit(choiceSplitCounts(stepIdx, d.options.length), d.options.length);
       var letters = ["A","B","C","D"];
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
@@ -2324,6 +2441,7 @@
       totalsCache = null; totalsPromise = null; fetchTotalsCached();
       trackEvent("start:" + id);
       state.idx = 0; state.picks = []; state.result = null;
+      state.order = [state.scenario.decisions[0]]; state.pendingNext = null;
       state.daily = !!isDaily; state.streakAfter = null;
       state.dailyPractice = false; state.challenged = false;
       state.challengerChoices = null; state.challengerScore = null;
@@ -2332,7 +2450,7 @@
       renderDecision();
     }
     function renderDecision(){
-      var s = state.scenario, d = s.decisions[state.idx], total = s.decisions.length;
+      var s = state.scenario, d = state.order[state.idx], total = s.decisions.length;
       if (state.ev){
         var dk = "d" + (state.idx + 1);
         if (!state.ev.d[dk]){ state.ev.d[dk] = true; trackEvent(dk + ":" + s.id); }
@@ -2375,8 +2493,12 @@
     function chooseOption(i, isTimeout){
       stopTimer();
       SFX.unlock(); SFX.thud();
-      var d = state.scenario.decisions[state.idx];
+      var d = state.order[state.idx];
       var opt = d.options[i];
+      /* Branching: resolve the next decision now — an explicit `next`
+         id on the choice wins; otherwise the next decision in scenario
+         order; null at the end of a run. */
+      state.pendingNext = resolveNextDecision(d, opt);
       state.picks.push({ decision: d, option: opt, optIndex: i });
       if (state.ev && state.countChoices){
         var ck = "c" + (state.idx + 1);
@@ -2395,7 +2517,7 @@
       $("progress-fill").style.width = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("progress-pct").textContent = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("consequence-text").textContent = isTimeout ? "Time ran out — you froze. " + opt.consequence : opt.consequence;
-      $("next-btn").firstChild.textContent = (state.idx === total - 1) ? "See your verdict " : "Next decision ";
+      $("next-btn").firstChild.textContent = state.pendingNext ? "Next decision " : "See your verdict ";
       $("consequence").classList.add("show");
       state.splitStep = state.idx;
       renderChoiceSplit(state.idx, i);
@@ -2404,8 +2526,24 @@
       });
       setTimeout(function(){ $("consequence").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
     }
+    function decisionById(id){
+      var ds = state.scenario.decisions;
+      for (var i = 0; i < ds.length; i++) if (ds[i].id === id) return ds[i];
+      return null;
+    }
+    function resolveNextDecision(d, opt){
+      var nextD = null;
+      if (opt.next) nextD = decisionById(opt.next);
+      else {
+        var ds = state.scenario.decisions, at = ds.indexOf(d);
+        if (at >= 0 && at < ds.length - 1) nextD = ds[at + 1];
+      }
+      /* Safety: never revisit a decision already in this run. */
+      if (nextD && state.order.indexOf(nextD) !== -1) nextD = null;
+      return nextD;
+    }
     function nextDecision(){
-      if (state.idx < state.scenario.decisions.length - 1){ state.idx++; renderDecision(); }
+      if (state.pendingNext){ state.order.push(state.pendingNext); state.pendingNext = null; state.idx++; renderDecision(); }
       else {
         if (state.ev && !state.ev.complete){ state.ev.complete = true; trackEvent("complete:" + state.scenario.id); }
         computeResult();
@@ -2421,7 +2559,9 @@
     /* ================= RESULT ================= */
     function computeResult(){
       var total = 0, traits = {}, i, t;
-      for (i = 0; i < state.picks.length; i++){ total += state.picks[i].option.pts; traits[state.picks[i].option.trait] = (traits[state.picks[i].option.trait] || 0) + 1; }
+      /* Dominant trait is weighted by points, so a high score built on
+         ruthless choices reads as ruthless — never as honesty. */
+      for (i = 0; i < state.picks.length; i++){ total += state.picks[i].option.pts; traits[state.picks[i].option.trait] = (traits[state.picks[i].option.trait] || 0) + state.picks[i].option.pts; }
       var score = Math.round((total / state.picks.length) * 10) / 10;
       var dom = null, best = -1;
       for (t in traits){ if (traits[t] > best){ best = traits[t]; dom = t; } }
