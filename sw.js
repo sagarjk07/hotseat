@@ -1,5 +1,5 @@
-/* HotSeat service worker v2 — offline shell, never caches the events worker. */
-var CACHE = "hotseat-v2";
+/* HotSeat service worker v3 — offline shell, never caches the events worker. */
+var CACHE = "hotseat-v3";
 var CORE = ["/", "/index.html", "/manifest.json", "/icon-192.png", "/icon-512.png", "/privacy.html", "/terms.html"];
 
 self.addEventListener("install", function (event) {

@@ -12,15 +12,21 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hotseatplay.com/" />
     <meta property="og:title" content="HotSeat — You think you'd do better. Prove it." />
-    <meta property="og:description" content="Pick a seat — 25 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta property="og:description" content="Pick a seat — 28 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta property="og:image" content="https://hotseatplay.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="HotSeat — You think you'd do better. Prove it." />
-    <meta name="twitter:description" content="Pick a seat — 25 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
+    <meta name="twitter:description" content="Pick a seat — 28 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta name="twitter:image" content="https://hotseatplay.com/og-image.png" />
-    <meta name="description" content="HotSeat — you think you'd do better. Prove it. 25 seats, 30 seconds a call, one verdict each." />
+    <meta name="description" content="HotSeat — you think you'd do better. Prove it. 28 seats, live Trust/Money/People/Control meters, a Daily streak, Gauntlet mode and one verdict each." />
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"HotSeat","url":"https://hotseatplay.com/","applicationCategory":"GameApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"You think you'd do better. Prove it. 28 high-stakes seats, brutal decisions under pressure, live meters, a score, a verdict and a shareable card."}
+    </script>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is HotSeat?","acceptedAnswer":{"@type":"Answer","text":"HotSeat is a free decision game: pick a high-stakes seat like Startup CEO or Prime Minister, make 4-6 brutal calls under a timer, watch your Trust, Money, People and Control meters move, then get scored and judged out of 10."}},{"@type":"Question","name":"Is HotSeat free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every seat, the Daily HotSeat, streaks, Gauntlet mode, share cards and replays are free with no sign-up."}},{"@type":"Question","name":"How does the Daily HotSeat work?","acceptedAnswer":{"@type":"Answer","text":"Everyone gets the same seat each UTC day, one scored attempt, and a forgiving streak that survives one missed day."}}]}
+    </script>
     <link rel="preconnect" href="https://hotseat-events.sagarjungkhadka.workers.dev" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -550,6 +556,72 @@
       .res-progress{ margin:14px auto 0; font-weight:900; color:var(--purple); }
       .res-progress-track{ height:10px; background:#efeafd; border-radius:99px; overflow:hidden; max-width:340px; margin:8px auto 0; }
       .res-progress-fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,var(--pink),var(--purple),var(--sky)); transition:width .8s cubic-bezier(.2,.8,.3,1); }
+      /* ===== 100x2: meters, difficulty, gauntlet, debrief, trophies ===== */
+      .mode-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:26px auto 0; max-width:820px; }
+      @media (max-width:640px){ .mode-grid{ grid-template-columns:1fr; } }
+      .mode-card{ background:#fff; border:2px solid #fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 22px; }
+      .mode-card h3{ margin:0 0 4px; font-size:1.15rem; font-weight:800; }
+      .mode-card p{ margin:0 0 14px; color:var(--ink-soft); font-weight:600; font-size:.93rem; line-height:1.5; }
+      .diff-row{ display:flex; gap:8px; flex-wrap:wrap; }
+      .diff-chip{ border:2.5px solid var(--line); background:#fbfaff; color:var(--ink); border-radius:999px; padding:9px 15px; font-weight:900; font-size:.92rem; transition:transform .15s ease,border-color .15s ease,background .15s ease; }
+      .diff-chip:active{ transform:scale(.96); }
+      .diff-chip.active{ border-color:var(--purple); background:#efe9ff; box-shadow:0 10px 20px -12px rgba(124,58,237,.6); }
+      .gauntlet-card{ background:linear-gradient(135deg,#2a2145,#7c3aed 70%,#ff3d8a); color:#fff; }
+      .gauntlet-card p{ color:rgba(255,255,255,.88); }
+      .meters{ margin-top:14px; background:#fff; border:2px solid var(--line); border-radius:20px; padding:13px 16px 11px; box-shadow:var(--shadow); display:grid; grid-template-columns:1fr 1fr; gap:9px 18px; }
+      @media (max-width:480px){ .meters{ grid-template-columns:1fr 1fr; gap:8px 12px; padding:12px 13px 10px; } }
+      .meter{ min-width:0; }
+      .meter-top{ display:flex; justify-content:space-between; align-items:baseline; font-weight:900; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; }
+      .meter-top .m-val{ font-family:"Bricolage Grotesque",sans-serif; font-size:.98rem; }
+      .meter-track{ height:9px; background:#f1edfd; border-radius:99px; overflow:hidden; margin-top:3px; }
+      .meter-fill{ height:100%; border-radius:99px; transition:width .7s cubic-bezier(.2,.9,.3,1); }
+      .meter.danger .m-val{ color:#be123c; }
+      .impact-chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:13px; }
+      .impact-chip{ font-weight:900; font-size:.84rem; border-radius:999px; padding:5px 12px; animation:consIn .4s cubic-bezier(.2,.9,.3,1.3); }
+      .impact-chip.up{ background:#ecfccb; color:#3f6212; }
+      .impact-chip.down{ background:#ffe4e6; color:#be123c; }
+      .play-diff{ font-weight:900; font-size:.8rem; background:#fff; border:2px solid var(--line); border-radius:999px; padding:6px 12px; white-space:nowrap; box-shadow:var(--shadow); }
+      .diff-badge{ display:inline-block; margin-top:12px; font-weight:900; font-size:.85rem; border-radius:999px; padding:7px 16px; background:#2a2145; color:#fff; }
+      .diff-badge.chill{ background:#ecfccb; color:#3f6212; }
+      .meters-final{ margin-top:20px; text-align:left; background:#fbfaff; border:2px solid var(--line); border-radius:18px; padding:16px 18px; }
+      .meters-final h3,.debrief h3{ font-size:.95rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 12px; color:var(--muted); font-family:"Nunito",sans-serif; font-weight:900; }
+      .philosophy{ margin:12px 0 0; font-weight:800; font-style:italic; color:var(--ink-soft); line-height:1.5; }
+      .headline-box{ margin-top:20px; background:#fffdf5; border:2.5px solid #241d3a; border-radius:8px; padding:18px 20px 15px; text-align:center; box-shadow:6px 6px 0 rgba(36,29,58,.9); }
+      .headline-box .h-paper{ font-weight:900; letter-spacing:.22em; font-size:.68rem; text-transform:uppercase; color:var(--muted); border-bottom:2px solid #241d3a; padding-bottom:8px; }
+      .headline-box .h-main{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1.35rem,5vw,1.9rem); line-height:1.12; margin-top:12px; text-transform:uppercase; }
+      .headline-box .h-sub{ margin-top:9px; font-weight:700; color:var(--ink-soft); font-size:.94rem; line-height:1.5; }
+      .debrief{ margin-top:20px; text-align:left; background:#fbfaff; border:2px solid var(--line); border-radius:18px; padding:16px 18px; }
+      .trait-row{ display:flex; align-items:center; gap:10px; margin-top:8px; font-weight:900; font-size:.9rem; }
+      .trait-row .t-name{ flex:0 0 92px; }
+      .trait-bar{ flex:1; height:11px; background:#e7e1fa; border-radius:99px; overflow:hidden; }
+      .trait-bar i{ display:block; height:100%; border-radius:99px; transition:width .7s cubic-bezier(.2,.9,.3,1); }
+      .trait-row .t-pct{ flex:0 0 3em; text-align:right; font-family:"Bricolage Grotesque",sans-serif; }
+      .debrief-lines{ margin-top:14px; display:grid; gap:8px; font-weight:700; color:var(--ink-soft); line-height:1.5; font-size:.96rem; }
+      .debrief-lines strong{ color:var(--ink); }
+      .road{ margin-top:20px; text-align:left; background:#fff7ed; border:2px solid #fed7aa; border-radius:18px; padding:16px 18px; }
+      .road summary{ font-weight:900; cursor:pointer; font-size:1rem; }
+      .road .road-gap{ margin:10px 0 0; font-weight:800; color:#9a3412; line-height:1.55; }
+      .road-item{ padding:11px 0; border-top:2px dashed #fed7aa; font-weight:700; line-height:1.45; }
+      .road-item small{ display:block; color:var(--muted); font-weight:700; margin-top:2px; }
+      .ach-unlocked{ margin-top:14px; display:grid; gap:8px; }
+      .ach-unlocked span{ background:linear-gradient(92deg,#f59e0b,#ff3d8a); color:#fff; font-weight:900; border-radius:999px; padding:9px 16px; box-shadow:0 12px 24px -10px rgba(245,158,11,.8); animation:consIn .45s cubic-bezier(.2,.9,.3,1.3); }
+      .gauntlet-final{ margin-top:20px; background:linear-gradient(135deg,#2a2145,#7c3aed); color:#fff; border-radius:20px; padding:20px; text-align:center; }
+      .gauntlet-final .g-avg{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:3rem; line-height:1; }
+      .gauntlet-final .g-rows{ margin-top:12px; display:grid; gap:6px; font-weight:800; }
+      .shelf{ margin:54px auto 0; max-width:820px; }
+      .shelf h2{ text-align:center; font-size:clamp(1.7rem,5vw,2.3rem); font-weight:800; margin:0; }
+      .shelf > p{ text-align:center; color:var(--ink-soft); font-weight:600; margin:8px auto 0; max-width:52ch; line-height:1.55; }
+      .trophy-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:22px; }
+      .trophy{ background:#fff; border:2px solid var(--line); border-radius:18px; padding:15px 14px; text-align:center; box-shadow:var(--shadow); }
+      .trophy .t-icon{ font-size:1.7rem; line-height:1; }
+      .trophy h4{ margin:8px 0 3px; font-size:.95rem; font-weight:900; }
+      .trophy p{ margin:0; color:var(--muted); font-weight:700; font-size:.8rem; line-height:1.4; }
+      .trophy.locked{ opacity:.55; filter:grayscale(.85); }
+      .arch-shelf{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:16px; }
+      .arch-card{ border-radius:18px; padding:16px 14px; text-align:center; color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; line-height:1.2; box-shadow:var(--shadow); }
+      .arch-card small{ display:block; font-family:"Nunito",sans-serif; font-weight:900; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin-bottom:6px; }
+      .arch-card.locked{ background:#e9e4fb !important; color:#8b84ad; box-shadow:none; }
+      .share-meters{ text-align:center; margin-top:8px; font-weight:900; font-size:.72rem; letter-spacing:.04em; color:var(--ink-soft); line-height:1.45; }
       @media (prefers-reduced-motion: reduce){
         *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         .shape,.btn-primary,.sit-tag .pulse-dot,.timer-strip.urgent .timer-secs{ animation:none !important; }
@@ -582,13 +654,13 @@
             The decision test
           </span>
           <h1>Everyone thinks they&rsquo;d do better. <span class="prove">Prove&nbsp;it.</span></h1>
-          <p class="sub">25 brutal chairs. 4&ndash;6 calls each. <strong>30 seconds a call, no pause button</strong> — then a score, a verdict with teeth, and a card to prove it.</p>
+          <p class="sub">28 brutal chairs. 4&ndash;6 calls each. <strong>Live Trust, Money, People &amp; Control meters</strong> — every call moves them. Then a score, a verdict with teeth, and a card to prove it.</p>
           <div class="cta-row">
             <button class="btn btn-primary" id="cta-start"><span id="cta-start-label">🔥 Play today&rsquo;s Daily</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
             <button class="btn btn-ghost" id="cta-random">🎲 Surprise me</button>
-            <button class="btn btn-ghost" id="cta-browse">Browse 25 seats</button>
+            <button class="btn btn-ghost" id="cta-browse">Browse 28 seats</button>
             <button class="btn btn-ghost" id="install-btn" hidden>Install the app</button>
           </div>
           <p class="proof">Free · No sign-up · One Daily seat a day — <strong>keep your streak burning.</strong></p>
@@ -618,7 +690,7 @@
           <div>
             <div class="n" style="color:var(--purple)">02</div>
             <h3>Make the calls</h3>
-            <p>30 seconds per call. Real pressure, incomplete information, no option that doesn&rsquo;t cost you something.</p>
+            <p>30 seconds per call — or Chill with no clock, or Inferno at 12. Watch Trust, Money, People and Control move with every call.</p>
           </div>
           <div>
             <div class="n" style="color:var(--blue)">03</div>
@@ -639,6 +711,23 @@
           <button class="btn btn-primary" id="daily-play">Play today's seat</button>
         </div>
 
+        <div class="mode-grid">
+          <div class="mode-card">
+            <h3>⏱️ Pick your pressure</h3>
+            <p>Free play only — the Daily is always a fair 30 seconds a call. Inferno is 12. Chill has no clock at all.</p>
+            <div class="diff-row" id="diff-row" role="group" aria-label="Difficulty">
+              <button class="diff-chip" type="button" data-diff="chill">🌿 Chill · no timer</button>
+              <button class="diff-chip" type="button" data-diff="standard">🔥 HotSeat · 30s</button>
+              <button class="diff-chip" type="button" data-diff="inferno">🌋 Inferno · 12s</button>
+            </div>
+          </div>
+          <div class="mode-card gauntlet-card">
+            <h3>🏆 The Gauntlet</h3>
+            <p>Three random seats, back to back. One running average, one final verdict. No hiding behind your best chair.</p>
+            <button class="btn btn-lime" id="gauntlet-btn" type="button">Run the Gauntlet →</button>
+          </div>
+        </div>
+
         <div class="section-head" id="seats-head">
           <h2>Choose your crisis</h2>
           <p>Each seat runs about 2&ndash;5 minutes. There are no practice rounds and no take-backs.</p>
@@ -646,7 +735,7 @@
         <div class="seat-tools">
           <input class="seat-search" id="seat-search" type="search" placeholder="Search seats — CEO, pirate, wedding…" aria-label="Search seats" autocomplete="off" />
           <div class="vibe-row" id="vibe-filters" role="group" aria-label="Filter seats by vibe">
-            <button class="vibe-chip active" type="button" data-vibe="all">All 25</button>
+            <button class="vibe-chip active" type="button" data-vibe="all" id="vibe-all">All 28</button>
             <button class="vibe-chip" type="button" data-vibe="power">👑 Power</button>
             <button class="vibe-chip" type="button" data-vibe="chaos">🌪️ Chaos</button>
             <button class="vibe-chip" type="button" data-vibe="money">💸 Money &amp; business</button>
@@ -659,7 +748,14 @@
         <div class="grid-empty" id="grid-empty" hidden>
           <h3>No seat matches that.</h3>
           <p>Try another word — or clear the filter and take whatever chair finds you.</p>
-          <button class="btn btn-primary" id="grid-clear" type="button">Show all 25 seats</button>
+          <button class="btn btn-primary" id="grid-clear" type="button">Show all 28 seats</button>
+        </div>
+
+        <div class="shelf" id="trophy-shelf">
+          <h2>Your trophy shelf</h2>
+          <p id="shelf-sub">Unlock trophies and collect all six archetypes. Locked ones are just verdicts you haven&rsquo;t earned yet.</p>
+          <div class="trophy-grid" id="trophy-grid"></div>
+          <div class="arch-shelf" id="arch-shelf"></div>
         </div>
 
         <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.<br />Most scenarios are fictional. The Board Member seat is based on reported real events from November 2026, with allegations labelled as reported and the investigation ongoing. Any other resemblance to real people or events is coincidence. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
@@ -674,6 +770,7 @@
               Leave the seat
             </button>
             <span class="play-role" id="play-role"></span>
+            <span class="play-diff" id="play-diff" hidden></span>
             <button class="sound-btn" id="sound-btn" type="button" aria-label="Mute sound">🔊</button>
           </div>
           <div class="progress-wrap">
@@ -682,7 +779,7 @@
             <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
           </div>
           <div class="leave-confirm" id="leave-confirm" hidden>
-            <span>Leave mid-run? This run won&rsquo;t be scored.</span>
+            <span id="leave-confirm-text">Leave mid-run? This run won&rsquo;t be scored.</span>
             <span class="lc-btns">
               <button class="btn btn-lime" id="leave-stay" type="button">Keep playing</button>
               <button class="btn btn-ghost" id="leave-yes" type="button">Leave</button>
@@ -693,6 +790,7 @@
             <div class="tension-track"><div class="tension-fill" id="tension-fill" style="width:52%"></div></div>
             <span class="t-val" id="tension-val">Rising</span>
           </div>
+          <div class="meters" id="meters" aria-label="Live meters"></div>
           <div class="timer-strip" id="timer-strip" aria-label="Decision timer">
             <span class="t-label">⏱ Decide</span>
             <div class="timer-track"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
@@ -706,6 +804,7 @@
             <div class="consequence" id="consequence">
               <span class="c-lbl">What happens next</span>
               <p id="consequence-text" aria-live="polite"></p>
+              <div class="impact-chips" id="impact-chips" aria-live="polite"></div>
               <div class="choice-split" id="choice-split" hidden>
                 <div class="cs-head"><span id="cs-headline"></span><small id="cs-sub"></small></div>
                 <div id="cs-rows"></div>
@@ -737,12 +836,35 @@
             <p class="judgment" id="res-judgment"></p>
             <p class="streak-line" id="res-streak" hidden style="justify-content:center"></p>
             <div><span class="best-badge" id="res-best-badge" hidden></span></div>
+            <div><span class="diff-badge" id="res-diff-badge" hidden></span></div>
+            <div class="ach-unlocked" id="res-achievements" hidden></div>
+            <div class="gauntlet-final" id="gauntlet-final" hidden></div>
+            <div class="meters-final" id="res-meters" hidden>
+              <h3>Where your meters landed</h3>
+              <div class="meters" id="res-meters-grid" style="margin-top:0;box-shadow:none;border:none;padding:0;background:transparent"></div>
+              <p class="philosophy" id="res-philosophy"></p>
+            </div>
+            <div class="headline-box" id="res-headline" hidden>
+              <div class="h-paper">🗞️ The Morning Verdict</div>
+              <div class="h-main" id="headline-main"></div>
+              <div class="h-sub" id="headline-sub"></div>
+            </div>
             <p class="res-progress" id="res-progress" hidden></p>
             <div class="res-progress-track" id="res-progress-track" hidden><div class="res-progress-fill" id="res-progress-fill" style="width:0%"></div></div>
             <div class="breakdown">
               <h3>The 3 calls that defined you</h3>
               <div id="res-breakdown"></div>
             </div>
+            <div class="debrief" id="res-debrief" hidden>
+              <h3>Your debrief</h3>
+              <div id="trait-bars"></div>
+              <div class="debrief-lines" id="debrief-lines"></div>
+            </div>
+            <details class="road" id="res-road" hidden>
+              <summary>🛣️ The road not taken — reveal the best calls</summary>
+              <p class="road-gap" id="road-gap"></p>
+              <div id="road-items"></div>
+            </details>
             <div class="split-wrap" id="split-wrap" hidden>
               <h3>How you stacked up</h3>
               <div id="res-splits"></div>
@@ -788,6 +910,7 @@
               </div>
               <div class="share-grade"><span class="grade-chip" id="card-grade"></span></div>
               <div class="share-archetype" id="card-archetype"></div>
+              <div class="share-meters" id="card-meters"></div>
               <div class="share-verdict" id="card-verdict"></div>
               <div class="share-calls">
                 <div class="call-box" id="card-best-box">
@@ -920,6 +1043,7 @@
       clapper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 8.5 5.5 4.5A1.5 1.5 0 0 1 7 3.6L20 6.5v2z"/><path d="M9 4.2 10.5 8M13.5 5.2 15 9M18 6.2l1.5 4"/></svg>',
       anchor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.2"/><path d="M12 7.8V21M5 12.5H3.5c0 4.5 3.5 8.5 8.5 8.5s8.5-4 8.5-8.5H19M8 15.5l4 2.8 4-2.8"/></svg>',
       radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8.5"/><circle cx="12" cy="13" r="4.5"/><circle cx="12" cy="13" r="1" fill="currentColor"/><path d="M12 13 18.5 6.5M12 4.5V2.5"/></svg>',
+      cross: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></svg>',
       ship: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16h17l-1.8 3.5a1 1 0 0 1-.9.5H6.2a1 1 0 0 1-.9-.5z"/><path d="M12 16V4M12 4l6 9H6z"/></svg>'
     };
 
@@ -1930,6 +2054,135 @@
               { text: "Reinstate him with no conditions and close the investigation", pts: 3, trait: "ruthless", signal: "Brought him back and buried the questions", consequence: "The return looks like a cover-up. Congress comes back with harder questions, the committees double down, and the board's clean ending lasts about a week." }
             ]}
         ]
+      },
+      {
+        id: "doctor", role: "Emergency Doctor", title: "Night Shift, No Beds",
+        desc: "2 AM. The waiting room is full, every bed is taken, and three ambulances are five minutes out. You are the doctor everyone looks at.",
+        pressure: 5, minutes: 4, icon: "cross",
+        grad: "linear-gradient(135deg,#38bdf8,#34d399)", color: "#0284c7", chipBg: "#e0f2fe", chipColor: "#0369a1",
+        decisions: [
+          { tag: "2:04 AM — three ambulances", situation: "Three ambulances arrive at once: a heart attack, a car-crash teenager, and an elderly woman who fell at home. You have two resus bays and one senior nurse. The waiting room has 40 people in it.",
+            options: [
+              { text: "Triage by danger, not arrival: heart attack and teenager into resus, the fall gets the corridor and your best junior", pts: 9, trait: "bold", signal: "Sorted by who dies first, not who arrived first", consequence: "The corridor patient is furious and safe. The two resus patients are alive at dawn. Triage is just honesty about time." },
+              { text: "First come, first served — nobody can say you played favourites", pts: 3, trait: "cautious", signal: "Hid behind the queue while the clock decided", consequence: "The queue is fair. The heart attack waits 22 minutes for a bay. Fairness, tonight, had a body count attached." },
+              { text: "Call the hospital director at home and make it their problem", pts: 2, trait: "political", signal: "Escalated the decision instead of making it", consequence: "The director answers on the fourth ring, furious and useless. You lost six minutes learning what you already knew: it's your floor." },
+              { text: "Open the closed ward yourself — beds exist, staff be damned", pts: 6, trait: "bold", signal: "Created capacity out of a locked door", consequence: "Eight extra beds, one nurse stretched across all of them. It works tonight. The incident report writes itself tomorrow." }
+            ]},
+          { tag: "2:40 AM — the VIP", situation: "A hospital board member's husband arrives with a sprained ankle. A nurse whispers: “They're asking if he can be seen… quickly.” A feverish toddler has been waiting three hours.",
+            options: [
+              { text: "He waits like everyone. The toddler goes first — and you say so kindly, in person", pts: 9, trait: "honest", signal: "One queue, even for the people who fund the queue", consequence: "The board member is cold for a month. The story that travels the wards is better: the doctor who wouldn't queue-jump a toddler." },
+              { text: "Fast-track him quietly — the new wing needs his wife's vote", pts: 4, trait: "political", signal: "Sold a queue place and called it strategy", consequence: "The wing vote passes. A waiting-room photo of him walking past the toddler does numbers by breakfast." },
+              { text: "See him yourself between patients so nobody loses their place", pts: 6, trait: "cautious", signal: "Paid the favour out of your own hide", consequence: "Nobody waited longer. You skipped your break, your notes, and nearly a drug chart check. The favour still got paid — by you." },
+              { text: "Tell the nurse to tell them the wait is six hours. It isn't", pts: 2, trait: "ruthless", signal: "Lied to a patient to win an argument", consequence: "They leave for a private clinic and complain formally. Your lie is in writing now, in their email, forever." }
+            ]},
+          { tag: "3:15 AM — the junior's mistake", situation: "Your junior doctor gave a patient double the correct dose. The patient is stable and being monitored, but the family hasn't been told. The junior is shaking in the corridor.",
+            options: [
+              { text: "Tell the family now, together, with the junior beside you and the monitoring plan in hand", pts: 9, trait: "honest", signal: "Owned the error before it owned you", consequence: "The family is angry for ten minutes, then asks the only question that matters: “Is she safe?” You can answer it. Trust survives honesty." },
+              { text: "Wait until morning — why wake a family for a stable patient?", pts: 4, trait: "cautious", signal: "Delayed the truth until it looked like a cover-up", consequence: "By morning they've heard a version from another patient. Now you're explaining the dose and the silence." },
+              { text: "Chart it as a “dose adjustment” and move on", pts: 1, trait: "political", signal: "Buried a medical error in paperwork", consequence: "The chart says adjustment. The drug cabinet log says double. Auditors read both. So, eventually, does a lawyer." },
+              { text: "Send the junior home and handle the family alone", pts: 5, trait: "ruthless", signal: "Protected the junior by removing them", consequence: "The family gets the truth. The junior gets a night of imagining the worst, and learns that mistakes mean exile." }
+            ]},
+          { tag: "4:00 AM — the camera", situation: "A patient's son is livestreaming the waiting room: “Four hours, nobody cares.” Security wants the phone confiscated. 2,000 people are watching your department.",
+            options: [
+              { text: "Walk over, introduce yourself, explain the wait and what you're doing about it — on camera", pts: 8, trait: "bold", signal: "Answered the livestream instead of fighting it", consequence: "The clip that travels is you explaining triage calmly at 4 AM. The comments turn. The department looks human because you did." },
+              { text: "Have security remove him — other patients deserve privacy", pts: 5, trait: "ruthless", signal: "Protected privacy with a scene", consequence: "He films his own removal. That clip travels further than the waiting room ever would have." },
+              { text: "Ignore it. Cameras don't treat patients", pts: 4, trait: "cautious", signal: "Let the worst version of the night narrate itself", consequence: "By sunrise the story is set: a department that didn't care. Your team reads it over breakfast." },
+              { text: "Bump his mother up the list to end the stream", pts: 2, trait: "political", signal: "Let a camera triage your department", consequence: "The stream ends. Every person in that room just learned the fastest treatment is a phone." }
+            ]},
+          { tag: "6:30 AM — discharge", situation: "Dawn. Beds are still gold. A recovering pneumonia patient could go home today — probably fine, not certainly. Her daughter lives two hours away. The day team wants the bed.",
+            options: [
+              { text: "Keep her one more night and take the bed fight to the day team yourself", pts: 8, trait: "cautious", signal: "Spent a bed to buy certainty", consequence: "She spikes a fever at noon, in a ward, with help seconds away. The bed argument looks very small by then." },
+              { text: "Discharge with a check-in call tonight and clear return instructions", pts: 7, trait: "honest", signal: "Sent her home with a safety net, not a hope", consequence: "The call catches a worsening cough early. She returns, treated in hours, home in two days. The net held." },
+              { text: "Discharge her — the numbers say probably, and probably is the job", pts: 3, trait: "bold", signal: "Gambled a recovery on a probability", consequence: "Probably loses. She's back by ambulance at midnight, sicker, and her daughter drives two hours through the dark." },
+              { text: "Let the day team decide — your shift is over", pts: 2, trait: "political", signal: "Handed the hard call to the next chair", consequence: "The day team discharges her to free the bed. Everyone followed process. Nobody owned the patient." }
+            ]}
+        ]
+      },
+      {
+        id: "wildfire", role: "Wildfire Chief", title: "The Wind Just Turned",
+        desc: "A fire front two kilometres wide, one road out of town, and the wind just changed direction. Every order you give is measured in houses.",
+        pressure: 5, minutes: 4, icon: "flame",
+        grad: "linear-gradient(135deg,#f59e0b,#e11d48)", color: "#d97706", chipBg: "#fef3c7", chipColor: "#b45309",
+        decisions: [
+          { tag: "11:20 AM — the turn", situation: "The wind has swung 90 degrees. The fire is now heading for a town of 900 people, one road out, estimated arrival in 50 minutes. Evacuation takes 40 — if it starts now.",
+            options: [
+              { text: "Order the full evacuation now. Sirens, door-knocks, no debate", pts: 9, trait: "bold", signal: "Spent the town's calm to buy its safety", consequence: "The last car leaves as embers start falling. The town is empty when the front hits. Empty towns can be rebuilt." },
+              { text: "Wait 15 minutes for a confirmed wind reading", pts: 3, trait: "cautious", signal: "Asked the fire for certainty it never gives", consequence: "The reading confirms everything, 15 minutes too late. The road out is now a smoke tunnel with cars in it." },
+              { text: "Evacuate the elderly and kids, let able adults stay and defend", pts: 5, trait: "political", signal: "Split the town into the saved and the stubborn", consequence: "Half the stayers leave late anyway, through smoke, past your crews who now have two jobs." },
+              { text: "Tell the town it's a precaution, not an emergency — avoid panic", pts: 2, trait: "political", signal: "Softened the warning until it stopped working", consequence: "People pack slowly, film the sky, water the garden. Panic wasn't the danger. Calm was." }
+            ]},
+          { tag: "12:05 PM — two fronts", situation: "You have crews for one stand: the town's edge, or the valley's farms and the water plant that supplies three towns. You can't hold both.",
+            options: [
+              { text: "Defend the town. Houses and people first, infrastructure second", pts: 8, trait: "honest", signal: "Chose people over pipes, and said so", consequence: "The water plant burns. Three towns boil water for a month. Nobody has to boil an empty chair at the table." },
+              { text: "Defend the water plant — a town without water dies slower but just as surely", pts: 6, trait: "cautious", signal: "Played the long game with other people's houses", consequence: "The plant survives. Eleven houses don't. The maths was defensible. The doorsteps are not." },
+              { text: "Split the crews and try to hold both", pts: 3, trait: "bold", signal: "Refused the choice and lost both stands", consequence: "Both lines are too thin. Both break. Your crews retreat from two fires instead of holding one." },
+              { text: "Let the farms burn as a natural break to save the town", pts: 7, trait: "ruthless", signal: "Spent the valley to save the town", consequence: "The break works. The farmers watch their year burn from the evacuation centre, knowing exactly who chose it." }
+            ]},
+          { tag: "2:30 PM — exhausted crews", situation: "Your best crew has been on the line 14 hours. They're making small mistakes — a hose coupling fumbled, a radio call missed. Fresh crews are two hours away. The front is 800 metres out.",
+            options: [
+              { text: "Pull them off the line now. Tired heroes become casualties", pts: 9, trait: "honest", signal: "Protected your people from their own courage", consequence: "They argue, then sleep in the truck like the dead. The line holds thinner for two hours — and nobody gets carried off it." },
+              { text: "Keep them on — nobody else can hold this ridge", pts: 4, trait: "ruthless", signal: "Spent exhaustion like it was fuel", consequence: "The ridge holds. A firefighter steps wrong on a slope he'd have read fresh, and the helicopter ride out is the longest of your career." },
+              { text: "Rotate them to the quiet flank for an hour's rest", pts: 6, trait: "cautious", signal: "Rested them without surrendering the line", consequence: "An hour of shade and water buys back their judgement. The quiet flank stays quiet — this time." },
+              { text: "Ask the crew leader and let them decide", pts: 3, trait: "political", signal: "Handed your hardest call to the most tired person", consequence: "Of course they stay. Leaders of exhausted crews always say yes. That's why the decision was yours." }
+            ]},
+          { tag: "4:10 PM — the rumour", situation: "A viral post claims the fire was deliberately lit by a local teenager. A crowd is gathering near his family's house. Police are stretched thin. Your radio can reach the whole valley.",
+            options: [
+              { text: "Broadcast the truth: cause unknown, crews need the roads clear, leave the family alone", pts: 9, trait: "honest", signal: "Killed a rumour with a radio and a fact", consequence: "The crowd drifts home. The investigation later finds a fallen power line. The teenager keeps his house and his name." },
+              { text: "Say nothing — fire first, rumours later", pts: 3, trait: "cautious", signal: "Let the valley fill the silence itself", consequence: "By dark the family's fence is burned by someone who thought they were helping. Now there are two fires in your report." },
+              { text: "Send a crew to guard the house", pts: 5, trait: "bold", signal: "Spent firefighters on a rumour", consequence: "The house is safe. The flank they left jumps the track, and the night gets longer for everyone." },
+              { text: "Confirm an investigation is underway and hint it looks suspicious", pts: 1, trait: "political", signal: "Fed the crowd a suspect to calm it", consequence: "The crowd calms. The boy's name doesn't recover, even after the power line is found. Neither does yours." }
+            ]},
+          { tag: "6:45 PM — the backburn", situation: "Last light. A controlled backburn from the ridge road could starve the front before it reaches the last street — but if the wind gusts, your own fire takes the houses you're saving.",
+            options: [
+              { text: "Light it, with crews on every house and a hard abort line", pts: 8, trait: "bold", signal: "Fought fire with fire, eyes open", consequence: "The backburn eats the fuel, the front dies at the road, and the last street watches two fires cancel each other out." },
+              { text: "Don't risk it. Defend house by house through the night", pts: 6, trait: "cautious", signal: "Chose the slower, safer grind", consequence: "Four houses lost, twenty saved, crews wrecked by dawn. A defensible night. A long one." },
+              { text: "Light it without telling the street — panic helps nobody", pts: 2, trait: "ruthless", signal: "Set a fire next to people's homes in secret", consequence: "A resident sees flames behind his house and runs into the smoke with a garden hose. Your crews rescue him from your own plan." },
+              { text: "Wait for morning and better conditions", pts: 3, trait: "cautious", signal: "Scheduled the fire for a convenient time", consequence: "The front doesn't wait. By 2 AM the last street is an ember storm and your crews are defending it anyway — exhausted." }
+            ]}
+        ]
+      },
+      {
+        id: "studio", role: "Game Studio Lead", title: "Launch Day Meltdown",
+        desc: "Your game launches in one hour. The servers are melting, a streamer found an exploit, and 200,000 players are already in the queue.",
+        pressure: 4, minutes: 4, icon: "gamepad",
+        grad: "linear-gradient(135deg,#a3e635,#0284c7)", color: "#65a30d", chipBg: "#ecfccb", chipColor: "#4d7c0f",
+        decisions: [
+          { tag: "T-minus 60 — servers melting", situation: "Stress tests said 150,000 players. The queue just passed 200,000 and login servers are falling over. Launch is in one hour, and the marketing machine cannot be stopped.",
+            options: [
+              { text: "Delay launch 24 hours, post honestly why, give the queue a free cosmetic", pts: 8, trait: "honest", signal: "Took the delay headline over the meltdown headline", consequence: "One day of mockery, then a launch that works. Players forgive a delay. They screenshot a meltdown forever." },
+              { text: "Launch anyway — queues are hype, servers might hold", pts: 3, trait: "bold", signal: "Bet the launch on “might”", consequence: "They don't hold. Launch day becomes a login screen, and the reviews all start with the same sentence." },
+              { text: "Stagger entry by region and say it's a “rolling launch”", pts: 7, trait: "political", signal: "Turned a capacity problem into a plan", consequence: "Half the world plays, half watches streams. The servers survive, and the rollout looks intentional — mostly." },
+              { text: "Blame the cloud provider publicly, launch on time", pts: 2, trait: "ruthless", signal: "Threw your vendor under the launch bus", consequence: "The provider posts the graphs: you under-bought capacity by half. Now it's a meltdown and a lie." }
+            ]},
+          { tag: "Hour 2 — the exploit", situation: "A streamer with 90,000 viewers just found a duplication glitch live on air. The in-game economy is inflating in real time. Your engineers can hotfix in 3 hours — or roll back everyone's progress to launch.",
+            options: [
+              { text: "Disable trading now, hotfix fast, let honest players keep their progress", pts: 9, trait: "bold", signal: "Cut the exploit off without punishing the innocent", consequence: "Trading freezes for an afternoon. The economy survives, honest players keep their loot, and the streamer clips your response approvingly." },
+              { text: "Full rollback to launch — clean slate for everyone", pts: 4, trait: "ruthless", signal: "Punished 200,000 players for one glitch", consequence: "The economy is clean. So is your player count — half of them never log back in after losing day one." },
+              { text: "Say nothing and patch it quietly overnight", pts: 2, trait: "cautious", signal: "Let the glitch run while it was being streamed", consequence: "By midnight the glitch has a tutorial, a name, and a market crash. Quiet was the loudest option." },
+              { text: "Ban the streamer for exploiting on air", pts: 1, trait: "political", signal: "Shot the messenger with the biggest audience", consequence: "90,000 viewers watch the ban land. The clip title writes itself, and it isn't about your game." }
+            ]},
+          { tag: "Hour 5 — crunch", situation: "The hotfix needs your two senior engineers for another 10 hours. They've already worked 16. One of them quietly says: “I can't feel my hands properly.”",
+            options: [
+              { text: "Send them home. Ship the fix tomorrow with a rested team", pts: 8, trait: "honest", signal: "Chose your people over the patch clock", consequence: "A rough night for the economy, a team that still works for you next month. The fix lands clean at noon." },
+              { text: "Ask for “just four more hours” — the launch is on the line", pts: 3, trait: "ruthless", signal: "Spent a person's health on a hotfix", consequence: "Four becomes seven. The fix ships with a new bug nobody caught, written by hands that couldn't feel the keys." },
+              { text: "Bring in the junior team to pair with them and share the load", pts: 6, trait: "cautious", signal: "Spread the weight instead of dropping it", consequence: "Slower, messier, done by 3 AM. The juniors level up in one night what usually takes a season." },
+              { text: "Offer double pay and let them choose", pts: 5, trait: "political", signal: "Put a price on exhaustion and called it choice", consequence: "They choose the money, because rent is real. You got your hours. You also got the resignation letter in March." }
+            ]},
+          { tag: "Day 2 — refunds", situation: "Review scores are split: the game is great, launch was rough. Refund requests are spiking. Finance wants the standard policy enforced strictly. Your community lead wants a goodwill window.",
+            options: [
+              { text: "Open a no-questions refund window for launch week and say why", pts: 8, trait: "honest", signal: "Bought back trust at retail price", consequence: "Refunds cost real money. So does the alternative — the goodwill post becomes your best marketing of the year." },
+              { text: "Enforce the policy. A sale is a sale", pts: 3, trait: "ruthless", signal: "Kept the money, spent the community", consequence: "Finance is pleased for a quarter. The review page fills with the word “greedy,” which is forever." },
+              { text: "Offer in-game currency instead of refunds", pts: 5, trait: "political", signal: "Paid a real debt in pretend money", consequence: "Some players take it happily. The angry ones now have a second complaint, and it's funnier than the first." },
+              { text: "Quietly refund anyone who complains loudly enough", pts: 2, trait: "cautious", signal: "Rewarded volume over fairness", consequence: "Word spreads in a day: shout, get paid. Your support queue becomes a shouting contest." }
+            ]},
+          { tag: "Day 3 — the roadmap", situation: "The publisher wants you to announce a huge free expansion for next month to win back the narrative. Your team knows it needs three months. The announcement draft is already written.",
+            options: [
+              { text: "Announce what's real: fixes this month, expansion when it's ready", pts: 9, trait: "honest", signal: "Refused to mortgage the team for a headline", consequence: "A smaller headline, a team that believes you, and an expansion that lands finished. Rare air in this industry." },
+              { text: "Announce the expansion. Deadlines make teams faster", pts: 2, trait: "bold", signal: "Promised a date your team can't keep", consequence: "The date arrives. The expansion doesn't. The narrative you bought back is now “the studio that lies about dates.”" },
+              { text: "Announce a “roadmap reveal” next month and buy time", pts: 6, trait: "political", signal: "Sold a promise of a promise", consequence: "It works once. The reveal had better be real, because the community is counting now." },
+              { text: "Let the publisher announce it — their words, their problem", pts: 3, trait: "cautious", signal: "Let someone else sign your team's name", consequence: "Players don't care whose logo was on the post. The crunch lands on your team either way." }
+            ]}
+        ]
       }
     ];
 
@@ -2012,14 +2265,15 @@
       clubboss:"chaos", airline:"money", chef:"creative", popstar:"creative", festival:"chaos",
       wedding:"chaos", reality:"chaos", scout:"money", zoo:"chaos", space:"survival",
       antarctic:"survival", mayor:"power", editor:"creative", restaurant:"money", esports:"creative",
-      film:"creative", pirate:"survival", atc:"survival", cruise:"survival", board:"power" };
+      film:"creative", pirate:"survival", atc:"survival", cruise:"survival", board:"power",
+      doctor:"survival", wildfire:"chaos", studio:"creative" };
     var CATEGORY_LABELS = { power:"👑 Power", chaos:"🌪️ Chaos", money:"💸 Money & business", creative:"🎨 Creative", survival:"🆘 Survival" };
     var seatFilter = { vibe:"all", query:"" };
 
     /* ---- personal progress: hotseat-progress-v1 ---- */
     var PROGRESS_KEY = "hotseat-progress-v1";
     function readProgress(){
-      var blank = { best:{}, completed:{}, lastId:null, plays:0 };
+      var blank = { best:{}, completed:{}, lastId:null, plays:0, achievements:{}, archetypes:{}, cats:{}, gauntlets:0 };
       try {
         var raw = window.localStorage && localStorage.getItem(PROGRESS_KEY);
         if (!raw) return blank;
@@ -2028,7 +2282,11 @@
         return { best:(v.best && typeof v.best==="object") ? v.best : {},
                  completed:(v.completed && typeof v.completed==="object") ? v.completed : {},
                  lastId:(typeof v.lastId==="string") ? v.lastId : null,
-                 plays:(typeof v.plays==="number") ? v.plays : 0 };
+                 plays:(typeof v.plays==="number") ? v.plays : 0,
+                 achievements:(v.achievements && typeof v.achievements==="object") ? v.achievements : {},
+                 archetypes:(v.archetypes && typeof v.archetypes==="object") ? v.archetypes : {},
+                 cats:(v.cats && typeof v.cats==="object") ? v.cats : {},
+                 gauntlets:(typeof v.gauntlets==="number") ? v.gauntlets : 0 };
       } catch (e) { return blank; }
     }
     function writeProgress(v){ try { if (window.localStorage) localStorage.setItem(PROGRESS_KEY, JSON.stringify(v)); } catch (e) {} }
@@ -2039,6 +2297,7 @@
       var isNewBest = prevBest !== null && score > prevBest;
       if (prevBest === null || score > prevBest) prog.best[id] = score;
       prog.completed[id] = true; prog.lastId = id; prog.plays = (prog.plays||0) + 1;
+      if (CATEGORIES[id]) prog.cats[CATEGORIES[id]] = true;
       writeProgress(prog);
       return { prevBest:prevBest, isNewBest:isNewBest, best:prog.best[id], completed:completedCount(prog), total:SCENARIOS.length };
     }
@@ -2074,7 +2333,7 @@
         if (showCard) shown++;
       }
       var cnt = $("seat-count");
-      if (cnt) cnt.textContent = shown === SCENARIOS.length ? "All 25 seats — pick your poison" : ("Showing " + shown + " of " + SCENARIOS.length + " seats");
+      if (cnt) cnt.textContent = shown === SCENARIOS.length ? "All " + SCENARIOS.length + " seats — pick your poison" : ("Showing " + shown + " of " + SCENARIOS.length + " seats");
       var empty = $("grid-empty"); if (empty) empty.hidden = shown !== 0;
       return shown;
     }
@@ -2093,6 +2352,253 @@
       pool.sort(function(a,b){ return (prog.best[a.id]||0) - (prog.best[b.id]||0); });
       return pool[0]; /* all done: rematch your weakest seat */
     }
+
+    /* ================= 100x2: METERS =================
+       Four live meters, start 50, clamp 0-100, carry across a run.
+       Each pick: delta = round(traitBase * pts/8 + (pts-5)*1.5), so the
+       trait sets the shape (ruthless buys control with people) and the
+       quality of the call sets the sign (good calls mostly lift, bad
+       calls mostly hurt). Deterministic — same picks, same meters. */
+    var METER_DEFS = [
+      { key:"trust",   label:"Trust",   icon:"🤝", color:"#0284c7" },
+      { key:"money",   label:"Money",   icon:"💸", color:"#65a30d" },
+      { key:"people",  label:"People",  icon:"🧑\u200d🤝\u200d🧑", color:"#ff3d8a" },
+      { key:"control", label:"Control", icon:"🎛️", color:"#7c3aed" }
+    ];
+    var TRAIT_METERS = {
+      honest:    { trust:10, money:-3, people:4,  control:-2 },
+      bold:      { trust:-2, money:6,  people:-2, control:8 },
+      cautious:  { trust:2,  money:3,  people:-2, control:7 },
+      ruthless:  { trust:-7, money:7,  people:-10, control:9 },
+      political: { trust:-7, money:3,  people:-3, control:6 }
+    };
+    function freshMeters(){ return { trust:50, money:50, people:50, control:50 }; }
+    function meterDeltas(opt){
+      var base = TRAIT_METERS[opt.trait] || TRAIT_METERS.cautious, out = {};
+      METER_DEFS.forEach(function(m){
+        var d = Math.round(base[m.key] * opt.pts / 8 + (opt.pts - 5) * 1.5);
+        out[m.key] = Math.max(-16, Math.min(16, d));
+      });
+      return out;
+    }
+    function applyMeters(opt){
+      if (!state.meters) state.meters = freshMeters();
+      var deltas = meterDeltas(opt), applied = {};
+      METER_DEFS.forEach(function(m){
+        var before = state.meters[m.key];
+        state.meters[m.key] = Math.max(0, Math.min(100, before + deltas[m.key]));
+        applied[m.key] = state.meters[m.key] - before;
+      });
+      state.lastMeterDeltas = applied;
+      return applied;
+    }
+    function metersHTML(meters){
+      return METER_DEFS.map(function(m){
+        var v = meters[m.key];
+        return '<div class="meter' + (v <= 22 ? " danger" : "") + '"><div class="meter-top"><span>' + m.icon + " " + m.label + '</span>' +
+          '<span class="m-val" style="color:' + m.color + '">' + v + '</span></div>' +
+          '<div class="meter-track"><div class="meter-fill" data-meter="' + m.key + '" style="width:' + v + '%;background:' + m.color + '"></div></div></div>';
+      }).join("");
+    }
+    function renderMeters(){
+      var el = $("meters");
+      if (el && state.meters) el.innerHTML = metersHTML(state.meters);
+    }
+    function meterSummary(meters){
+      return METER_DEFS.map(function(m){ return m.label + " " + meters[m.key]; }).join(" · ");
+    }
+    function philosophyLine(meters){
+      var hi = METER_DEFS[0], lo = METER_DEFS[0];
+      METER_DEFS.forEach(function(m){
+        if (meters[m.key] > meters[hi.key]) hi = m;
+        if (meters[m.key] < meters[lo.key]) lo = m;
+      });
+      if (meters[hi.key] - meters[lo.key] < 10)
+        return "You kept every meter alive — no fires, no glory, nothing burned. Balanced, or just careful?";
+      var kept = { trust:"protected trust", money:"protected the money", people:"protected your people", control:"kept control" };
+      var burned = { trust:"burned trust to do it", money:"burned money to do it", people:"spent your people to do it", control:"let control slip to do it" };
+      return "You " + kept[hi.key] + " and " + burned[lo.key] + ".";
+    }
+
+    /* ================= 100x2: DIFFICULTY =================
+       Free play only. Daily + challenge links always standard 30s. */
+    var DIFFICULTIES = {
+      chill:    { label:"🌿 Chill",    ms:0 },
+      standard: { label:"🔥 HotSeat",  ms:30000 },
+      inferno:  { label:"🌋 Inferno",  ms:12000 }
+    };
+    var DIFF_KEY = "hotseat-difficulty";
+    function readDifficulty(){
+      try {
+        var v = window.localStorage && localStorage.getItem(DIFF_KEY);
+        return DIFFICULTIES[v] ? v : "standard";
+      } catch (e) { return "standard"; }
+    }
+    function writeDifficulty(v){
+      try { if (window.localStorage) localStorage.setItem(DIFF_KEY, v); } catch (e) {}
+    }
+    function renderDifficultyChips(){
+      var cur = readDifficulty(), chips = document.querySelectorAll("#diff-row .diff-chip");
+      for (var i=0;i<chips.length;i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-diff") === cur);
+    }
+    function currentTimerMs(){
+      var d = DIFFICULTIES[state.difficulty] || DIFFICULTIES.standard;
+      return d.ms;
+    }
+
+    /* ================= 100x2: ACHIEVEMENTS + COLLECTION ================= */
+    var ACHIEVEMENTS = [
+      { id:"first",       icon:"🎬", name:"First Verdict",      desc:"Finish your first seat" },
+      { id:"certified",   icon:"✦",  name:"Certified",          desc:"Score 7.5 or higher" },
+      { id:"coldblooded", icon:"🧊", name:"Cold-Blooded",       desc:"Score 9.0 or higher" },
+      { id:"inferno",     icon:"🌋", name:"Inferno Survivor",   desc:"Finish Inferno at 7.0+" },
+      { id:"gauntlet",    icon:"🏆", name:"Gauntlet Finisher",  desc:"Complete all 3 Gauntlet seats" },
+      { id:"explorer",    icon:"🧭", name:"Category Explorer",  desc:"Play all 5 vibes" },
+      { id:"collector",   icon:"🪑", name:"Seat Collector",     desc:"Complete 10 different seats" },
+      { id:"completionist",icon:"👑",name:"Completionist",      desc:"Complete every seat" },
+      { id:"comeback",    icon:"📈", name:"Comeback",           desc:"Beat your own best on a replay" },
+      { id:"devotee",     icon:"🔥", name:"Daily Devotee",      desc:"Reach a 3-day Daily streak" }
+    ];
+    var ARCHETYPE_SHELF = [
+      { title:"Cold-Blooded Pragmatist", how:"Score 9.0+", grad:"linear-gradient(135deg,#0284c7,#7c3aed)" },
+      { title:"Calculated Survivor",     how:"Score 7.5–8.9", grad:"linear-gradient(135deg,#65a30d,#38bdf8)" },
+      { title:"Damage Controller",       how:"Score 5.0–7.4", grad:"linear-gradient(135deg,#7c3aed,#ff3d8a)" },
+      { title:"PR Meltdown",             how:"Score 3.0–4.9", grad:"linear-gradient(135deg,#f59e0b,#e11d48)" },
+      { title:"Walking Headline",        how:"Score under 3.0", grad:"linear-gradient(135deg,#e11d48,#2a2145)" },
+      { title:"Deer in Headlights",      how:"Freeze twice, score under 5", grad:"linear-gradient(135deg,#f59e0b,#7c3aed)" }
+    ];
+    function syncDerivedAchievements(prog){
+      /* Retro-unlock what stored progress already proves (silent). */
+      var changed = false, best = null, k;
+      for (k in prog.best) if (best === null || prog.best[k] > best) best = prog.best[k];
+      var done = completedCount(prog);
+      var catCount = 0; for (k in prog.cats) if (prog.cats[k]) catCount++;
+      /* cats may be missing for pre-100x2 progress: derive from completed */
+      if (!catCount){ var seen={}; for (k in prog.completed) if (prog.completed[k] && CATEGORIES[k]) seen[CATEGORIES[k]]=true;
+        for (k in seen){ prog.cats[k]=true; catCount++; } }
+      function grant(id, cond){ if (cond && !prog.achievements[id]){ prog.achievements[id]=true; changed=true; } }
+      grant("first", done >= 1 || prog.plays >= 1);
+      grant("certified", best !== null && best >= 7.5);
+      grant("coldblooded", best !== null && best >= 9);
+      grant("explorer", catCount >= 5);
+      grant("collector", done >= 10);
+      grant("completionist", done >= SCENARIOS.length);
+      grant("gauntlet", prog.gauntlets >= 1);
+      return changed;
+    }
+    function evaluateAchievements(ctx){
+      var prog = readProgress(), before = {};
+      for (var k in prog.achievements) before[k] = true;
+      syncDerivedAchievements(prog);
+      function grant(id, cond){ if (cond) prog.achievements[id] = true; }
+      grant("inferno", ctx.difficulty === "inferno" && ctx.score >= 7);
+      grant("comeback", !!ctx.isNewBest);
+      grant("devotee", (ctx.streak || 0) >= 3);
+      grant("gauntlet", !!ctx.gauntletComplete);
+      if (ctx.archetype) prog.archetypes[ctx.archetype] = true;
+      if (ctx.gauntletComplete) prog.gauntlets = (prog.gauntlets || 0) + 1;
+      writeProgress(prog);
+      return ACHIEVEMENTS.filter(function(a){ return prog.achievements[a.id] && !before[a.id]; });
+    }
+    function renderShelf(){
+      var grid = $("trophy-grid"), arch = $("arch-shelf");
+      if (!grid || !arch) return;
+      var prog = readProgress();
+      if (syncDerivedAchievements(prog)) writeProgress(prog);
+      var unlocked = ACHIEVEMENTS.filter(function(a){ return prog.achievements[a.id]; }).length;
+      var sub = $("shelf-sub");
+      if (sub) sub.textContent = unlocked + " of " + ACHIEVEMENTS.length + " trophies · " +
+        ARCHETYPE_SHELF.filter(function(a){ return prog.archetypes[a.title]; }).length + " of " + ARCHETYPE_SHELF.length +
+        " archetypes collected. Locked ones are just verdicts you haven’t earned yet.";
+      grid.innerHTML = ACHIEVEMENTS.map(function(a){
+        var has = !!prog.achievements[a.id];
+        return '<div class="trophy' + (has ? "" : " locked") + '"><div class="t-icon">' + (has ? a.icon : "🔒") + '</div><h4>' + a.name + '</h4><p>' + a.desc + '</p></div>';
+      }).join("");
+      arch.innerHTML = ARCHETYPE_SHELF.map(function(a){
+        var has = !!prog.archetypes[a.title];
+        return '<div class="arch-card' + (has ? "" : " locked") + '"' + (has ? ' style="background:' + a.grad + '"' : "") + '><small>' + (has ? "Collected" : a.how) + '</small>' + (has ? a.title : "???") + '</div>';
+      }).join("");
+    }
+
+    /* ================= 100x2: DEBRIEF ================= */
+    var TRAIT_LABELS = { honest:"Honest", bold:"Bold", cautious:"Cautious", ruthless:"Ruthless", political:"Political" };
+    var TRAIT_COLORS = { honest:"#0284c7", bold:"#ff3d8a", cautious:"#7c3aed", ruthless:"#e11d48", political:"#f59e0b" };
+    var TRAIT_READ = {
+      honest:    { strength:"People believe you — that compounds faster than any tactic.", blind:"You say the true thing even when timing would make it land better." },
+      bold:      { strength:"You move first, and rooms follow people who move first.", blind:"Speed occasionally outruns the information you actually had." },
+      cautious:  { strength:"You almost never make the unforced error.", blind:"You buy time so often that time starts charging interest." },
+      ruthless:  { strength:"You make the call others flinch from, and it usually works.", blind:"You spend people like budget — and people remember the exchange rate." },
+      political: { strength:"You read every room before you speak in it.", blind:"You manage the story so well you sometimes forget to fix the situation." }
+    };
+    function traitProfile(){
+      var counts = { honest:0, bold:0, cautious:0, ruthless:0, political:0 };
+      state.picks.forEach(function(pk){ if (counts[pk.option.trait] != null) counts[pk.option.trait]++; });
+      var total = Math.max(1, state.picks.length);
+      return Object.keys(counts).map(function(t){
+        return { trait:t, count:counts[t], pct:Math.round(100 * counts[t] / total) };
+      }).sort(function(a,b){ return b.count - a.count; });
+    }
+    function headlineFor(r, s){
+      var role = s.role.toUpperCase();
+      var bank = {
+        high: [
+          role + " STUNS THE ROOM: “CERTIFIED SEAT MATERIAL”",
+          "THE " + role + " EVERYONE SAID COULDN’T — JUST DID",
+          role + " WALKS OUT A " + r.archetype.toUpperCase()
+        ],
+        mid: [
+          role + " SURVIVES THE WEEK. BARELY.",
+          "HELD ON — JUST: THE " + role + " VERDICT IS IN",
+          role + " KEEPS THE CHAIR, LOSES THE ROOM’S TRUST"
+        ],
+        low: [
+          "THE SEAT WINS AGAIN: " + role + " IN MELTDOWN",
+          role + " FROZE, SPUN, AND SANK — FULL VERDICT INSIDE",
+          "WALKING HEADLINE: " + role + "’S WEEK FROM HELL"
+        ]
+      };
+      var list = bank[r.tier] || bank.mid;
+      var pick = list[Math.abs(Math.round(r.score * 10) + state.picks.length) % list.length];
+      return { main: pick, sub: "Scored " + r.score.toFixed(1) + "/10 · " + r.archetype + " · “" + r.verdict + "”" };
+    }
+    function bestPossibleScore(){
+      var s = state.scenario;
+      if (s.decisions[0] && s.decisions[0].id){
+        /* branched: search every legal path, maximise the average */
+        var best = -1;
+        (function walk(d, seen, total, n){
+          var maxHere = -1, i;
+          for (i=0;i<d.options.length;i++){
+            var opt = d.options[i], next = null;
+            if (opt.next) next = decisionByIdIn(s, opt.next);
+            else { var at = s.decisions.indexOf(d); if (at >= 0 && at < s.decisions.length - 1) next = s.decisions[at + 1]; }
+            if (next && seen.indexOf(next) !== -1) next = null;
+            if (next) walk(next, seen.concat([next]), total + opt.pts, n + 1);
+            else { var avg = (total + opt.pts) / (n + 1); if (avg > best) best = avg; }
+          }
+        })(s.decisions[0], [s.decisions[0]], 0, 0);
+        return Math.round(best * 10) / 10;
+      }
+      var total = 0;
+      s.decisions.forEach(function(d){
+        var m = d.options[0].pts;
+        d.options.forEach(function(o){ if (o.pts > m) m = o.pts; });
+        total += m;
+      });
+      return Math.round((total / s.decisions.length) * 10) / 10;
+    }
+    function shuffledIndices(n){
+      var arr = [], i;
+      for (i=0;i<n;i++) arr.push(i);
+      for (i=n-1;i>0;i--){ var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+      if (n > 1 && arr.every(function(v, idx){ return v === idx; })) arr.push(arr.shift());
+      return arr;
+    }
+    function midRun(){
+      return !!($("view-play").classList.contains("active") && !state.result &&
+        ((state.picks && state.picks.length > 0) || (state.gauntlet && state.gauntlet.scores.length > 0)));
+    }
+
     function launchConfetti(){
       if (reducedMotion()) return;
       try {
@@ -2259,11 +2765,11 @@
     var DAILY_SCHEDULE = ["ceo","pm","board","popstar","hospital","festival","founder","space",
       "clubboss","wedding","airline","zoo","chef","reality","mayor","esports",
       "antarctic","scout","film","restaurant","pirate","atc","cruise","editor",
-      "ceo","pm","king","popstar","hospital","festival","founder","space",
-      "clubboss","wedding","board","zoo","chef","reality","mayor","esports",
-      "antarctic","scout","film","restaurant","pirate","atc","cruise","editor",
-      "ceo","pm","king","popstar","hospital","festival","founder","space",
-      "clubboss","wedding","airline","zoo"];
+      "ceo","pm","king","popstar","hospital","festival",
+      "doctor","wildfire","studio","clubboss","wedding","board","zoo","chef",
+      "reality","mayor","esports","antarctic","scout","film","restaurant","pirate",
+      "atc","cruise","editor","doctor","wildfire","studio","ceo","pm",
+      "king","popstar","hospital","festival","founder","space"];
     function dayNumber(){
       var now = new Date();
       var days = Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - DAILY_EPOCH) / DAY_MS);
@@ -2514,12 +3020,14 @@
         shared++;
         var same = mine === theirs;
         if (same) matched++;
-        rows.push({ tag: state.picks[n].decision.tag, same: same, mine: mine, theirs: theirs });
+        rows.push({ tag: state.picks[n].decision.tag, same: same,
+          mineText: state.picks[n].option.text,
+          theirsText: state.picks[n].decision.options[theirs - 1] ? state.picks[n].decision.options[theirs - 1].text : "" });
       }
       $("compare-summary").textContent = "You matched " + matched + " of " + shared + " shared calls.";
       $("res-compare").innerHTML = rows.map(function(r){
-        var txt = r.same ? "Matched — you both picked " + letters[r.mine - 1]
-          : "Diverged — you picked " + letters[r.mine - 1] + ", they picked " + letters[r.theirs - 1];
+        var txt = r.same ? "Matched — you both picked: " + r.mineText
+          : "Diverged — you: " + r.mineText + " · them: " + r.theirsText;
         return '<div class="split-row"><div>' + r.tag + '<small>' + txt + '</small></div><span class="pct" style="color:' + (r.same ? "#65a30d" : "#e11d48") + '">' + (r.same ? "✓" : "✗") + '</span></div>';
       }).join("");
       cc.hidden = false;
@@ -2561,11 +3069,10 @@
       }).catch(function(){ /* show nothing, never error */ });
     }
 
-    /* ================= DECISION TIMER (30s) ================= */
-    /* One 30-second bar per decision, deadline-based so background-tab
-       throttling can't cheat it. On expiry the lowest-scoring choice for
-       that decision is taken for the player — same events, same split. */
-    var TIMER_MS = 30000;
+    /* ================= DECISION TIMER =================
+    /* Deadline-based so background-tab throttling can't cheat it.
+       Standard/Daily/challenge: 30s. Inferno: 12s. Chill: no clock.
+       On expiry the lowest-scoring choice is taken for the player. */
     var timerId = null, timerDeadline = 0, timerLastSec = -1, timerLastHalf = -1, timerPausedRemaining = null;
     function stopTimer(){
       if (timerId !== null){ clearInterval(timerId); timerId = null; }
@@ -2574,7 +3081,7 @@
     function renderTimerBar(remaining){
       var fill = $("timer-fill"), secs = $("timer-secs"), strip = $("timer-strip");
       if (!fill || !secs) return;
-      var pct = Math.max(0, Math.min(100, (remaining / TIMER_MS) * 100));
+      var pct = Math.max(0, Math.min(100, (remaining / Math.max(1, currentTimerMs())) * 100));
       fill.style.width = pct + "%";
       secs.textContent = Math.ceil(remaining / 1000) + "s";
       if (strip) strip.classList.toggle("urgent", remaining <= 5000);
@@ -2591,8 +3098,17 @@
     }
     function startTimer(){
       stopTimer();
-      timerDeadline = Date.now() + TIMER_MS;
-      renderTimerBar(TIMER_MS);
+      var ms = currentTimerMs(), strip = $("timer-strip");
+      if (!ms){
+        /* Chill: no clock, no expiry — the strip just says so. */
+        if (strip){ strip.classList.remove("urgent"); }
+        var fill = $("timer-fill"), secs = $("timer-secs");
+        if (fill) fill.style.width = "100%";
+        if (secs) secs.textContent = "∞";
+        return;
+      }
+      timerDeadline = Date.now() + ms;
+      renderTimerBar(ms);
       timerId = setInterval(timerTick, 100);
     }
     /* Backgrounding must never cost a call: freeze the clock while hidden. */
@@ -2657,11 +3173,15 @@
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
       $("cs-headline").textContent = shares[pickedIdx] + "% picked this";
       $("cs-sub").textContent = totalsCache ? "Live split — real votes + seed" : "Seeded split — updates as votes arrive";
-      $("cs-rows").innerHTML = d.options.map(function(o, i){
-        return '<div class="cs-row' + (i === pickedIdx ? " picked" : "") + '">' +
-          '<span class="cs-letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span>' +
-          '<span class="cs-bar"><i style="width:' + shares[i] + '%"></i></span>' +
-          '<span class="cs-pct">' + shares[i] + '%</span></div>';
+      /* Rows follow the shuffled display order (letters = position);
+         shares stay keyed to the ORIGINAL option index. */
+      var order = (state.displayOrder && state.displayOrder.length === d.options.length)
+        ? state.displayOrder : d.options.map(function(_, i){ return i; });
+      $("cs-rows").innerHTML = order.map(function(origIdx, pos){
+        return '<div class="cs-row' + (origIdx === pickedIdx ? " picked" : "") + '">' +
+          '<span class="cs-letter" style="background:' + letterColors[pos] + '">' + letters[pos] + '</span>' +
+          '<span class="cs-bar"><i style="width:' + shares[origIdx] + '%"></i></span>' +
+          '<span class="cs-pct">' + shares[origIdx] + '%</span></div>';
       }).join("");
       box.hidden = false;
     }
@@ -2701,12 +3221,25 @@
         btns[i].setAttribute("data-bound","1");
         btns[i].addEventListener("click", function(){ buzz(10); startScenario(this.getAttribute("data-start")); });
       }
+      var browse = $("cta-browse"); if (browse) browse.textContent = "Browse " + SCENARIOS.length + " seats";
+      var vibeAll = $("vibe-all"); if (vibeAll) vibeAll.textContent = "All " + SCENARIOS.length;
+      var clearBtn = $("grid-clear"); if (clearBtn) clearBtn.textContent = "Show all " + SCENARIOS.length + " seats";
+      renderDifficultyChips();
+      renderShelf();
       renderDailyCard();
       applySeatFilter();
     }
 
     /* ================= PLAY ================= */
-    function startScenario(id, isDaily){
+    function startGauntlet(){
+      var pool = SCENARIOS.map(function(sc){ return sc.id; });
+      for (var i = pool.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+      state.gauntlet = { ids: pool.slice(0, 3), idx: 0, scores: [] };
+      buzz(14);
+      startScenario(state.gauntlet.ids[0], false, { gauntlet: true });
+    }
+    function startScenario(id, isDaily, opts){
+      opts = opts || {};
       for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) state.scenario = SCENARIOS[i];
       if (runCount > 0) trackEvent("replay");
       runCount++;
@@ -2722,6 +3255,11 @@
       state.challengerChoices = null; state.challengerScore = null;
       state.countChoices = shouldCountChoices(id);
       state.progressInfo = null; state.nextSeatId = null;
+      state.meters = freshMeters(); state.lastMeterDeltas = null; state.displayOrder = null;
+      state.newAchievements = [];
+      if (!opts.gauntlet) state.gauntlet = null;
+      /* Daily + challenge links are always standard 30s (fairness). */
+      state.difficulty = (isDaily || opts.challenge) ? "standard" : (opts.difficulty || readDifficulty());
       var lc = $("leave-confirm"); if (lc) lc.hidden = true;
       show("view-play");
       renderDecision();
@@ -2734,7 +3272,16 @@
       }
       $("play-role").textContent = s.role + " — " + s.title;
       $("play-role").style.color = s.color;
-      $("progress-text").textContent = "Decision " + (state.idx + 1) + " of " + total;
+      var diffEl = $("play-diff");
+      if (diffEl){
+        var gLabel = state.gauntlet ? ("🏆 Gauntlet · Seat " + (state.gauntlet.idx + 1) + " of 3") : "";
+        var dLabel = state.difficulty !== "standard" ? DIFFICULTIES[state.difficulty].label : "";
+        diffEl.textContent = [gLabel, dLabel].filter(Boolean).join(" · ");
+        diffEl.hidden = !diffEl.textContent;
+      }
+      renderMeters();
+      $("progress-text").textContent = (state.gauntlet ? "Gauntlet seat " + (state.gauntlet.idx + 1) + "/3 · " : "") +
+        "Decision " + (state.idx + 1) + " of " + total;
       var pct = Math.round((state.idx / total) * 100);
       $("progress-pct").textContent = pct + "%";
       $("progress-fill").style.width = pct + "%";
@@ -2761,8 +3308,14 @@
       var letters = ["A","B","C","D"];
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
       var optSubs = ["No take-backs. This goes public.", "Someone in the room pays for this.", "Fast — and it will be quoted back to you.", "Buys time. Time charges interest."];
-      $("options").innerHTML = d.options.map(function(o, i){
-        return '<button class="opt" data-opt="' + i + '" aria-label="Option ' + letters[i] + ': ' + escAttr(o.text) + '"><span class="letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span><span>' + o.text + '<span class="opt-sub">' + optSubs[i % optSubs.length] + '</span></span></button>';
+      /* Shuffle display order every decision so letter-memorising dies.
+         data-opt stays the ORIGINAL index — events, challenge links,
+         crowd splits and compare all keep original indices. Letters and
+         keyboard keys follow display position. */
+      state.displayOrder = shuffledIndices(d.options.length);
+      $("options").innerHTML = state.displayOrder.map(function(origIdx, pos){
+        var o = d.options[origIdx];
+        return '<button class="opt" data-opt="' + origIdx + '" data-pos="' + pos + '" aria-label="Option ' + letters[pos] + ': ' + escAttr(o.text) + '"><span class="letter" style="background:' + letterColors[pos] + '">' + letters[pos] + '</span><span>' + o.text + '<span class="opt-sub">' + optSubs[pos % optSubs.length] + '</span></span></button>';
       }).join("");
       var opts = $("options").querySelectorAll(".opt");
       for (var j = 0; j < opts.length; j++){
@@ -2792,7 +3345,19 @@
       var opts = $("options").querySelectorAll(".opt");
       for (var j = 0; j < opts.length; j++){
         opts[j].disabled = true;
-        if (j === i) opts[j].classList.add("picked"); else opts[j].classList.add("dim");
+        if (parseInt(opts[j].getAttribute("data-opt"), 10) === i) opts[j].classList.add("picked");
+        else opts[j].classList.add("dim");
+      }
+      var applied = applyMeters(opt);
+      renderMeters();
+      var chipsEl = $("impact-chips");
+      if (chipsEl){
+        var chips = METER_DEFS.map(function(m){ return { m:m, d:applied[m.key] }; })
+          .filter(function(x){ return x.d !== 0; })
+          .sort(function(a,b){ return Math.abs(b.d) - Math.abs(a.d); });
+        chipsEl.innerHTML = chips.length ? chips.map(function(x){
+          return '<span class="impact-chip ' + (x.d > 0 ? "up" : "down") + '">' + x.m.label + " " + (x.d > 0 ? "+" : "−") + Math.abs(x.d) + '</span>';
+        }).join("") : '<span class="impact-chip up">Meters held steady</span>';
       }
       var total = decisionTotal(state.scenario);
       var dots2 = $("progress-dots");
@@ -2800,7 +3365,8 @@
       $("progress-fill").style.width = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("progress-pct").textContent = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("consequence-text").textContent = isTimeout ? "Time ran out — you froze. " + opt.consequence : opt.consequence;
-      $("next-btn").firstChild.textContent = state.pendingNext ? "Next decision " : "See your verdict ";
+      $("next-btn").firstChild.textContent = state.pendingNext ? "Next decision "
+        : (state.gauntlet && state.gauntlet.idx < 2 ? "Gauntlet seat " + (state.gauntlet.idx + 1) + " verdict " : "See your verdict ");
       $("consequence").classList.add("show");
       state.splitStep = state.idx;
       renderChoiceSplit(state.idx, i);
@@ -2839,6 +3405,18 @@
           saveDailyRecord({ date: utcDateString(new Date()), id: state.scenario.id, score: state.result.score, cv: CONTENT_VERSION, sv: SCORING_VERSION });
         }
         if (state.challenged) trackEvent("challenge_completed");
+        var gauntletComplete = false;
+        if (state.gauntlet){
+          state.gauntlet.scores[state.gauntlet.idx] = state.result.score;
+          gauntletComplete = state.gauntlet.idx >= 2;
+          state.gauntlet.complete = gauntletComplete;
+        }
+        state.newAchievements = evaluateAchievements({
+          score: state.result.score, difficulty: state.difficulty,
+          isNewBest: state.progressInfo && state.progressInfo.isNewBest,
+          streak: state.streakAfter ? state.streakAfter.streak : (streakAlive() ? streakAlive().streak : 0),
+          gauntletComplete: gauntletComplete, archetype: state.result.archetype
+        });
         renderResult(); show("view-result");
       }
     }
@@ -2899,6 +3477,83 @@
       } else rs.hidden = true;
       renderSplits();
       renderCompare();
+      /* 100x2: difficulty badge, achievements, gauntlet, meters, headline, debrief, road */
+      var diffBadge = $("res-diff-badge");
+      if (diffBadge){
+        if (state.difficulty === "inferno"){ diffBadge.textContent = "🌋 Inferno — 12 seconds a call"; diffBadge.className = "diff-badge"; diffBadge.hidden = false; }
+        else if (state.difficulty === "chill"){ diffBadge.textContent = "🌿 Chill — no clock"; diffBadge.className = "diff-badge chill"; diffBadge.hidden = false; }
+        else diffBadge.hidden = true;
+      }
+      var achEl = $("res-achievements");
+      if (achEl){
+        if (state.newAchievements && state.newAchievements.length){
+          achEl.innerHTML = state.newAchievements.map(function(a){
+            return "<span>" + a.icon + " Trophy unlocked: " + a.name + "</span>";
+          }).join("");
+          achEl.hidden = false;
+          var firstAch = state.newAchievements[0];
+          setTimeout(function(){ toast(firstAch.icon + " Trophy unlocked: " + firstAch.name); }, 700);
+        } else achEl.hidden = true;
+      }
+      var gFinal = $("gauntlet-final");
+      if (gFinal){
+        if (state.gauntlet && state.gauntlet.scores.length){
+          var gScores = state.gauntlet.scores.filter(function(x){ return typeof x === "number"; });
+          var gAvg = Math.round(10 * gScores.reduce(function(a,b){ return a+b; }, 0) / gScores.length) / 10;
+          var gRows = state.gauntlet.ids.map(function(id, gi){
+            var sc = scenarioById(id), val = state.gauntlet.scores[gi];
+            return "<div>" + (gi+1) + ". " + (sc ? sc.role : id) + " — " + (typeof val === "number" ? val.toFixed(1) + "/10" : "up next") + "</div>";
+          }).join("");
+          gFinal.innerHTML = state.gauntlet.complete
+            ? '<div style="font-weight:900;letter-spacing:.14em;font-size:.72rem;text-transform:uppercase;opacity:.85">🏆 Gauntlet complete</div>' +
+              '<div class="g-avg">' + gAvg.toFixed(1) + '</div><div style="font-weight:900">average · ' + archetypeFor(gAvg, 0) + '</div>' +
+              '<div class="g-rows">' + gRows + '</div>'
+            : '<div style="font-weight:900">🏆 Gauntlet: seat ' + (state.gauntlet.idx + 1) + ' of 3 done · running average ' + gAvg.toFixed(1) + '</div>' +
+              '<div class="g-rows">' + gRows + '</div>';
+          gFinal.hidden = false;
+        } else gFinal.hidden = true;
+      }
+      var metersBox = $("res-meters");
+      if (metersBox && state.meters){
+        $("res-meters-grid").innerHTML = metersHTML(state.meters);
+        $("res-philosophy").textContent = philosophyLine(state.meters);
+        metersBox.hidden = false;
+      }
+      var headline = headlineFor(r, s), hBox = $("res-headline");
+      if (hBox){ $("headline-main").textContent = headline.main; $("headline-sub").textContent = headline.sub; hBox.hidden = false; }
+      var debrief = $("res-debrief");
+      if (debrief){
+        var profile = traitProfile();
+        $("trait-bars").innerHTML = profile.map(function(t){
+          return '<div class="trait-row"><span class="t-name">' + TRAIT_LABELS[t.trait] + '</span>' +
+            '<span class="trait-bar"><i style="width:' + t.pct + '%;background:' + TRAIT_COLORS[t.trait] + '"></i></span>' +
+            '<span class="t-pct">' + t.pct + '%</span></div>';
+        }).join("");
+        var domTrait = profile[0].trait;
+        var lowMeter = METER_DEFS.slice().sort(function(a,b){ return state.meters[a.key] - state.meters[b.key]; })[0];
+        $("debrief-lines").innerHTML =
+          "<div><strong>Strength:</strong> " + TRAIT_READ[domTrait].strength + "</div>" +
+          "<div><strong>Blind spot:</strong> " + TRAIT_READ[domTrait].blind + "</div>" +
+          "<div><strong>Watch:</strong> your " + lowMeter.label + " meter ended at " + state.meters[lowMeter.key] + " — that's where this seat hurt you most.</div>";
+        debrief.hidden = false;
+      }
+      var road = $("res-road");
+      if (road){
+        var bestPossible = bestPossibleScore();
+        var gap = Math.round((bestPossible - r.score) * 10) / 10;
+        $("road-gap").textContent = gap <= 0.05
+          ? "Perfect run — " + bestPossible.toFixed(1) + " was the ceiling and you hit it. The road not taken had nothing on you."
+          : "Best possible on this seat: " + bestPossible.toFixed(1) + "/10. You scored " + r.score.toFixed(1) + " — a gap of " + gap.toFixed(1) + ". Here is where it lived:";
+        $("road-items").innerHTML = state.picks.map(function(pk){
+          var bestOpt = pk.decision.options[0];
+          pk.decision.options.forEach(function(o){ if (o.pts > bestOpt.pts) bestOpt = o; });
+          var nailed = pk.option.pts >= bestOpt.pts;
+          return '<div class="road-item">' + pk.decision.tag + " — " + (nailed ? "✓ you nailed this one" : "best call was worth " + bestOpt.pts + "/10") +
+            "<small>" + (nailed ? pk.option.text : "Best: " + bestOpt.text + " · You: " + pk.option.text + " (" + pk.option.pts + "/10)") + "</small></div>";
+        }).join("");
+        road.hidden = false;
+        road.open = false;
+      }
       var pi = state.progressInfo;
       var badge = $("res-best-badge"), rp = $("res-progress"), rpt = $("res-progress-track");
       if (pi && badge){
@@ -2911,7 +3566,12 @@
       var nxt = pickNextSeat();
       state.nextSeatId = nxt ? nxt.id : null;
       var nsb = $("next-seat-btn");
-      if (nsb && nxt) nsb.textContent = "Next seat: " + nxt.role + " →";
+      if (nsb){
+        if (state.gauntlet && !state.gauntlet.complete){
+          var nextG = scenarioById(state.gauntlet.ids[state.gauntlet.idx + 1]);
+          nsb.textContent = "🏆 Gauntlet seat " + (state.gauntlet.idx + 2) + " of 3: " + (nextG ? nextG.role : "") + " →";
+        } else if (nxt) nsb.textContent = "Next seat: " + nxt.role + " →";
+      }
       if (r.score >= 7.5) setTimeout(launchConfetti, 380);
       buzz(r.score >= 7.5 ? [25,50,25,50,60] : 20);
       /* ring + count-up */
@@ -2948,6 +3608,9 @@
       g.textContent = r.grade.label; g.style.background = r.grade.bg; g.style.color = r.grade.color;
       var ca = $("card-archetype");
       if (ca) ca.textContent = "★ " + r.archetype + " ★";
+      var cm = $("card-meters");
+      if (cm) cm.textContent = (state.difficulty === "inferno" ? "🌋 Inferno · " : state.difficulty === "chill" ? "🌿 Chill · " : "") +
+        (state.meters ? meterSummary(state.meters) : "");
       $("card-verdict").textContent = r.verdict;
       $("card-best").textContent = r.bestPick.option.text;
       $("card-best-box").style.background = "#f7fee7";
@@ -2964,6 +3627,8 @@
       return "HotSeat — " + s.role + " (" + s.title + ")\n" +
         "My score: " + r.score.toFixed(1) + "/10 — " + r.grade.label + "\n" +
         "Archetype: " + r.archetype + "\n" +
+        (state.difficulty === "inferno" ? "Mode: 🌋 Inferno (12s a call)\n" : state.difficulty === "chill" ? "Mode: 🌿 Chill (no timer)\n" : "") +
+        (state.meters ? "Meters: " + meterSummary(state.meters) + "\n" + philosophyLine(state.meters) + "\n" : "") +
         "Verdict: " + r.verdict + "\n" +
         "Best call: " + r.bestPick.option.text + "\n" +
         "Costliest call: " + r.worstPick.option.text + "\n" +
@@ -3076,15 +3741,20 @@
       /* archetype — badge line under the grade pill */
       ctx.fillStyle = "#7c3aed";
       ctx.font = "900 34px Nunito, sans-serif";
-      ctx.fillText("★ " + r.archetype.toUpperCase() + " ★", cx, 800);
+      ctx.fillText("★ " + r.archetype.toUpperCase() + " ★", cx, 796);
+      /* meters + difficulty — one small line, inside the safe zone */
+      ctx.fillStyle = "#6f6790"; ctx.font = "900 28px Nunito, sans-serif";
+      var meterLine = (state.difficulty === "inferno" ? "INFERNO · " : state.difficulty === "chill" ? "CHILL · " : "") +
+        (state.meters ? meterSummary(state.meters).toUpperCase() : "");
+      if (meterLine) ctx.fillText(meterLine, cx, 840);
       /* verdict */
       ctx.fillStyle = "#241d3a";
-      ctx.font = "800 60px 'Bricolage Grotesque', Nunito, sans-serif";
-      var vLines = wrapText(ctx, r.verdict, cx, 852, W - 360, 70, 3);
-      var y = 852 + vLines * 70 + 20;
+      ctx.font = "800 58px 'Bricolage Grotesque', Nunito, sans-serif";
+      var vLines = wrapText(ctx, r.verdict, cx, 884, W - 360, 66, 3);
+      var y = 884 + vLines * 66 + 16;
       /* best / worst boxes — right edge at 916, inside the safe zone */
       function callBox(yTop, bg, tagColor, tag, text){
-        roundRect(ctx, 116, yTop, W - 280, 168, 34);
+        roundRect(ctx, 116, yTop, W - 280, 160, 34);
         ctx.fillStyle = bg; ctx.fill();
         ctx.textAlign = "left"; ctx.fillStyle = tagColor;
         ctx.font = "900 27px Nunito, sans-serif";
@@ -3092,9 +3762,9 @@
         ctx.fillStyle = "#241d3a"; ctx.font = "800 36px Nunito, sans-serif";
         wrapText(ctx, text, 152, yTop + 100, W - 388, 46, 2);
         ctx.textAlign = "center";
-        return yTop + 168;
+        return yTop + 160;
       }
-      y = callBox(y, "#f7fee7", "#65a30d", "BEST CALL", r.bestPick.option.text) + 18;
+      y = callBox(y, "#f7fee7", "#65a30d", "BEST CALL", r.bestPick.option.text) + 16;
       y = callBox(y, "#fff1f2", "#e11d48", "COSTLIEST CALL", r.worstPick.option.text);
       /* final line */
       var finalY = y + 32;
@@ -3176,11 +3846,11 @@
       $("seats-head").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
     });
     $("topbar-logo").addEventListener("click", function(){
-      if ($("view-play").classList.contains("active") && state.picks && state.picks.length > 0 && !state.result){ $("leave-btn").click(); return; }
+      if (midRun()){ $("leave-btn").click(); return; }
       show("view-home");
     });
     $("topbar-streak").addEventListener("click", function(){
-      if ($("view-play").classList.contains("active") && state.picks && state.picks.length > 0 && !state.result){ $("leave-btn").click(); return; }
+      if (midRun()){ $("leave-btn").click(); return; }
       show("view-home");
       setTimeout(function(){ $("daily-card").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" }); }, 60);
     });
@@ -3204,14 +3874,25 @@
     $("cta-random").addEventListener("click", function(){
       startScenario(SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)].id);
     });
+    (function(){
+      var chips = document.querySelectorAll("#diff-row .diff-chip");
+      for (var di=0; di<chips.length; di++) chips[di].addEventListener("click", function(){
+        writeDifficulty(this.getAttribute("data-diff"));
+        renderDifficultyChips(); buzz(8);
+        toast(this.getAttribute("data-diff") === "inferno" ? "🌋 Inferno: 12 seconds a call. Daily stays 30."
+          : this.getAttribute("data-diff") === "chill" ? "🌿 Chill: no clock in free play. Daily stays 30."
+          : "🔥 HotSeat: 30 seconds a call.");
+      });
+    })();
+    $("gauntlet-btn").addEventListener("click", startGauntlet);
     $("leave-btn").addEventListener("click", function(){
-      if (state.picks && state.picks.length > 0 && !state.result){
+      if (midRun()){
         var lc = $("leave-confirm"); lc.hidden = false;
         try { lc.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
       } else show("view-home");
     });
     $("leave-stay").addEventListener("click", function(){ $("leave-confirm").hidden = true; });
-    $("leave-yes").addEventListener("click", function(){ $("leave-confirm").hidden = true; show("view-home"); });
+    $("leave-yes").addEventListener("click", function(){ $("leave-confirm").hidden = true; state.gauntlet = null; show("view-home"); });
     document.addEventListener("keydown", function(e){
       var tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -3222,8 +3903,8 @@
       var map = { "1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3,"A":0,"B":1,"C":2,"D":3 };
       if (e.key in map){
         var opts = $("options").querySelectorAll(".opt");
-        var idx = map[e.key];
-        if (opts[idx] && !opts[idx].disabled){ e.preventDefault(); chooseOption(idx); }
+        var btn = opts[map[e.key]];
+        if (btn && !btn.disabled){ e.preventDefault(); chooseOption(parseInt(btn.getAttribute("data-opt"), 10)); }
       }
     });
     $("next-btn").addEventListener("click", nextDecision);
@@ -3236,14 +3917,20 @@
     $("daily-play").addEventListener("click", startDaily);
     $("challenge-play").addEventListener("click", function(){
       if (!challengeScenario) return;
-      startScenario(challengeScenario.id);
+      startScenario(challengeScenario.id, false, { challenge: true });
       state.challenged = true;
       state.challengerChoices = challengerChoices;
       state.challengerScore = challengerScore;
       trackEvent("challenge_started");
     });
     $("challenge-btn").addEventListener("click", shareChallenge);
-    $("next-seat-btn").addEventListener("click", function(){ if (state.nextSeatId){ buzz(12); startScenario(state.nextSeatId); } });
+    $("next-seat-btn").addEventListener("click", function(){
+      buzz(12);
+      if (state.gauntlet && !state.gauntlet.complete){
+        state.gauntlet.idx++;
+        startScenario(state.gauntlet.ids[state.gauntlet.idx], false, { gauntlet: true });
+      } else if (state.nextSeatId) startScenario(state.nextSeatId);
+    });
     $("back-result-btn").addEventListener("click", function(){ show("view-result"); });
     $("share-another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("copy-btn").addEventListener("click", copyVerdict);
