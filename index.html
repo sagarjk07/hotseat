@@ -622,6 +622,70 @@
       .arch-card small{ display:block; font-family:"Nunito",sans-serif; font-weight:900; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; opacity:.85; margin-bottom:6px; }
       .arch-card.locked{ background:#e9e4fb !important; color:#8b84ad; box-shadow:none; }
       .share-meters{ text-align:center; margin-top:8px; font-weight:900; font-size:.72rem; letter-spacing:.04em; color:var(--ink-soft); line-height:1.45; }
+      /* ===== 100x3: advisors, crises, ghost, party, sudden, themes, stats ===== */
+      .party-card{ background:linear-gradient(135deg,#ff3d8a,#f59e0b); color:#fff; }
+      .party-card p{ color:rgba(255,255,255,.92); }
+      .sudden-card{ background:linear-gradient(135deg,#17122b,#be123c); color:#fff; }
+      .sudden-card p{ color:rgba(255,255,255,.9); }
+      .advisors{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+      @media (max-width:560px){ .advisors{ grid-template-columns:1fr; } }
+      .advisor{ text-align:left; border:2.5px dashed var(--line); background:#fffdf5; border-radius:18px; padding:12px 14px; font-weight:700; color:var(--ink-soft); line-height:1.45; font-size:.93rem; transition:transform .15s ease,border-color .15s ease,background .15s ease; }
+      .advisor:active{ transform:scale(.98); }
+      .advisor .a-name{ display:block; font-weight:900; color:var(--ink); font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; }
+      .advisor.biased{ background:#fdf2f8; }
+      .advisor.active{ border-style:solid; border-color:var(--pink); background:#fff1f7; box-shadow:0 12px 24px -14px rgba(255,61,138,.7); }
+      .opt.advisor-pick{ border-color:var(--pink) !important; box-shadow:0 0 0 3px #ffd6e7,0 16px 30px -14px rgba(255,61,138,.65); }
+      .crisis-banner{ margin-top:14px; border-radius:16px; padding:13px 16px; font-weight:900; line-height:1.5; animation:consIn .4s cubic-bezier(.2,.9,.3,1.2); }
+      .crisis-banner.crisis{ background:#fff1f2; color:#9f1239; border:2px solid #fda4af; }
+      .crisis-banner.triumph{ background:#f0fdf4; color:#166534; border:2px solid #86efac; }
+      .ghost-line{ margin-top:13px; background:rgba(255,255,255,.12); border:2px dashed rgba(255,255,255,.45); color:#fff; border-radius:16px; padding:12px 15px; font-weight:800; line-height:1.5; }
+      .ending-box{ margin-top:20px; text-align:left; background:linear-gradient(135deg,#2a2145,#4c1d95); color:#fff; border-radius:20px; padding:20px 22px; }
+      .ending-box h3{ margin:0 0 8px; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; color:#f9a8d4; font-family:"Nunito",sans-serif; font-weight:900; }
+      .ending-box p{ margin:0; font-weight:700; line-height:1.65; font-size:1.02rem; }
+      .res-note{ margin-top:14px; font-weight:900; color:var(--ink-soft); line-height:1.55; }
+      .party-shell,.sudden-shell{ max-width:680px; margin:0 auto; padding-top:34px; }
+      .party-cardbox,.sudden-cardbox{ background:#fff; border-radius:30px; box-shadow:var(--shadow-pop); border:2px solid #fff; padding:30px 28px; text-align:center; }
+      .party-cardbox h2,.sudden-cardbox h2{ font-size:clamp(1.7rem,5.5vw,2.4rem); font-weight:800; margin:8px 0; line-height:1.12; }
+      .party-cardbox p,.sudden-cardbox p{ color:var(--ink-soft); font-weight:700; line-height:1.6; }
+      .party-names{ display:grid; gap:10px; margin:20px 0; text-align:left; }
+      .party-names label{ font-weight:900; font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+      .party-names input,.party-seat-select{ width:100%; border:2.5px solid var(--line); border-radius:16px; padding:13px 16px; font:inherit; font-weight:800; color:var(--ink); background:#fbfaff; margin-top:5px; }
+      .party-names input:focus,.party-seat-select:focus{ outline:2px solid var(--purple); outline-offset:1px; }
+      .count-row{ display:flex; gap:9px; justify-content:center; margin:16px 0 4px; }
+      .podium-row{ display:flex; gap:13px; align-items:flex-start; text-align:left; background:#fbfaff; border:2px solid var(--line); border-radius:18px; padding:15px 17px; margin-top:11px; }
+      .podium-row.winner{ background:linear-gradient(135deg,#fef9c3,#fde68a); border-color:#f59e0b; box-shadow:0 16px 32px -16px rgba(245,158,11,.8); }
+      .podium-rank{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.6rem; line-height:1; }
+      .podium-row .p-main{ flex:1; min-width:0; }
+      .podium-row .p-name{ font-weight:900; font-size:1.12rem; }
+      .podium-row small{ display:block; color:var(--ink-soft); font-weight:700; line-height:1.5; margin-top:3px; }
+      .podium-score{ font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.7rem; }
+      .party-actions{ display:grid; gap:11px; margin-top:24px; }
+      .party-actions .btn{ justify-content:center; width:100%; }
+      .sudden-big{ font-size:4.2rem; line-height:1; }
+      .theme-row{ display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin:22px auto 0; max-width:560px; }
+      .theme-chip{ border:2.5px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:10px 17px; font-weight:900; box-shadow:var(--shadow); transition:transform .15s ease,border-color .15s ease; }
+      .theme-chip:active{ transform:scale(.96); }
+      .theme-chip.active{ border-color:var(--pink); background:#fff1f7; }
+      .share-card.theme-newspaper .share-inner{ background:#f7f1de; color:#241d3a; border:2.5px solid #241d3a; border-radius:8px; }
+      .share-card.theme-newspaper .share-verdict{ text-transform:uppercase; }
+      .share-card.theme-midnight .share-inner{ background:#17122b; color:#fff; }
+      .share-card.theme-midnight .share-foot,.share-card.theme-midnight .share-final,.share-card.theme-midnight .share-meters,.share-card.theme-midnight .share-score .of{ color:#c4b5fd; }
+      .share-card.theme-midnight .share-foot strong{ color:#fff; }
+      .share-card.theme-gold .share-inner{ background:linear-gradient(165deg,#fffbeb,#fde68a); color:#451a03; border:2.5px solid #d97706; }
+      .share-card.theme-gold .share-foot,.share-card.theme-gold .share-final,.share-card.theme-gold .share-meters{ color:#92400e; }
+      .stats-section{ margin:54px auto 0; max-width:820px; }
+      .stats-section h2{ text-align:center; font-size:clamp(1.7rem,5vw,2.3rem); font-weight:800; margin:0; }
+      .stats-box{ margin-top:22px; background:#fff; border:2px solid #fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; }
+      .stats-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; text-align:center; }
+      .stats-grid .s-num{ display:block; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.9rem; line-height:1.05; }
+      .stats-grid small{ font-weight:900; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-size:.7rem; }
+      .stats-sub{ margin:22px 0 8px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; font-size:.8rem; color:var(--muted); }
+      .history-row{ display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:2px dashed var(--line); font-weight:800; }
+      .history-row small{ display:block; color:var(--muted); font-weight:700; }
+      .streak-cal{ display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }
+      .streak-cal i{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-size:.72rem; font-weight:900; background:#efeafd; color:#8b84ad; }
+      .streak-cal i.on{ background:linear-gradient(135deg,#f59e0b,#ff3d8a); color:#fff; }
+      .stats-empty{ text-align:center; color:var(--ink-soft); font-weight:700; line-height:1.6; margin:6px 0; }
       @media (prefers-reduced-motion: reduce){
         *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         .shape,.btn-primary,.sit-tag .pulse-dot,.timer-strip.urgent .timer-secs{ animation:none !important; }
@@ -726,6 +790,16 @@
             <p>Three random seats, back to back. One running average, one final verdict. No hiding behind your best chair.</p>
             <button class="btn btn-lime" id="gauntlet-btn" type="button">Run the Gauntlet →</button>
           </div>
+          <div class="mode-card party-card">
+            <h3>🎉 Party Mode</h3>
+            <p>2&ndash;4 players, one phone, the same brutal seat. Pass it round, no peeking — then the podium settles who actually would do better.</p>
+            <button class="btn btn-lime" id="party-btn" type="button">Start a party →</button>
+          </div>
+          <div class="mode-card sudden-card">
+            <h3>💀 Sudden Death</h3>
+            <p>A random seat, 20 seconds a call, and one bad call (under 4/10) ends your run on the spot. Survive every decision to earn the badge.</p>
+            <button class="btn btn-lime" id="sudden-btn" type="button">Risk it →</button>
+          </div>
         </div>
 
         <div class="section-head" id="seats-head">
@@ -756,6 +830,11 @@
           <p id="shelf-sub">Unlock trophies and collect all six archetypes. Locked ones are just verdicts you haven&rsquo;t earned yet.</p>
           <div class="trophy-grid" id="trophy-grid"></div>
           <div class="arch-shelf" id="arch-shelf"></div>
+        </div>
+
+        <div class="stats-section" id="stats-section">
+          <h2>Your record</h2>
+          <div class="stats-box" id="stats-body"></div>
         </div>
 
         <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.<br />Most scenarios are fictional. The Board Member seat is based on reported real events from November 2026, with allegations labelled as reported and the investigation ongoing. Any other resemblance to real people or events is coincidence. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
@@ -800,11 +879,14 @@
             <span class="sit-tag"><span class="pulse-dot"></span><span id="sit-tag-text">Happening now</span></span>
             <h2 id="sit-text" aria-live="polite"></h2>
             <div class="sit-stakes" id="sit-stakes"></div>
+            <div class="advisors" id="advisors" aria-label="Advisor whispers"></div>
             <div class="options" id="options"></div>
             <div class="consequence" id="consequence">
               <span class="c-lbl">What happens next</span>
               <p id="consequence-text" aria-live="polite"></p>
               <div class="impact-chips" id="impact-chips" aria-live="polite"></div>
+              <div class="crisis-banner" id="crisis-banner" hidden aria-live="polite"></div>
+              <div class="ghost-line" id="ghost-line" hidden aria-live="polite"></div>
               <div class="choice-split" id="choice-split" hidden>
                 <div class="cs-head"><span id="cs-headline"></span><small id="cs-sub"></small></div>
                 <div id="cs-rows"></div>
@@ -839,6 +921,8 @@
             <div><span class="diff-badge" id="res-diff-badge" hidden></span></div>
             <div class="ach-unlocked" id="res-achievements" hidden></div>
             <div class="gauntlet-final" id="gauntlet-final" hidden></div>
+            <p class="res-note" id="res-advisors" hidden></p>
+            <p class="res-note" id="res-ghost" hidden></p>
             <div class="meters-final" id="res-meters" hidden>
               <h3>Where your meters landed</h3>
               <div class="meters" id="res-meters-grid" style="margin-top:0;box-shadow:none;border:none;padding:0;background:transparent"></div>
@@ -849,6 +933,7 @@
               <div class="h-main" id="headline-main"></div>
               <div class="h-sub" id="headline-sub"></div>
             </div>
+            <div class="ending-box" id="res-ending" hidden><h3>🎬 How it ends</h3><p id="ending-text"></p></div>
             <p class="res-progress" id="res-progress" hidden></p>
             <div class="res-progress-track" id="res-progress-track" hidden><div class="res-progress-fill" id="res-progress-fill" style="width:0%"></div></div>
             <div class="breakdown">
@@ -884,6 +969,7 @@
             <button class="btn btn-ghost" id="another-btn">Try another seat</button>
             <button class="btn btn-ghost" id="challenge-btn">Challenge a friend</button>
             <button class="btn btn-ghost" id="replay-btn">Replay this seat</button>
+            <button class="btn btn-ghost" id="voice-btn" type="button" hidden>🔊 Hear your verdict</button>
             <button class="btn btn-ghost" id="sound-btn-result" type="button">🔊 Sound on</button>
           </div>
         </div>
@@ -925,6 +1011,12 @@
               <p class="share-final" id="card-final"></p>
               <p class="share-foot">Think you could do better? <strong>hotseatplay.com</strong></p>
             </div>
+          </div>
+          <div class="theme-row" id="theme-row" role="group" aria-label="Card theme">
+            <button class="theme-chip" type="button" data-theme="classic">🎨 Classic</button>
+            <button class="theme-chip" type="button" data-theme="newspaper">📰 Newspaper</button>
+            <button class="theme-chip" type="button" data-theme="midnight">🌑 Midnight Neon</button>
+            <button class="theme-chip" type="button" data-theme="gold">🏆 Gold</button>
           </div>
           <div class="share-actions">
             <button class="btn btn-primary" id="share-img-btn" type="button">📤 Share card</button>
@@ -1009,6 +1101,65 @@
             </div>
           </div>
           <p style="text-align:center;font-weight:800;color:var(--muted);margin-top:22px;font-size:.92rem">Your live card above uses your actual score, verdict and calls. The three below are the system — every score lands in one of them.</p>
+        </div>
+      </section>
+      <!-- ============ PARTY ============ -->
+      <section class="view" id="view-party">
+        <div class="party-shell">
+          <div class="party-cardbox" id="party-setup">
+            <div style="font-size:2.6rem">🎉</div>
+            <h2>Party Mode</h2>
+            <p>Same seat, same crisis, one phone passed hand to hand. Highest score takes the crown — and the group chat bragging rights.</p>
+            <div class="count-row" id="party-count-row" role="group" aria-label="Number of players">
+              <button class="diff-chip" type="button" data-count="2">2 players</button>
+              <button class="diff-chip" type="button" data-count="3">3 players</button>
+              <button class="diff-chip" type="button" data-count="4">4 players</button>
+            </div>
+            <div class="party-names" id="party-names"></div>
+            <label style="display:block;text-align:left;font-weight:900;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">The seat
+              <select class="party-seat-select" id="party-seat"></select>
+            </label>
+            <div class="party-actions">
+              <button class="btn btn-primary" id="party-start" type="button">Lock it in →</button>
+              <button class="btn btn-ghost" id="party-cancel" type="button">Back home</button>
+            </div>
+          </div>
+          <div class="party-cardbox" id="party-handoff" hidden>
+            <div style="font-size:3rem">📱</div>
+            <h2 id="handoff-title">Pass the phone</h2>
+            <p id="handoff-sub"></p>
+            <div class="party-actions">
+              <button class="btn btn-primary" id="handoff-start" type="button">Start my run →</button>
+              <button class="btn btn-ghost" id="party-quit" type="button">End the party</button>
+            </div>
+          </div>
+          <div class="party-cardbox" id="party-podium" hidden>
+            <div style="font-size:3rem">🏆</div>
+            <h2 id="podium-title">The podium</h2>
+            <p id="podium-sub"></p>
+            <div id="podium-rows"></div>
+            <div class="party-actions">
+              <button class="btn btn-primary" id="party-rematch" type="button">🔁 Rematch — new random seat</button>
+              <button class="btn btn-ghost" id="party-share" type="button">📤 Share the podium</button>
+              <button class="btn btn-ghost" id="party-home" type="button">Back home</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SUDDEN DEATH ELIMINATION ============ -->
+      <section class="view" id="view-sudden">
+        <div class="sudden-shell">
+          <div class="sudden-cardbox">
+            <div class="sudden-big">💀</div>
+            <h2 id="sudden-title">Eliminated.</h2>
+            <p id="sudden-detail"></p>
+            <p id="sudden-call" style="font-style:italic"></p>
+            <div class="party-actions">
+              <button class="btn btn-primary" id="sudden-retry" type="button">💀 Run it back</button>
+              <button class="btn btn-ghost" id="sudden-home" type="button">Back home</button>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -2227,7 +2378,8 @@
     function show(view){
       hideToast();
       stopTimer();
-      var views = ["view-home","view-play","view-result","view-share"];
+      stopVoice();
+      var views = ["view-home","view-play","view-result","view-share","view-party","view-sudden"];
       views.forEach(function(v){ $(v).classList.toggle("active", v === view); });
       if (view === "view-home") renderHome();
       try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
@@ -2256,6 +2408,7 @@
     function reducedMotion(){ try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
     function buzz(pattern){ try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
     function escAttr(t){ return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+    function escHtml(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
     function scenarioById(id){ for (var i=0;i<SCENARIOS.length;i++) if (SCENARIOS[i].id===id) return SCENARIOS[i]; return null; }
     /* Branched seats visit fewer decisions than they define (board: 6 of 8). */
     function decisionTotal(sc){ return (sc.decisions[0] && sc.decisions[0].id) ? 6 : sc.decisions.length; }
@@ -2273,7 +2426,7 @@
     /* ---- personal progress: hotseat-progress-v1 ---- */
     var PROGRESS_KEY = "hotseat-progress-v1";
     function readProgress(){
-      var blank = { best:{}, completed:{}, lastId:null, plays:0, achievements:{}, archetypes:{}, cats:{}, gauntlets:0 };
+      var blank = { best:{}, completed:{}, lastId:null, plays:0, achievements:{}, archetypes:{}, cats:{}, gauntlets:0, history:[], ghosts:{}, dailyDays:[] };
       try {
         var raw = window.localStorage && localStorage.getItem(PROGRESS_KEY);
         if (!raw) return blank;
@@ -2286,18 +2439,38 @@
                  achievements:(v.achievements && typeof v.achievements==="object") ? v.achievements : {},
                  archetypes:(v.archetypes && typeof v.archetypes==="object") ? v.archetypes : {},
                  cats:(v.cats && typeof v.cats==="object") ? v.cats : {},
-                 gauntlets:(typeof v.gauntlets==="number") ? v.gauntlets : 0 };
+                 gauntlets:(typeof v.gauntlets==="number") ? v.gauntlets : 0,
+                 history:(v.history instanceof Array) ? v.history.slice(0,50) : [],
+                 ghosts:(v.ghosts && typeof v.ghosts==="object") ? v.ghosts : {},
+                 dailyDays:(v.dailyDays instanceof Array) ? v.dailyDays.slice(-60) : [] };
       } catch (e) { return blank; }
     }
     function writeProgress(v){ try { if (window.localStorage) localStorage.setItem(PROGRESS_KEY, JSON.stringify(v)); } catch (e) {} }
     function completedCount(prog){ var n=0; for (var k in prog.completed) if (prog.completed[k] && scenarioById(k)) n++; return n; }
-    function recordProgress(id, score){
+    function ghostKey(decision, idx){ return decision.id || ("i" + idx); }
+    function pushHistory(prog, id, score, extra){
+      extra = extra || {};
+      var traits = {};
+      if (extra.picks) extra.picks.forEach(function(pk){ traits[pk.option.trait] = (traits[pk.option.trait] || 0) + 1; });
+      prog.history.unshift({ id:id, score:score, date:utcDateString(new Date()), mode:extra.mode || "standard", traits:traits });
+      prog.history = prog.history.slice(0, 50);
+      if (extra.picks && extra.picks.length){
+        prog.ghosts[id] = { score:score, picks:extra.picks.map(function(pk, i){ return { k:ghostKey(pk.decision, i), o:pk.optIndex }; }) };
+      }
+      if (extra.daily){
+        var today = utcDateString(new Date());
+        if (prog.dailyDays.indexOf(today) === -1) prog.dailyDays.push(today);
+        prog.dailyDays = prog.dailyDays.slice(-60);
+      }
+    }
+    function recordProgress(id, score, extra){
       var prog = readProgress();
       var prevBest = (typeof prog.best[id]==="number") ? prog.best[id] : null;
       var isNewBest = prevBest !== null && score > prevBest;
       if (prevBest === null || score > prevBest) prog.best[id] = score;
       prog.completed[id] = true; prog.lastId = id; prog.plays = (prog.plays||0) + 1;
       if (CATEGORIES[id]) prog.cats[CATEGORIES[id]] = true;
+      pushHistory(prog, id, score, extra);
       writeProgress(prog);
       return { prevBest:prevBest, isNewBest:isNewBest, best:prog.best[id], completed:completedCount(prog), total:SCENARIOS.length };
     }
@@ -2442,8 +2615,10 @@
       for (var i=0;i<chips.length;i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-diff") === cur);
     }
     function currentTimerMs(){
-      var d = DIFFICULTIES[state.difficulty] || DIFFICULTIES.standard;
-      return d.ms;
+      var base = state.sudden ? 20000 : (DIFFICULTIES[state.difficulty] || DIFFICULTIES.standard).ms;
+      if (!base) return 0;
+      /* Meter crisis/triumph modifier applies to one decision only. */
+      return Math.max(8000, base + (state.timerModifierMs || 0));
     }
 
     /* ================= 100x2: ACHIEVEMENTS + COLLECTION ================= */
@@ -2457,7 +2632,9 @@
       { id:"collector",   icon:"🪑", name:"Seat Collector",     desc:"Complete 10 different seats" },
       { id:"completionist",icon:"👑",name:"Completionist",      desc:"Complete every seat" },
       { id:"comeback",    icon:"📈", name:"Comeback",           desc:"Beat your own best on a replay" },
-      { id:"devotee",     icon:"🔥", name:"Daily Devotee",      desc:"Reach a 3-day Daily streak" }
+      { id:"devotee",     icon:"🔥", name:"Daily Devotee",      desc:"Reach a 3-day Daily streak" },
+      { id:"party",       icon:"🎉", name:"Party Winner",       desc:"Win a Party Mode podium" },
+      { id:"sudden",      icon:"💀", name:"Sudden Death Survivor", desc:"Survive every Sudden Death call" }
     ];
     var ARCHETYPE_SHELF = [
       { title:"Cold-Blooded Pragmatist", how:"Score 9.0+", grad:"linear-gradient(135deg,#0284c7,#7c3aed)" },
@@ -2495,6 +2672,8 @@
       grant("comeback", !!ctx.isNewBest);
       grant("devotee", (ctx.streak || 0) >= 3);
       grant("gauntlet", !!ctx.gauntletComplete);
+      grant("party", !!ctx.partyWinner);
+      grant("sudden", !!ctx.suddenSurvivor);
       if (ctx.archetype) prog.archetypes[ctx.archetype] = true;
       if (ctx.gauntletComplete) prog.gauntlets = (prog.gauntlets || 0) + 1;
       writeProgress(prog);
@@ -2518,6 +2697,266 @@
         var has = !!prog.archetypes[a.title];
         return '<div class="arch-card' + (has ? "" : " locked") + '"' + (has ? ' style="background:' + a.grad + '"' : "") + '><small>' + (has ? "Collected" : a.how) + '</small>' + (has ? a.title : "???") + '</div>';
       }).join("");
+    }
+
+
+    /* ================= 100x3: ADVISORS =================
+       Two fictional whispers per decision. One backs a strong call, the
+       other is biased toward a tempting weaker/ruthless/political call.
+       Advice references the option's signal — never its points. Tapping
+       an advisor highlights (never picks) their suggested option, by
+       ORIGINAL index so the shuffle can't break it. */
+    var ADVISOR_PAIRS = {
+      power:    [ { name:"Mara", role:"your chief of staff" }, { name:"Dex", role:"the fixer" } ],
+      chaos:    [ { name:"Priya", role:"ops lead, unshakeable" }, { name:"Baz", role:"the hype man" } ],
+      money:    [ { name:"Nina", role:"the numbers brain" }, { name:"Leo", role:"growth bro" } ],
+      creative: [ { name:"June", role:"creative director" }, { name:"Milo", role:"clout chaser" } ],
+      survival: [ { name:"Sam", role:"calm under fire" }, { name:"Rex", role:"the daredevil" } ]
+    };
+    var ADVISOR_GOOD_LINES = [
+      "“{s}. That's the grown-up call.”",
+      "“{s} — boring, correct, survivable. Take it.”",
+      "“{s}. Future you sends thanks.”",
+      "“{s}. It's not flashy. It just works.”"
+    ];
+    var ADVISOR_BIASED_LINES = [
+      "“{s}. Do it loud, fix it later.”",
+      "“{s}. Winners don't ask permission.”",
+      "“{s}. The room will respect the nerve.”",
+      "“{s}. Fortune, favour, etcetera. Go.”"
+    ];
+    function advisorsFor(d){
+      var cat = CATEGORIES[state.scenario.id] || "chaos";
+      var pair = ADVISOR_PAIRS[cat] || ADVISOR_PAIRS.chaos;
+      var good = 0, i;
+      for (i=1;i<d.options.length;i++) if (d.options[i].pts > d.options[good].pts) good = i;
+      var biased = -1;
+      for (i=0;i<d.options.length;i++){
+        if (i === good) continue;
+        var o = d.options[i];
+        if ((o.trait === "ruthless" || o.trait === "political") && o.pts < d.options[good].pts){
+          if (biased === -1 || o.pts > d.options[biased].pts) biased = i;
+        }
+      }
+      if (biased === -1){
+        for (i=0;i<d.options.length;i++){
+          if (i === good) continue;
+          if (biased === -1 || d.options[i].pts < d.options[biased].pts) biased = i;
+        }
+      }
+      var n = state.idx || 0;
+      function line(tpl, opt){ return tpl.replace("{s}", opt.signal.replace(/\.$/, "")); }
+      return [
+        { name:pair[0].name, role:pair[0].role, suggest:good, biased:false,
+          text:line(ADVISOR_GOOD_LINES[n % ADVISOR_GOOD_LINES.length], d.options[good]) },
+        { name:pair[1].name, role:pair[1].role, suggest:biased, biased:true,
+          text:line(ADVISOR_BIASED_LINES[n % ADVISOR_BIASED_LINES.length], d.options[biased]) }
+      ];
+    }
+    function renderAdvisors(d){
+      var box = $("advisors");
+      if (!box) return;
+      state.advisors = advisorsFor(d);
+      box.innerHTML = state.advisors.map(function(a, i){
+        return '<button class="advisor' + (a.biased ? " biased" : "") + '" type="button" data-adv="' + i + '" data-suggest="' + a.suggest + '">' +
+          '<span class="a-name">🗣️ ' + escHtml(a.name) + ' · ' + escHtml(a.role) + ' whispers</span>' + escHtml(a.text) + '</button>';
+      }).join("");
+      var btns = box.querySelectorAll(".advisor");
+      for (var j=0;j<btns.length;j++) btns[j].addEventListener("click", function(){
+        var suggest = parseInt(this.getAttribute("data-suggest"), 10);
+        var all = box.querySelectorAll(".advisor");
+        for (var k=0;k<all.length;k++) all[k].classList.toggle("active", all[k] === this);
+        var opts = $("options").querySelectorAll(".opt");
+        for (var m=0;m<opts.length;m++)
+          opts[m].classList.toggle("advisor-pick", parseInt(opts[m].getAttribute("data-opt"), 10) === suggest);
+        buzz(8);
+      });
+    }
+    function advisorResultLine(){
+      var followed = state.advisorFollowed || {};
+      var names = Object.keys(followed);
+      var total = state.picks.length;
+      if (!names.length || !total)
+        return "🧭 You ignored both advisors all run. Bold. Expensive, but bold.";
+      names.sort(function(a,b){ return followed[b] - followed[a]; });
+      var top = names[0], pair = ADVISOR_PAIRS[CATEGORIES[state.scenario.id] || "chaos"] || ADVISOR_PAIRS.chaos;
+      var biasedName = pair[1].name;
+      if (top === biasedName)
+        return "🧭 You listened to " + top + " " + followed[top] + "/" + total + " times. " + top + " is why you're here.";
+      return "🧭 You listened to " + top + " " + followed[top] + "/" + total + " times. " + top + " tried to save you — mostly, it worked.";
+    }
+
+    /* ================= 100x3: METER CRISES + ENDINGS ================= */
+    var CRISIS_TEXT = {
+      trust:   { crisis:"🚨 Trust collapsed — the press is outside and nobody believes the next sentence out of your mouth.",
+                 triumph:"✨ Trust is sky-high — the room believes you before you finish speaking." },
+      money:   { crisis:"🚨 Money's bleeding out — finance just walked in with a folder and a face.",
+                 triumph:"✨ The money's flowing — you've bought yourself real breathing room." },
+      people:  { crisis:"🚨 Your people are done — resignations, mutters, a group chat you are not in.",
+                 triumph:"✨ Your people would follow you into a fire drill. Morale is a weapon now." },
+      control: { crisis:"🚨 Control is gone — events are driving, you're just holding the wheel for show.",
+                 triumph:"✨ Total control — every lever in the building answers to you." }
+    };
+    function checkMeterCrisis(){
+      if (!state.meters) return null;
+      if (!state.crisisFired) state.crisisFired = {};
+      var hit = null;
+      METER_DEFS.forEach(function(m){
+        if (hit || state.crisisFired[m.key]) return;
+        var v = state.meters[m.key];
+        if (v <= 22) hit = { key:m.key, label:m.label, type:"crisis", value:v };
+        else if (v >= 82) hit = { key:m.key, label:m.label, type:"triumph", value:v };
+      });
+      if (!hit) return null;
+      state.crisisFired[hit.key] = true;
+      var hasNext = !!state.pendingNext;
+      var flavourOnly = !!state.daily;
+      var modifier = 0;
+      if (hasNext && !flavourOnly) modifier = hit.type === "crisis" ? -10000 : 5000;
+      state.timerModifierMs = modifier;
+      var text = CRISIS_TEXT[hit.key][hit.type] + " (" + hit.label + " " + hit.value + ")";
+      if (hasNext){
+        if (flavourOnly) text += " Daily rules: the clock stays a fair 30s — but the room remembers.";
+        else if (state.difficulty === "chill" && !state.sudden) text += " No clock in Chill — savour the drama.";
+        else text += hit.type === "crisis" ? " Next call: 10 seconds less on the clock." : " Next call: +5 seconds of breathing room.";
+      }
+      return { type:hit.type, text:text, modifier:modifier };
+    }
+    function endingFor(r, s){
+      var sorted = METER_DEFS.slice().sort(function(a,b){ return state.meters[b.key] - state.meters[a.key]; });
+      var hi = sorted[0], lo = sorted[sorted.length - 1];
+      var cat = CATEGORIES[s.id] || "chaos";
+      var catFlavour = {
+        power:"The building keeps your portrait up — for now.",
+        chaos:"The group chat retells it weekly, with embellishments.",
+        money:"The spreadsheet tells the story more honestly than the press release.",
+        creative:"It becomes the story everyone in the industry tells at parties.",
+        survival:"Everyone who was there knows exactly what it cost."
+      };
+      var open, mid;
+      if (r.tier === "high"){
+        open = "Six months on, the " + s.role + " seat is yours for as long as you want it.";
+        mid = "Your " + hi.label.toLowerCase() + " (" + state.meters[hi.key] + ") became the legend; even your weakest meter, " + lo.label.toLowerCase() + " at " + state.meters[lo.key] + ", reads like a footnote.";
+      } else if (r.tier === "mid"){
+        open = "Six months on, you still hold the " + s.role + " seat — but the room checks your work now.";
+        mid = "The " + hi.label.toLowerCase() + " you protected (" + state.meters[hi.key] + ") kept you alive, while " + lo.label.toLowerCase() + " at " + state.meters[lo.key] + " is the debt still on the books.";
+      } else {
+        open = "Six months on, the " + s.role + " seat has a new name on the door.";
+        mid = "Your " + lo.label.toLowerCase() + " cratered at " + state.meters[lo.key] + ", and no amount of " + hi.label.toLowerCase() + " (" + state.meters[hi.key] + ") could cover it.";
+      }
+      return open + " " + mid + " " + catFlavour[cat];
+    }
+
+    /* ================= 100x3: VERDICT VOICE ================= */
+    function voiceSupported(){
+      try { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); } catch (e) { return false; }
+    }
+    function stopVoice(){
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      var b = $("voice-btn"); if (b) b.textContent = "🔊 Hear your verdict";
+    }
+    function speakVerdict(){
+      if (!voiceSupported() || !state.result) return;
+      try {
+        if (window.speechSynthesis.speaking){ stopVoice(); return; }
+        var r = state.result, s = state.scenario;
+        var headline = headlineFor(r, s);
+        var text = "HotSeat verdict. " + s.role + ". Score " + r.score.toFixed(1) + " out of 10. " +
+          "Archetype: " + r.archetype + ". " + r.verdict + ". " + headline.main + ".";
+        var u = new window.SpeechSynthesisUtterance(text);
+        u.rate = 0.95; u.pitch = 0.9;
+        u.onend = function(){ var b = $("voice-btn"); if (b) b.textContent = "🔊 Hear your verdict"; };
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+        var b = $("voice-btn"); if (b) b.textContent = "⏹️ Stop the verdict";
+      } catch (e) { /* voice must never break the verdict */ }
+    }
+
+    /* ================= 100x3: CARD THEMES ================= */
+    var CARD_THEMES = {
+      classic:   { label:"Classic", stops:null, card:"#ffffff", ink:"#241d3a", muted:"#6f6790", soft:"#4c4468",
+                   accent:null, arch:"#7c3aed", boxBest:"#f7fee7", boxWorst:"#fff1f2", boxInk:"#241d3a", decor:"#ffffff" },
+      newspaper: { label:"Newspaper", stops:["#e8dfc8","#f7f1de","#ddd2b8"], card:"#f7f1de", ink:"#1c1917", muted:"#57534e", soft:"#44403c",
+                   accent:"#1c1917", arch:"#1c1917", boxBest:"#ede6d2", boxWorst:"#e7ddc9", boxInk:"#1c1917", decor:"#1c1917" },
+      midnight:  { label:"Midnight Neon", stops:["#17122b","#3b0764","#831843"], card:"#17122b", ink:"#ffffff", muted:"#c4b5fd", soft:"#e9d5ff",
+                   accent:"#22d3ee", arch:"#f0abfc", boxBest:"#1e1b3a", boxWorst:"#2b1230", boxInk:"#ffffff", decor:"#22d3ee" },
+      gold:      { label:"Gold", stops:["#f59e0b","#fde68a","#b45309"], card:"#fffbeb", ink:"#451a03", muted:"#92400e", soft:"#78350f",
+                   accent:"#b45309", arch:"#92400e", boxBest:"#fef3c7", boxWorst:"#fde68a", boxInk:"#451a03", decor:"#ffffff" }
+    };
+    var THEME_KEY = "hotseat-card-theme";
+    function readCardTheme(){
+      try {
+        var v = window.localStorage && localStorage.getItem(THEME_KEY);
+        return CARD_THEMES[v] ? v : "classic";
+      } catch (e) { return "classic"; }
+    }
+    function writeCardTheme(v){
+      try { if (window.localStorage) localStorage.setItem(THEME_KEY, v); } catch (e) {}
+    }
+    function renderThemeChips(){
+      var cur = readCardTheme(), chips = document.querySelectorAll("#theme-row .theme-chip");
+      for (var i=0;i<chips.length;i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-theme") === cur);
+    }
+
+    /* ================= 100x3: STATS ================= */
+    function renderStats(){
+      var body = $("stats-body");
+      if (!body) return;
+      var prog = readProgress(), hist = prog.history || [];
+      if (!hist.length && !prog.plays){
+        body.innerHTML = '<p class="stats-empty">No runs yet — your record starts with your first verdict.<br>Play the Daily or pick any seat above. 🔥</p>';
+        return;
+      }
+      var avg = hist.length ? Math.round(10 * hist.reduce(function(a,x){ return a + (x.score||0); }, 0) / hist.length) / 10 : null;
+      var bestSeat = null, bestScore = null, k;
+      for (k in prog.best) if (bestScore === null || prog.best[k] > bestScore){ bestScore = prog.best[k]; bestSeat = k; }
+      var catSums = {}, catCounts = {};
+      hist.forEach(function(x){
+        var c = CATEGORIES[x.id]; if (!c) return;
+        catSums[c] = (catSums[c] || 0) + (x.score || 0); catCounts[c] = (catCounts[c] || 0) + 1;
+      });
+      var bestCat = null, bestCatAvg = -1;
+      Object.keys(catSums).forEach(function(c){
+        var a = catSums[c] / catCounts[c];
+        if (a > bestCatAvg){ bestCatAvg = a; bestCat = c; }
+      });
+      var traitTotals = { honest:0, bold:0, cautious:0, ruthless:0, political:0 }, traitSum = 0;
+      hist.forEach(function(x){
+        if (!x.traits) return;
+        Object.keys(traitTotals).forEach(function(t){ var v = x.traits[t] || 0; traitTotals[t] += v; traitSum += v; });
+      });
+      var traitBars = traitSum ? Object.keys(traitTotals).map(function(t){
+        var pct = Math.round(100 * traitTotals[t] / traitSum);
+        return '<div class="trait-row"><span class="t-name">' + TRAIT_LABELS[t] + '</span>' +
+          '<span class="trait-bar"><i style="width:' + pct + '%;background:' + TRAIT_COLORS[t] + '"></i></span>' +
+          '<span class="t-pct">' + pct + '%</span></div>';
+      }).join("") : '<p class="stats-empty">Finish a run to see your overall trait profile.</p>';
+      var modeLabels = { daily:"🔥 Daily", gauntlet:"🏆 Gauntlet", party:"🎉 Party", sudden:"💀 Sudden Death",
+                         inferno:"🌋 Inferno", chill:"🌿 Chill", standard:"🔥 HotSeat" };
+      var rows = hist.slice(0, 8).map(function(x){
+        var sc = scenarioById(x.id);
+        return '<div class="history-row"><span>' + escHtml(sc ? sc.role : x.id) +
+          '<small>' + escHtml(x.date || "") + ' · ' + (modeLabels[x.mode] || "🔥 HotSeat") + '</small></span>' +
+          '<span>' + Number(x.score || 0).toFixed(1) + '/10</span></div>';
+      }).join("");
+      var dailySet = {};
+      (prog.dailyDays || []).forEach(function(d){ dailySet[d] = true; });
+      hist.forEach(function(x){ if (x.mode === "daily" && x.date) dailySet[x.date] = true; });
+      var cal = "";
+      for (var i = 13; i >= 0; i--){
+        var ds = dateStrOffset(-i);
+        cal += '<i class="' + (dailySet[ds] ? "on" : "") + '" title="' + ds + '">' + (dailySet[ds] ? "🔥" : "·") + '</i>';
+      }
+      body.innerHTML =
+        '<div class="stats-grid">' +
+          '<span><span class="s-num">' + prog.plays + '</span><small>Total runs</small></span>' +
+          (avg !== null ? '<span><span class="s-num">' + avg.toFixed(1) + '</span><small>Average score</small></span>' : '') +
+          (bestSeat ? '<span><span class="s-num">' + Number(bestScore).toFixed(1) + '</span><small>Best · ' + escHtml((scenarioById(bestSeat) || {}).role || bestSeat) + '</small></span>' : '') +
+          (bestCat ? '<span><span class="s-num">' + (Math.round(bestCatAvg*10)/10).toFixed(1) + '</span><small>Best vibe · ' + CATEGORY_LABELS[bestCat] + '</small></span>' : '') +
+        '</div>' +
+        '<div class="stats-sub">Your overall trait profile</div>' + traitBars +
+        '<div class="stats-sub">Last 14 days of Daily</div><div class="streak-cal">' + cal + '</div>' +
+        (rows ? '<div class="stats-sub">Recent runs</div>' + rows : '');
     }
 
     /* ================= 100x2: DEBRIEF ================= */
@@ -2596,7 +3035,8 @@
     }
     function midRun(){
       return !!($("view-play").classList.contains("active") && !state.result &&
-        ((state.picks && state.picks.length > 0) || (state.gauntlet && state.gauntlet.scores.length > 0)));
+        ((state.picks && state.picks.length > 0) || (state.gauntlet && state.gauntlet.scores.length > 0) ||
+         !!state.party || !!state.sudden));
     }
 
     function launchConfetti(){
@@ -3226,6 +3666,7 @@
       var clearBtn = $("grid-clear"); if (clearBtn) clearBtn.textContent = "Show all " + SCENARIOS.length + " seats";
       renderDifficultyChips();
       renderShelf();
+      renderStats();
       renderDailyCard();
       applySeatFilter();
     }
@@ -3238,6 +3679,121 @@
       buzz(14);
       startScenario(state.gauntlet.ids[0], false, { gauntlet: true });
     }
+    /* ================= 100x3: PARTY + SUDDEN DEATH ================= */
+    var partySetupCount = 2;
+    function openParty(){
+      var sel = $("party-seat");
+      if (sel && !sel.options.length){
+        sel.innerHTML = '<option value="">🎲 Random seat</option>' + SCENARIOS.map(function(s){
+          return '<option value="' + s.id + '">' + escHtml(s.role + " — " + s.title) + '</option>';
+        }).join("");
+      }
+      renderPartyNames();
+      $("party-setup").hidden = false;
+      $("party-handoff").hidden = true;
+      $("party-podium").hidden = true;
+      show("view-party");
+    }
+    function renderPartyNames(){
+      var wrap = $("party-names");
+      if (!wrap) return;
+      var existing = [];
+      var inputs = wrap.querySelectorAll("input");
+      for (var i=0;i<inputs.length;i++) existing.push(inputs[i].value);
+      var html = "";
+      for (var n=0;n<partySetupCount;n++){
+        html += '<label>Player ' + (n+1) + '<input type="text" maxlength="18" data-player="' + n +
+          '" placeholder="Player ' + (n+1) + '" value="' + escAttr(existing[n] || "") + '" autocomplete="off" /></label>';
+      }
+      wrap.innerHTML = html;
+      var chips = document.querySelectorAll("#party-count-row .diff-chip");
+      for (var c=0;c<chips.length;c++)
+        chips[c].classList.toggle("active", parseInt(chips[c].getAttribute("data-count"), 10) === partySetupCount);
+    }
+    function startParty(){
+      var inputs = $("party-names").querySelectorAll("input"), names = [];
+      for (var i=0;i<inputs.length;i++){
+        var v = inputs[i].value.trim().slice(0, 18);
+        names.push(v || ("Player " + (i + 1)));
+      }
+      var seatId = $("party-seat").value;
+      if (!seatId || !scenarioById(seatId))
+        seatId = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)].id;
+      state.party = { names:names, seatId:seatId, idx:0, results:[] };
+      state.gauntlet = null; state.sudden = false;
+      showPartyHandoff();
+    }
+    function showPartyHandoff(){
+      var party = state.party, sc = scenarioById(party.seatId);
+      $("party-setup").hidden = true;
+      $("party-podium").hidden = true;
+      $("party-handoff").hidden = false;
+      $("handoff-title").textContent = "📱 Pass the phone to " + party.names[party.idx];
+      $("handoff-sub").textContent = "Player " + (party.idx + 1) + " of " + party.names.length + " · " +
+        sc.role + " — " + sc.title + ". Same seat, shuffled answers, 30 seconds a call. No peeking at anyone else's run.";
+      $("handoff-start").textContent = "I'm " + party.names[party.idx] + " — start my run →";
+      var q = $("party-quit"); if (q) q.textContent = "End the party";
+      show("view-party");
+    }
+    function showPodium(){
+      var party = state.party, sc = scenarioById(party.seatId);
+      var ranked = party.results.slice().sort(function(a,b){ return b.score - a.score; });
+      var top = ranked.length ? ranked[0].score : 0;
+      $("party-setup").hidden = true;
+      $("party-handoff").hidden = true;
+      $("party-podium").hidden = false;
+      var winners = ranked.filter(function(r){ return r.score === top; });
+      $("podium-title").textContent = winners.length > 1
+        ? "👑 It's a tie at the top"
+        : "👑 " + winners[0].name + " takes the seat";
+      $("podium-sub").textContent = sc.role + " — " + sc.title + ". Same crisis, " + party.names.length +
+        " verdicts. The crown is " + (winners.length > 1 ? "shared — rematch decides it." : "earned.");
+      $("podium-rows").innerHTML = ranked.map(function(r, i){
+        var crown = r.score === top ? " 👑" : "";
+        return '<div class="podium-row' + (r.score === top ? " winner" : "") + '">' +
+          '<span class="podium-rank">' + (i + 1) + '</span>' +
+          '<span class="p-main"><span class="p-name">' + escHtml(r.name) + crown + '</span>' +
+          '<small>' + escHtml(r.archetype) + ' · Best: ' + escHtml(r.best) + '<br>Costliest: ' + escHtml(r.worst) + '</small></span>' +
+          '<span class="podium-score">' + r.score.toFixed(1) + '</span></div>';
+      }).join("");
+      /* Party Winner trophy (shared phone — the win happened here). */
+      state.newAchievements = evaluateAchievements({ score:top, partyWinner:true, archetype:winners[0] ? winners[0].archetype : null });
+      if (state.newAchievements.length) toast(state.newAchievements[0].icon + " Trophy unlocked: " + state.newAchievements[0].name);
+      if (top >= 7.5) setTimeout(launchConfetti, 350);
+      show("view-party");
+    }
+    function podiumText(){
+      var party = state.party, sc = scenarioById(party.seatId);
+      var ranked = party.results.slice().sort(function(a,b){ return b.score - a.score; });
+      var lines = ranked.map(function(r, i){
+        return (i + 1) + ". " + r.name + " — " + r.score.toFixed(1) + "/10 (" + r.archetype + ")" + (i === 0 ? " 👑" : "");
+      });
+      return "🎉 HotSeat Party — " + sc.role + " (" + sc.title + ")\n" + lines.join("\n") +
+        "\nThink you'd do better? Prove it: hotseatplay.com";
+    }
+    function startSudden(){
+      var id = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)].id;
+      buzz([30,40,30]);
+      startScenario(id, false, { sudden:true });
+    }
+    function suddenEliminated(){
+      var picks = state.picks;
+      var avg = picks.length ? Math.round(10 * picks.reduce(function(a,pk){ return a + pk.option.pts; }, 0) / picks.length) / 10 : 0;
+      var killer = picks[picks.length - 1];
+      var prog = readProgress();
+      prog.plays = (prog.plays || 0) + 1; prog.lastId = state.scenario.id;
+      pushHistory(prog, state.scenario.id, avg, { mode:"sudden", picks:picks });
+      writeProgress(prog);
+      trackEvent("sudden_death:" + state.scenario.id);
+      $("sudden-title").textContent = "💀 Eliminated as " + state.scenario.role + ".";
+      $("sudden-detail").textContent = "You fell on decision " + picks.length + " of " + decisionTotal(state.scenario) +
+        " with an average of " + avg.toFixed(1) + "/10. Sudden Death forgives nothing under 4.";
+      $("sudden-call").textContent = "The call that killed you: “" + killer.option.text + "” (" + killer.option.pts + "/10)";
+      state.sudden = false; state.suddenDead = false;
+      buzz([90,60,140]);
+      show("view-sudden");
+    }
+
     function startScenario(id, isDaily, opts){
       opts = opts || {};
       for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) state.scenario = SCENARIOS[i];
@@ -3258,8 +3814,18 @@
       state.meters = freshMeters(); state.lastMeterDeltas = null; state.displayOrder = null;
       state.newAchievements = [];
       if (!opts.gauntlet) state.gauntlet = null;
-      /* Daily + challenge links are always standard 30s (fairness). */
-      state.difficulty = (isDaily || opts.challenge) ? "standard" : (opts.difficulty || readDifficulty());
+      if (!opts.party) state.party = null;
+      state.sudden = !!opts.sudden; state.suddenDead = false;
+      state.advisors = null; state.advisorFollowed = {};
+      state.crisisFired = {}; state.timerModifierMs = 0;
+      /* Ghost of the last run on this seat (never in Party — no peeking). */
+      state.ghost = null;
+      if (!opts.party){
+        var prog0 = readProgress();
+        if (prog0.ghosts && prog0.ghosts[id]) state.ghost = prog0.ghosts[id];
+      }
+      /* Daily + challenge + party + sudden are always standard clock rules. */
+      state.difficulty = (isDaily || opts.challenge || opts.party || opts.sudden) ? "standard" : (opts.difficulty || readDifficulty());
       var lc = $("leave-confirm"); if (lc) lc.hidden = true;
       show("view-play");
       renderDecision();
@@ -3274,13 +3840,17 @@
       $("play-role").style.color = s.color;
       var diffEl = $("play-diff");
       if (diffEl){
-        var gLabel = state.gauntlet ? ("🏆 Gauntlet · Seat " + (state.gauntlet.idx + 1) + " of 3") : "";
-        var dLabel = state.difficulty !== "standard" ? DIFFICULTIES[state.difficulty].label : "";
+        var gLabel = state.gauntlet ? ("🏆 Gauntlet · Seat " + (state.gauntlet.idx + 1) + " of 3")
+          : state.party ? ("🎉 Party · " + state.party.names[state.party.idx] + " (" + (state.party.idx + 1) + "/" + state.party.names.length + ")")
+          : state.sudden ? "💀 Sudden Death · 20s · under 4 = eliminated" : "";
+        var dLabel = (!state.party && !state.sudden && state.difficulty !== "standard") ? DIFFICULTIES[state.difficulty].label : "";
         diffEl.textContent = [gLabel, dLabel].filter(Boolean).join(" · ");
         diffEl.hidden = !diffEl.textContent;
       }
       renderMeters();
-      $("progress-text").textContent = (state.gauntlet ? "Gauntlet seat " + (state.gauntlet.idx + 1) + "/3 · " : "") +
+      $("progress-text").textContent = (state.gauntlet ? "Gauntlet seat " + (state.gauntlet.idx + 1) + "/3 · "
+        : state.party ? state.party.names[state.party.idx] + " · "
+        : state.sudden ? "💀 Sudden Death · " : "") +
         "Decision " + (state.idx + 1) + " of " + total;
       var pct = Math.round((state.idx / total) * 100);
       $("progress-pct").textContent = pct + "%";
@@ -3305,6 +3875,8 @@
       if (stakesEl) stakesEl.innerHTML = '<span class="stake-pill pink">' + st[0] + '</span><span class="stake-pill purple">' + st[1] + '</span><span class="stake-pill">Choose like it costs you — because it does</span>';
       $("consequence").classList.remove("show");
       var splitBox = $("choice-split"); if (splitBox) splitBox.hidden = true;
+      var cb0 = $("crisis-banner"); if (cb0) cb0.hidden = true;
+      var gl0 = $("ghost-line"); if (gl0) gl0.hidden = true;
       var letters = ["A","B","C","D"];
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
       var optSubs = ["No take-backs. This goes public.", "Someone in the room pays for this.", "Fast — and it will be quoted back to you.", "Buys time. Time charges interest."];
@@ -3321,10 +3893,12 @@
       for (var j = 0; j < opts.length; j++){
         opts[j].addEventListener("click", function(){ chooseOption(parseInt(this.getAttribute("data-opt"), 10)); });
       }
+      renderAdvisors(d);
       startTimer();
     }
     function chooseOption(i, isTimeout){
       stopTimer();
+      state.timerModifierMs = 0; /* this decision's modifier is spent */
       buzz(isTimeout ? [70,40,70] : 18);
       SFX.unlock(); SFX.thud();
       var d = state.order[state.idx];
@@ -3334,6 +3908,13 @@
          order; null at the end of a run. */
       state.pendingNext = resolveNextDecision(d, opt);
       state.picks.push({ decision: d, option: opt, optIndex: i });
+      if (state.advisors){
+        if (!state.advisorFollowed) state.advisorFollowed = {};
+        state.advisors.forEach(function(a){
+          if (a.suggest === i) state.advisorFollowed[a.name] = (state.advisorFollowed[a.name] || 0) + 1;
+        });
+      }
+      if (state.sudden && opt.pts < 4) state.suddenDead = true;
       if (state.ev && state.countChoices){
         var ck = "c" + (state.idx + 1);
         if (!state.ev.c[ck]){
@@ -3365,8 +3946,38 @@
       $("progress-fill").style.width = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("progress-pct").textContent = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("consequence-text").textContent = isTimeout ? "Time ran out — you froze. " + opt.consequence : opt.consequence;
-      $("next-btn").firstChild.textContent = state.pendingNext ? "Next decision "
-        : (state.gauntlet && state.gauntlet.idx < 2 ? "Gauntlet seat " + (state.gauntlet.idx + 1) + " verdict " : "See your verdict ");
+      if (state.suddenDead)
+        $("consequence-text").textContent = "💀 ELIMINATED — that call scored " + opt.pts + "/10. " + $("consequence-text").textContent;
+      /* Meter crisis / triumph banner + next-decision clock modifier */
+      var crisis = checkMeterCrisis();
+      var cb = $("crisis-banner");
+      if (cb){
+        if (crisis && !state.suddenDead){
+          cb.textContent = crisis.text;
+          cb.className = "crisis-banner " + crisis.type;
+          cb.hidden = false;
+          buzz(crisis.type === "crisis" ? [60,40,60] : [20,40,20]);
+        } else cb.hidden = true;
+      }
+      /* Ghost of last run */
+      var gl = $("ghost-line");
+      if (gl){
+        var ghostPick = null;
+        if (state.ghost && state.ghost.picks){
+          var key = ghostKey(d, state.idx);
+          state.ghost.picks.forEach(function(gp){ if (gp.k === key) ghostPick = gp; });
+        }
+        if (ghostPick && d.options[ghostPick.o]){
+          gl.textContent = ghostPick.o === i
+            ? "👻 Last run you picked “" + d.options[ghostPick.o].text + "” — you doubled down."
+            : "👻 Last run you picked “" + d.options[ghostPick.o].text + "” — this time you switched.";
+          gl.hidden = false;
+        } else gl.hidden = true;
+      }
+      $("next-btn").firstChild.textContent = state.suddenDead ? "💀 See the damage "
+        : state.pendingNext ? "Next decision "
+        : (state.gauntlet && state.gauntlet.idx < 2 ? "Gauntlet seat " + (state.gauntlet.idx + 1) + " verdict "
+        : state.party ? "See " + state.party.names[state.party.idx] + "'s verdict " : "See your verdict ");
       $("consequence").classList.add("show");
       state.splitStep = state.idx;
       renderChoiceSplit(state.idx, i);
@@ -3395,11 +4006,22 @@
       return nextD;
     }
     function nextDecision(){
+      if (state.suddenDead){ suddenEliminated(); return; }
       if (state.pendingNext){ state.order.push(state.pendingNext); state.pendingNext = null; state.idx++; renderDecision(); }
       else {
         if (state.ev && !state.ev.complete){ state.ev.complete = true; trackEvent("complete:" + state.scenario.id); }
         computeResult();
-        state.progressInfo = recordProgress(state.scenario.id, state.result.score);
+        var runMode = state.daily ? "daily" : state.party ? "party" : state.sudden ? "sudden"
+          : state.gauntlet ? "gauntlet" : state.difficulty;
+        state.progressInfo = recordProgress(state.scenario.id, state.result.score,
+          { mode:runMode, picks:state.picks, daily:!!state.daily });
+        if (state.party){
+          state.party.results[state.party.idx] = {
+            name: state.party.names[state.party.idx], score: state.result.score,
+            archetype: state.result.archetype,
+            best: state.result.bestPick.option.text, worst: state.result.worstPick.option.text
+          };
+        }
         if (state.daily && !state.dailyPractice){
           state.streakAfter = recordDailyPlay();
           saveDailyRecord({ date: utcDateString(new Date()), id: state.scenario.id, score: state.result.score, cv: CONTENT_VERSION, sv: SCORING_VERSION });
@@ -3415,7 +4037,8 @@
           score: state.result.score, difficulty: state.difficulty,
           isNewBest: state.progressInfo && state.progressInfo.isNewBest,
           streak: state.streakAfter ? state.streakAfter.streak : (streakAlive() ? streakAlive().streak : 0),
-          gauntletComplete: gauntletComplete, archetype: state.result.archetype
+          gauntletComplete: gauntletComplete, archetype: state.result.archetype,
+          suddenSurvivor: !!state.sudden
         });
         renderResult(); show("view-result");
       }
@@ -3480,7 +4103,9 @@
       /* 100x2: difficulty badge, achievements, gauntlet, meters, headline, debrief, road */
       var diffBadge = $("res-diff-badge");
       if (diffBadge){
-        if (state.difficulty === "inferno"){ diffBadge.textContent = "🌋 Inferno — 12 seconds a call"; diffBadge.className = "diff-badge"; diffBadge.hidden = false; }
+        if (state.sudden){ diffBadge.textContent = "💀 Sudden Death Survivor — every call cleared 4/10"; diffBadge.className = "diff-badge"; diffBadge.hidden = false; }
+        else if (state.party){ diffBadge.textContent = "🎉 Party Mode · " + state.party.names[state.party.idx]; diffBadge.className = "diff-badge"; diffBadge.hidden = false; }
+        else if (state.difficulty === "inferno"){ diffBadge.textContent = "🌋 Inferno — 12 seconds a call"; diffBadge.className = "diff-badge"; diffBadge.hidden = false; }
         else if (state.difficulty === "chill"){ diffBadge.textContent = "🌿 Chill — no clock"; diffBadge.className = "diff-badge chill"; diffBadge.hidden = false; }
         else diffBadge.hidden = true;
       }
@@ -3513,6 +4138,22 @@
           gFinal.hidden = false;
         } else gFinal.hidden = true;
       }
+      var advEl = $("res-advisors");
+      if (advEl){ advEl.textContent = advisorResultLine(); advEl.hidden = false; }
+      var ghostEl = $("res-ghost");
+      if (ghostEl){
+        if (state.ghost && typeof state.ghost.score === "number"){
+          var diff = Math.round((r.score - state.ghost.score) * 10) / 10;
+          ghostEl.textContent = diff > 0 ? "👻 " + diff.toFixed(1) + " better than your last run on this seat (" + Number(state.ghost.score).toFixed(1) + " → " + r.score.toFixed(1) + "). The ghost is beaten."
+            : diff < 0 ? "👻 " + Math.abs(diff).toFixed(1) + " worse than your last run (" + Number(state.ghost.score).toFixed(1) + " → " + r.score.toFixed(1) + "). Past you is smug right now."
+            : "👻 Dead level with your last run (" + r.score.toFixed(1) + "). The ghost refuses to move.";
+          ghostEl.hidden = false;
+        } else ghostEl.hidden = true;
+      }
+      var endBox = $("res-ending");
+      if (endBox && state.meters){ $("ending-text").textContent = endingFor(r, s); endBox.hidden = false; }
+      var voiceBtn = $("voice-btn");
+      if (voiceBtn) voiceBtn.hidden = !voiceSupported();
       var metersBox = $("res-meters");
       if (metersBox && state.meters){
         $("res-meters-grid").innerHTML = metersHTML(state.meters);
@@ -3566,8 +4207,15 @@
       var nxt = pickNextSeat();
       state.nextSeatId = nxt ? nxt.id : null;
       var nsb = $("next-seat-btn");
+      var replayBtn = $("replay-btn"), anotherBtn = $("another-btn");
+      if (replayBtn) replayBtn.style.display = state.party ? "none" : "";
+      if (anotherBtn) anotherBtn.style.display = state.party ? "none" : "";
       if (nsb){
-        if (state.gauntlet && !state.gauntlet.complete){
+        if (state.party){
+          nsb.textContent = state.party.idx < state.party.names.length - 1
+            ? "📱 Pass to " + state.party.names[state.party.idx + 1] + " →"
+            : "🏆 See the podium →";
+        } else if (state.gauntlet && !state.gauntlet.complete){
           var nextG = scenarioById(state.gauntlet.ids[state.gauntlet.idx + 1]);
           nsb.textContent = "🏆 Gauntlet seat " + (state.gauntlet.idx + 2) + " of 3: " + (nextG ? nextG.role : "") + " →";
         } else if (nxt) nsb.textContent = "Next seat: " + nxt.role + " →";
@@ -3598,24 +4246,33 @@
     /* ================= SHARE ================= */
     function renderShare(){
       var r = state.result, s = state.scenario;
-      $("share-card").style.background = TIER_BG[r.tier];
+      var themeName = readCardTheme(), theme = CARD_THEMES[themeName];
+      var cardEl = $("share-card");
+      cardEl.className = "share-card theme-" + themeName;
+      cardEl.style.background = theme.stops
+        ? "linear-gradient(160deg," + theme.stops[0] + " 0%," + theme.stops[1] + " 55%," + theme.stops[2] + " 100%)"
+        : TIER_BG[r.tier];
+      renderThemeChips();
       var role = $("card-role");
       role.textContent = s.role; role.style.background = s.chipBg; role.style.color = s.chipColor;
       var num = $("card-score");
-      num.textContent = r.score.toFixed(1); num.style.color = r.grade.accent;
-      num.style.textShadow = "0 0 34px " + r.grade.accent + "55";
+      var accent = theme.accent || r.grade.accent;
+      num.textContent = r.score.toFixed(1); num.style.color = accent;
+      num.style.textShadow = "0 0 34px " + accent + "55";
       var g = $("card-grade");
       g.textContent = r.grade.label; g.style.background = r.grade.bg; g.style.color = r.grade.color;
       var ca = $("card-archetype");
-      if (ca) ca.textContent = "★ " + r.archetype + " ★";
+      if (ca){ ca.textContent = "★ " + r.archetype + " ★"; ca.style.color = theme.arch; }
       var cm = $("card-meters");
       if (cm) cm.textContent = (state.difficulty === "inferno" ? "🌋 Inferno · " : state.difficulty === "chill" ? "🌿 Chill · " : "") +
         (state.meters ? meterSummary(state.meters) : "");
       $("card-verdict").textContent = r.verdict;
       $("card-best").textContent = r.bestPick.option.text;
-      $("card-best-box").style.background = "#f7fee7";
+      $("card-best-box").style.background = theme.boxBest;
+      $("card-best-box").style.color = theme.boxInk;
       $("card-worst").textContent = r.worstPick.option.text;
-      $("card-worst-box").style.background = "#fff1f2";
+      $("card-worst-box").style.background = theme.boxWorst;
+      $("card-worst-box").style.color = theme.boxInk;
       $("card-final").textContent = "\u201C" + r.grade.final + "\u201D";
       $("challenge-link-field").value = challengeLink();
       var sib = $("share-img-btn");
@@ -3628,7 +4285,9 @@
         "My score: " + r.score.toFixed(1) + "/10 — " + r.grade.label + "\n" +
         "Archetype: " + r.archetype + "\n" +
         (state.difficulty === "inferno" ? "Mode: 🌋 Inferno (12s a call)\n" : state.difficulty === "chill" ? "Mode: 🌿 Chill (no timer)\n" : "") +
+        (state.sudden ? "Mode: 💀 Sudden Death Survivor\n" : "") +
         (state.meters ? "Meters: " + meterSummary(state.meters) + "\n" + philosophyLine(state.meters) + "\n" : "") +
+        advisorResultLine().replace(/^🧭 /, "") + "\n" +
         "Verdict: " + r.verdict + "\n" +
         "Best call: " + r.bestPick.option.text + "\n" +
         "Costliest call: " + r.worstPick.option.text + "\n" +
@@ -3683,33 +4342,35 @@
       var W = 1080, H = 1920;
       var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       var ctx = cv.getContext("2d");
+      var theme = CARD_THEMES[readCardTheme()];
       var tierStops = { high: ["#bef264","#f9a8d4","#fde68a"], mid: ["#c4b5fd","#f9a8d4","#a5f3fc"], low: ["#fda4af","#f9a8d4","#c4b5fd"] };
-      var stops = tierStops[r.tier];
+      var stops = theme.stops || tierStops[r.tier];
+      var accent = theme.accent || r.grade.accent;
       var grad = ctx.createLinearGradient(0, 0, W * 0.4, H);
       grad.addColorStop(0, stops[0]); grad.addColorStop(0.55, stops[1]); grad.addColorStop(1, stops[2]);
       ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
       /* decorative shapes — kept clear of the text safe zones */
-      ctx.globalAlpha = 0.35; ctx.fillStyle = "#ffffff";
+      ctx.globalAlpha = 0.35; ctx.fillStyle = theme.decor;
       ctx.beginPath(); ctx.arc(120, 260, 60, 0, 7); ctx.fill();
       ctx.beginPath(); ctx.arc(870, 400, 30, 0, 7); ctx.fill();
-      ctx.globalAlpha = 0.3; ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 16;
+      ctx.globalAlpha = 0.3; ctx.strokeStyle = theme.decor; ctx.lineWidth = 16;
       ctx.beginPath(); ctx.arc(100, 1450, 70, 0, 7); ctx.stroke();
       ctx.globalAlpha = 1;
       /* white card */
       ctx.save();
       ctx.shadowColor = "rgba(36,29,58,.35)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26;
       roundRect(ctx, 64, 84, W - 128, H - 168, 64);
-      ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.fillStyle = theme.card; ctx.fill();
       ctx.restore();
       var cx = W / 2;
       /* header */
-      ctx.fillStyle = "#241d3a"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = theme.ink; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
       var hg = ctx.createLinearGradient(110, 150, 190, 230);
       hg.addColorStop(0, "#ff3d8a"); hg.addColorStop(1, "#7c3aed");
       roundRect(ctx, 116, 158, 76, 76, 22); ctx.fillStyle = hg; ctx.fill();
       ctx.fillStyle = "#ffffff"; ctx.font = "900 44px Nunito, sans-serif"; ctx.textAlign = "center";
       ctx.fillText("H", 154, 216);
-      ctx.textAlign = "left"; ctx.fillStyle = "#241d3a";
+      ctx.textAlign = "left"; ctx.fillStyle = theme.ink;
       ctx.font = "800 54px 'Bricolage Grotesque', Nunito, sans-serif";
       ctx.fillText("HotSeat", 214, 218);
       /* role pill — left, under the wordmark, clear of the right rail */
@@ -3723,12 +4384,12 @@
       /* score */
       ctx.textAlign = "center";
       ctx.save();
-      ctx.shadowColor = r.grade.accent; ctx.shadowBlur = 46;
-      ctx.fillStyle = r.grade.accent;
+      ctx.shadowColor = accent; ctx.shadowBlur = 46;
+      ctx.fillStyle = accent;
       ctx.font = "800 270px 'Bricolage Grotesque', Nunito, sans-serif";
       ctx.fillText(r.score.toFixed(1), cx, 585);
       ctx.restore();
-      ctx.fillStyle = "#6f6790"; ctx.font = "900 30px Nunito, sans-serif";
+      ctx.fillStyle = theme.muted; ctx.font = "900 30px Nunito, sans-serif";
       ctx.fillText("S C O R E   O U T   O F   1 0", cx, 650);
       /* grade pill */
       ctx.font = "900 32px Nunito, sans-serif";
@@ -3739,16 +4400,16 @@
       ctx.fillStyle = r.grade.color;
       ctx.fillText(gTxt, cx, 728);
       /* archetype — badge line under the grade pill */
-      ctx.fillStyle = "#7c3aed";
+      ctx.fillStyle = theme.arch;
       ctx.font = "900 34px Nunito, sans-serif";
       ctx.fillText("★ " + r.archetype.toUpperCase() + " ★", cx, 796);
       /* meters + difficulty — one small line, inside the safe zone */
-      ctx.fillStyle = "#6f6790"; ctx.font = "900 28px Nunito, sans-serif";
-      var meterLine = (state.difficulty === "inferno" ? "INFERNO · " : state.difficulty === "chill" ? "CHILL · " : "") +
+      ctx.fillStyle = theme.muted; ctx.font = "900 28px Nunito, sans-serif";
+      var meterLine = (state.sudden ? "SUDDEN DEATH SURVIVOR · " : state.difficulty === "inferno" ? "INFERNO · " : state.difficulty === "chill" ? "CHILL · " : "") +
         (state.meters ? meterSummary(state.meters).toUpperCase() : "");
       if (meterLine) ctx.fillText(meterLine, cx, 840);
       /* verdict */
-      ctx.fillStyle = "#241d3a";
+      ctx.fillStyle = theme.ink;
       ctx.font = "800 58px 'Bricolage Grotesque', Nunito, sans-serif";
       var vLines = wrapText(ctx, r.verdict, cx, 884, W - 360, 66, 3);
       var y = 884 + vLines * 66 + 16;
@@ -3759,16 +4420,16 @@
         ctx.textAlign = "left"; ctx.fillStyle = tagColor;
         ctx.font = "900 27px Nunito, sans-serif";
         ctx.fillText(tag, 152, yTop + 48);
-        ctx.fillStyle = "#241d3a"; ctx.font = "800 36px Nunito, sans-serif";
+        ctx.fillStyle = theme.boxInk; ctx.font = "800 36px Nunito, sans-serif";
         wrapText(ctx, text, 152, yTop + 100, W - 388, 46, 2);
         ctx.textAlign = "center";
         return yTop + 160;
       }
-      y = callBox(y, "#f7fee7", "#65a30d", "BEST CALL", r.bestPick.option.text) + 16;
-      y = callBox(y, "#fff1f2", "#e11d48", "COSTLIEST CALL", r.worstPick.option.text);
+      y = callBox(y, theme.boxBest, "#65a30d", "BEST CALL", r.bestPick.option.text) + 16;
+      y = callBox(y, theme.boxWorst, "#e11d48", "COSTLIEST CALL", r.worstPick.option.text);
       /* final line */
       var finalY = y + 32;
-      ctx.fillStyle = "#4c4468"; ctx.font = "italic 800 36px Nunito, sans-serif";
+      ctx.fillStyle = theme.soft; ctx.font = "italic 800 36px Nunito, sans-serif";
       var fLines = wrapText(ctx, "\u201C" + r.grade.final + "\u201D", cx, finalY, W - 360, 46, 2);
       /* footer — one line, above the bottom caption zone */
       var footY = Math.min(finalY + (fLines - 1) * 46 + 52, 1520);
@@ -3780,9 +4441,9 @@
       var fB = "hotseatplay.com";
       var fBw = ctx.measureText(fB).width;
       var fX = cx - (fAw + fBw) / 2;
-      ctx.font = "700 32px Nunito, sans-serif"; ctx.fillStyle = "#6f6790";
+      ctx.font = "700 32px Nunito, sans-serif"; ctx.fillStyle = theme.muted;
       ctx.fillText(fA, fX, footY);
-      ctx.font = "900 32px Nunito, sans-serif"; ctx.fillStyle = "#241d3a";
+      ctx.font = "900 32px Nunito, sans-serif"; ctx.fillStyle = theme.ink;
       ctx.fillText(fB, fX + fAw, footY);
       ctx.textAlign = "center";
       return cv;
@@ -3892,7 +4553,7 @@
       } else show("view-home");
     });
     $("leave-stay").addEventListener("click", function(){ $("leave-confirm").hidden = true; });
-    $("leave-yes").addEventListener("click", function(){ $("leave-confirm").hidden = true; state.gauntlet = null; show("view-home"); });
+    $("leave-yes").addEventListener("click", function(){ $("leave-confirm").hidden = true; state.gauntlet = null; state.party = null; state.sudden = false; show("view-home"); });
     document.addEventListener("keydown", function(e){
       var tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -3912,8 +4573,12 @@
       if (state.ev && !state.ev.shareTap){ state.ev.shareTap = true; trackEvent("share:tap"); }
       renderShare(); show("view-share");
     });
-    $("another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
-    $("replay-btn").addEventListener("click", function(){ startScenario(state.scenario.id); });
+    $("another-btn").addEventListener("click", function(){ state.party = null; state.sudden = false; state.gauntlet = null; show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
+    $("replay-btn").addEventListener("click", function(){
+      if (state.sudden) startScenario(state.scenario.id, false, { sudden:true });
+      else startScenario(state.scenario.id);
+    });
+    $("voice-btn").addEventListener("click", speakVerdict);
     $("daily-play").addEventListener("click", startDaily);
     $("challenge-play").addEventListener("click", function(){
       if (!challengeScenario) return;
@@ -3926,13 +4591,18 @@
     $("challenge-btn").addEventListener("click", shareChallenge);
     $("next-seat-btn").addEventListener("click", function(){
       buzz(12);
-      if (state.gauntlet && !state.gauntlet.complete){
+      if (state.party){
+        if (state.party.idx < state.party.names.length - 1){
+          state.party.idx++;
+          showPartyHandoff();
+        } else showPodium();
+      } else if (state.gauntlet && !state.gauntlet.complete){
         state.gauntlet.idx++;
         startScenario(state.gauntlet.ids[state.gauntlet.idx], false, { gauntlet: true });
       } else if (state.nextSeatId) startScenario(state.nextSeatId);
     });
     $("back-result-btn").addEventListener("click", function(){ show("view-result"); });
-    $("share-another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
+    $("share-another-btn").addEventListener("click", function(){ state.party = null; state.sudden = false; state.gauntlet = null; show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("copy-btn").addEventListener("click", copyVerdict);
     $("copy-link-btn").addEventListener("click", function(){
       var link = $("challenge-link-field").value || challengeLink();
@@ -3944,6 +4614,61 @@
     $("challenge-link-field").addEventListener("click", function(){ this.select(); });
     $("save-img-btn").addEventListener("click", saveCardImage);
     $("share-img-btn").addEventListener("click", shareCardImage);
+
+    /* ---- 100x3 wiring: party, sudden, themes ---- */
+    $("party-btn").addEventListener("click", function(){ buzz(12); openParty(); });
+    $("sudden-btn").addEventListener("click", startSudden);
+    (function(){
+      var chips = document.querySelectorAll("#party-count-row .diff-chip");
+      for (var i=0;i<chips.length;i++) chips[i].addEventListener("click", function(){
+        partySetupCount = parseInt(this.getAttribute("data-count"), 10) || 2;
+        buzz(8); renderPartyNames();
+      });
+      var themeChips = document.querySelectorAll("#theme-row .theme-chip");
+      for (var t=0;t<themeChips.length;t++) themeChips[t].addEventListener("click", function(){
+        writeCardTheme(this.getAttribute("data-theme"));
+        buzz(8);
+        if (state.result) renderShare(); else renderThemeChips();
+        toast("🎨 Card theme: " + CARD_THEMES[readCardTheme()].label);
+      });
+    })();
+    $("party-start").addEventListener("click", function(){ buzz(14); startParty(); });
+    $("party-cancel").addEventListener("click", function(){ show("view-home"); });
+    $("handoff-start").addEventListener("click", function(){
+      buzz(14);
+      startScenario(state.party.seatId, false, { party:true });
+    });
+    $("party-quit").addEventListener("click", function(){
+      if (this.getAttribute("data-armed")){
+        this.removeAttribute("data-armed");
+        state.party = null; show("view-home");
+      } else {
+        this.setAttribute("data-armed", "1");
+        this.textContent = "Tap again to end the party";
+      }
+    });
+    $("party-rematch").addEventListener("click", function(){
+      var names = state.party.names;
+      var seatId = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)].id;
+      if (seatId === state.party.seatId)
+        seatId = SCENARIOS[(SCENARIOS.indexOf(scenarioById(seatId)) + 1) % SCENARIOS.length].id;
+      state.party = { names:names, seatId:seatId, idx:0, results:[] };
+      buzz(14);
+      showPartyHandoff();
+    });
+    $("party-share").addEventListener("click", function(){
+      var text = podiumText();
+      function done(){ toast("Podium copied — paste it in the group chat"); }
+      if (navigator.share){
+        navigator.share({ title:"HotSeat Party podium", text:text })
+          .catch(function(e){ if (!e || e.name !== "AbortError") fallbackCopy(text, done); });
+      } else if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+      } else fallbackCopy(text, done);
+    });
+    $("party-home").addEventListener("click", function(){ state.party = null; show("view-home"); });
+    $("sudden-retry").addEventListener("click", startSudden);
+    $("sudden-home").addEventListener("click", function(){ show("view-home"); });
 
     /* ---- sound toggle (header + result screen, synced) ---- */
     function syncSoundButtons(){
