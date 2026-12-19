@@ -20,6 +20,8 @@
     <meta name="twitter:title" content="HotSeat — You think you'd do better. Prove it." />
     <meta name="twitter:description" content="Pick a seat — 25 seats, one verdict each. Startup CEO, Pop Star, Space Commander, Pirate Captain and more. Make four to six brutal calls under pressure, get scored, get judged, and prove you could do better." />
     <meta name="twitter:image" content="https://hotseatplay.com/og-image.png" />
+    <meta name="description" content="HotSeat — you think you'd do better. Prove it. 25 seats, 30 seconds a call, one verdict each." />
+    <link rel="preconnect" href="https://hotseat-events.sagarjungkhadka.workers.dev" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
@@ -48,7 +50,6 @@
         font-family:"Nunito",system-ui,sans-serif;
         color:var(--ink);
         background:linear-gradient(140deg,#e7e1ff 0%,#ffe0f0 42%,#dcfbe9 100%);
-        background-attachment:fixed;
         min-height:100vh;
         -webkit-font-smoothing:antialiased;
       }
@@ -58,7 +59,7 @@
 
       /* ---------- background decor ---------- */
       .bg-decor{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-      .blob{ position:absolute; border-radius:50%; filter:blur(46px); opacity:.55; }
+      .blob{ position:absolute; border-radius:50%; opacity:.55; }
       .blob.b1{ width:420px;height:420px; background:#c4b5fd; top:-140px; left:-120px; }
       .blob.b2{ width:380px;height:380px; background:#f9a8d4; top:22%; right:-160px; }
       .blob.b3{ width:340px;height:340px; background:#86efac; bottom:-140px; left:22%; }
@@ -138,7 +139,7 @@
       .how{
         margin:44px auto 0; max-width:820px; background:rgba(255,255,255,.75);
         border:2px solid #fff; border-radius:var(--radius); box-shadow:var(--shadow);
-        display:grid; grid-template-columns:repeat(3,1fr); overflow:hidden; backdrop-filter:blur(6px);
+        display:grid; grid-template-columns:repeat(3,1fr); overflow:hidden;
       }
       .how div{ padding:18px 20px; }
       .how div + div{ border-left:2px dashed var(--line); }
@@ -468,6 +469,92 @@
         text-align:center; margin-top:10px; font-weight:900; font-size:.82rem; letter-spacing:.14em;
         text-transform:uppercase; color:var(--purple);
       }
+
+      /* ===== 100x UPGRADE: premium, buttery, phone-first ===== */
+      html{ scroll-behavior:auto; -webkit-text-size-adjust:100%; }
+      body{ background-attachment:scroll; overflow-x:hidden; }
+      *{ -webkit-tap-highlight-color:transparent; }
+      button,input{ touch-action:manipulation; }
+      :focus{ outline:none; }
+      :focus-visible{ outline:3px solid var(--purple); outline-offset:3px; border-radius:12px; }
+      .blob{ filter:none; opacity:.5; transform:translateZ(0); }
+      .blob.b1{ background:radial-gradient(circle at 35% 35%,#c4b5fd,transparent 68%); }
+      .blob.b2{ background:radial-gradient(circle at 35% 35%,#f9a8d4,transparent 68%); }
+      .blob.b3{ background:radial-gradient(circle at 35% 35%,#86efac,transparent 68%); }
+      .how{ backdrop-filter:none; background:rgba(255,255,255,.92); }
+      .view.active{ animation:viewIn .32s cubic-bezier(.2,.9,.3,1); }
+      .btn,.chip,.sc-go,.opt,.leave-btn{ will-change:transform; }
+      .btn:hover{ transform:translateY(-1px); } .btn:active{ transform:scale(.97); }
+      /* sticky top bar */
+      .topbar{ position:sticky; top:10px; z-index:40; display:flex; align-items:center; gap:10px;
+        background:rgba(255,255,255,.9); border:2px solid #fff; border-radius:999px; padding:7px 8px 7px 16px;
+        box-shadow:0 14px 34px -16px rgba(76,29,149,.4); margin-top:12px; }
+      .topbar-logo{ border:none; background:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.15rem; color:var(--ink); display:inline-flex; align-items:center; gap:7px; padding:4px 2px; min-height:2.75rem; }
+      .topbar-logo .flamebox{ width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pink),var(--purple)); }
+      .topbar-logo .flamebox svg{ width:16px;height:16px; }
+      .topbar-spacer{ flex:1; }
+      .streak-pill{ border:2px solid #fde68a; background:#fef3c7; color:#92400e; font-weight:900; font-size:.85rem; border-radius:999px; padding:8px 14px; min-height:2.75rem; }
+      .streak-pill:active{ transform:scale(.96); }
+      .topbar .sound-btn{ width:44px;height:44px; }
+      .hero{ padding-top:38px; }
+      .chips{ flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; padding:4px 2px 10px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .chips::-webkit-scrollbar{ display:none; } .chip{ flex:none; }
+      /* personal progress + continue */
+      .progress-strip{ margin:22px auto 0; max-width:820px; background:#2a2145; color:#fff; border-radius:22px; padding:16px 20px; display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; justify-content:center; box-shadow:var(--shadow-pop); font-weight:900; }
+      .progress-strip .ps-num{ font-family:"Bricolage Grotesque",sans-serif; font-size:1.35rem; color:var(--lime); }
+      .progress-strip small{ display:block; color:#c4b5fd; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
+      .continue-card{ margin:16px auto 0; max-width:820px; background:#fff; border:2px solid #fff; border-radius:22px; box-shadow:var(--shadow); padding:14px 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+      .continue-card p{ margin:0; font-weight:900; } .continue-card small{ display:block; color:var(--muted); font-weight:700; }
+      /* search + vibe filters */
+      .seat-tools{ max-width:820px; margin:26px auto 0; }
+      .seat-search{ width:100%; border:2.5px solid var(--line); border-radius:999px; padding:15px 22px; font:inherit; font-weight:800; font-size:1rem; color:var(--ink); background:#fff; box-shadow:var(--shadow); }
+      .seat-search::placeholder{ color:var(--muted); }
+      .seat-search:focus-visible{ outline-offset:1px; }
+      .vibe-row{ display:flex; gap:9px; overflow-x:auto; padding:14px 2px 6px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+      .vibe-row::-webkit-scrollbar{ display:none; }
+      .vibe-chip{ flex:none; border:2.5px solid var(--line); background:#fff; color:var(--ink-soft); font-weight:900; border-radius:999px; padding:10px 18px; min-height:2.75rem; transition:transform .12s ease,background .12s ease,color .12s ease; }
+      .vibe-chip:active{ transform:scale(.95); }
+      .vibe-chip.active{ background:linear-gradient(92deg,var(--pink),var(--purple)); color:#fff; border-color:transparent; box-shadow:0 10px 22px -10px rgba(255,61,138,.7); }
+      .seat-count{ text-align:center; color:var(--muted); font-weight:900; margin:10px 0 0; font-size:.9rem; }
+      .grid-empty{ text-align:center; background:#fff; border:2.5px dashed var(--line); border-radius:var(--radius); padding:36px 22px; margin-top:24px; font-weight:800; color:var(--ink-soft); }
+      .grid-empty h3{ margin:0 0 6px; color:var(--ink); font-size:1.3rem; }
+      /* seat cards */
+      .sc-card{ content-visibility:auto; contain-intrinsic-size:auto 340px; transform:translateZ(0); }
+      .sc-card:active{ transform:scale(.985); }
+      .sc-badges{ display:flex; flex-wrap:wrap; gap:7px; }
+      .sc-badge{ font-size:.72rem; font-weight:900; letter-spacing:.06em; text-transform:uppercase; border-radius:999px; padding:5px 11px; }
+      .sc-badge.daily{ background:#fef3c7; color:#92400e; }
+      .sc-badge.done{ background:#ecfccb; color:#4d7c0f; }
+      .sc-badge.cat{ background:#f5f3ff; color:#6d28d9; }
+      .sc-facts{ display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--muted); font-weight:900; font-size:.85rem; }
+      /* play */
+      .progress-dots{ display:flex; gap:7px; justify-content:center; margin-top:10px; }
+      .progress-dots i{ width:10px;height:10px;border-radius:50%;background:#ddd6fe; transition:transform .25s ease,background .25s ease; }
+      .progress-dots i.done{ background:linear-gradient(135deg,var(--pink),var(--purple)); }
+      .progress-dots i.now{ background:var(--pink); transform:scale(1.45); box-shadow:0 0 0 4px #ffe4f1; }
+      .opt:active{ transform:scale(.98); }
+      .opt.picked{ box-shadow:0 0 0 3px var(--purple),0 16px 30px -14px rgba(124,58,237,.65); transform:scale(1.01); }
+      .consequence.show{ animation:consIn .38s cubic-bezier(.2,.9,.3,1.15); }
+      @keyframes consIn{ from{ opacity:0; transform:translateY(22px) scale(.98);} to{ opacity:1; transform:none;} }
+      .timer-strip.urgent{ border-color:#fecdd3; background:#fff1f2; }
+      .timer-strip.urgent .timer-secs{ animation:urgentPulse .5s ease-in-out infinite alternate; }
+      @keyframes urgentPulse{ from{ transform:scale(1);} to{ transform:scale(1.22);} }
+      .leave-confirm{ margin-top:14px; background:#2a2145; color:#fff; border-radius:20px; padding:16px 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; font-weight:900; animation:consIn .3s ease; }
+      .leave-confirm .lc-btns{ display:flex; gap:9px; flex-wrap:wrap; }
+      .leave-confirm .btn{ padding:10px 20px; font-size:.95rem; }
+      .kbd-hint{ text-align:center; color:var(--muted); font-weight:800; font-size:.82rem; margin-top:14px; }
+      @media (hover:none){ .kbd-hint{ display:none; } }
+      /* result + confetti */
+      #confetti{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:60; }
+      .best-badge{ display:inline-block; margin-top:14px; background:linear-gradient(92deg,#f59e0b,#ff3d8a); color:#fff; font-weight:900; border-radius:999px; padding:8px 18px; box-shadow:0 12px 24px -10px rgba(245,158,11,.8); animation:consIn .45s cubic-bezier(.2,.9,.3,1.3); }
+      .res-progress{ margin:14px auto 0; font-weight:900; color:var(--purple); }
+      .res-progress-track{ height:10px; background:#efeafd; border-radius:99px; overflow:hidden; max-width:340px; margin:8px auto 0; }
+      .res-progress-fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,var(--pink),var(--purple),var(--sky)); transition:width .8s cubic-bezier(.2,.8,.3,1); }
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        .shape,.btn-primary,.sit-tag .pulse-dot,.timer-strip.urgent .timer-secs{ animation:none !important; }
+        .result-card{ transform:none; }
+      }
     </style>
   </head>
   <body>
@@ -481,6 +568,12 @@
     </div>
 
     <div class="wrap">
+      <header class="topbar">
+        <button class="topbar-logo" id="topbar-logo" type="button" aria-label="HotSeat home"><span class="flamebox"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4-4 5.5-4 9a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1-3.5-1.2 1-2 1.6-2.5 1C13.8 6.7 14 4 12 2zm0 20.5A6.5 6.5 0 0 1 5.5 14c0-4 4.5-5.6 4.5-10 3.5 2 3 4.6 3.5 6.5.3-.3 1.3-1.2 2-2.5 1 1.4 2.5 3.4 2.5 6A6.5 6.5 0 0 1 12 22.5z" transform="scale(.92) translate(1 0)"/></svg></span>HotSeat</button>
+        <span class="topbar-spacer"></span>
+        <button class="streak-pill" id="topbar-streak" type="button">🔥 Daily</button>
+        <button class="sound-btn" id="sound-btn-top" type="button" aria-label="Mute sound">🔊</button>
+      </header>
       <!-- ============ HOME ============ -->
       <section class="view active" id="view-home">
         <div class="hero">
@@ -489,16 +582,23 @@
             The decision test
           </span>
           <h1>Everyone thinks they&rsquo;d do better. <span class="prove">Prove&nbsp;it.</span></h1>
-          <p class="sub">HotSeat drops you into the chair of a CEO in crisis, a Prime Minister on day one, a king on the edge of war — or a manager in a cup final, an airline boss after a crash, a chef on the night it all counts. Four to six brutal calls, no pause button — then we score you, judge you, and hand you the card to prove it.</p>
+          <p class="sub">25 brutal chairs. 4&ndash;6 calls each. <strong>30 seconds a call, no pause button</strong> — then a score, a verdict with teeth, and a card to prove it.</p>
           <div class="cta-row">
-            <button class="btn btn-primary" id="cta-start">Take the seat
+            <button class="btn btn-primary" id="cta-start"><span id="cta-start-label">🔥 Play today&rsquo;s Daily</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
-            <button class="btn btn-ghost" id="cta-random">Surprise me</button>
+            <button class="btn btn-ghost" id="cta-random">🎲 Surprise me</button>
+            <button class="btn btn-ghost" id="cta-browse">Browse 25 seats</button>
             <button class="btn btn-ghost" id="install-btn" hidden>Install the app</button>
           </div>
-          <p class="proof">25 seats. One verdict each. Prove you could do better.</p>
-          <div class="chips" id="role-chips"></div>
+          <p class="proof">Free · No sign-up · One Daily seat a day — <strong>keep your streak burning.</strong></p>
+          <div class="chips" id="role-chips" aria-label="Jump to a seat"></div>
+        </div>
+
+        <div class="progress-strip" id="progress-strip" hidden></div>
+        <div class="continue-card" id="continue-card" hidden>
+          <p><span id="continue-title"></span><small id="continue-sub"></small></p>
+          <button class="btn btn-lime" id="continue-btn" type="button">Play again</button>
         </div>
 
         <div class="challenge-banner" id="challenge-banner" hidden>
@@ -518,12 +618,12 @@
           <div>
             <div class="n" style="color:var(--purple)">02</div>
             <h3>Make the calls</h3>
-            <p>Real pressure, incomplete information, no option that doesn&rsquo;t cost you something.</p>
+            <p>30 seconds per call. Real pressure, incomplete information, no option that doesn&rsquo;t cost you something.</p>
           </div>
           <div>
             <div class="n" style="color:var(--blue)">03</div>
             <h3>Get judged</h3>
-            <p>A score out of 10, a verdict with teeth, and a 9:16 card built for TikTok and Instagram.</p>
+            <p>A score out of 10, a verdict with teeth, a Daily streak to protect, and a 9:16 card built for TikTok and Instagram.</p>
           </div>
         </div>
 
@@ -539,11 +639,28 @@
           <button class="btn btn-primary" id="daily-play">Play today's seat</button>
         </div>
 
-        <div class="section-head">
+        <div class="section-head" id="seats-head">
           <h2>Choose your crisis</h2>
-          <p>Each scenario runs 4&ndash;6 minutes. There are no practice rounds and no take-backs.</p>
+          <p>Each seat runs about 2&ndash;5 minutes. There are no practice rounds and no take-backs.</p>
+        </div>
+        <div class="seat-tools">
+          <input class="seat-search" id="seat-search" type="search" placeholder="Search seats — CEO, pirate, wedding…" aria-label="Search seats" autocomplete="off" />
+          <div class="vibe-row" id="vibe-filters" role="group" aria-label="Filter seats by vibe">
+            <button class="vibe-chip active" type="button" data-vibe="all">All 25</button>
+            <button class="vibe-chip" type="button" data-vibe="power">👑 Power</button>
+            <button class="vibe-chip" type="button" data-vibe="chaos">🌪️ Chaos</button>
+            <button class="vibe-chip" type="button" data-vibe="money">💸 Money &amp; business</button>
+            <button class="vibe-chip" type="button" data-vibe="creative">🎨 Creative</button>
+            <button class="vibe-chip" type="button" data-vibe="survival">🆘 Survival</button>
+          </div>
+          <p class="seat-count" id="seat-count" aria-live="polite"></p>
         </div>
         <div class="grid" id="scenario-grid"></div>
+        <div class="grid-empty" id="grid-empty" hidden>
+          <h3>No seat matches that.</h3>
+          <p>Try another word — or clear the filter and take whatever chair finds you.</p>
+          <button class="btn btn-primary" id="grid-clear" type="button">Show all 25 seats</button>
+        </div>
 
         <p class="foot-note">HotSeat — a decision test, not a simulator. The seat is warm. Sit down.<br />Most scenarios are fictional. The Board Member seat is based on reported real events from November 2026, with allegations labelled as reported and the investigation ongoing. Any other resemblance to real people or events is coincidence. <a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></p>
       </section>
@@ -562,6 +679,14 @@
           <div class="progress-wrap">
             <div class="progress-lbl"><span id="progress-text"></span><span id="progress-pct"></span></div>
             <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+            <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
+          </div>
+          <div class="leave-confirm" id="leave-confirm" hidden>
+            <span>Leave mid-run? This run won&rsquo;t be scored.</span>
+            <span class="lc-btns">
+              <button class="btn btn-lime" id="leave-stay" type="button">Keep playing</button>
+              <button class="btn btn-ghost" id="leave-yes" type="button">Leave</button>
+            </span>
           </div>
           <div class="tension-strip" aria-label="Pressure level">
             <span class="t-label">🔥 Pressure</span>
@@ -575,12 +700,12 @@
           </div>
           <div class="sit-card">
             <span class="sit-tag"><span class="pulse-dot"></span><span id="sit-tag-text">Happening now</span></span>
-            <h2 id="sit-text"></h2>
+            <h2 id="sit-text" aria-live="polite"></h2>
             <div class="sit-stakes" id="sit-stakes"></div>
             <div class="options" id="options"></div>
             <div class="consequence" id="consequence">
               <span class="c-lbl">What happens next</span>
-              <p id="consequence-text"></p>
+              <p id="consequence-text" aria-live="polite"></p>
               <div class="choice-split" id="choice-split" hidden>
                 <div class="cs-head"><span id="cs-headline"></span><small id="cs-sub"></small></div>
                 <div id="cs-rows"></div>
@@ -590,6 +715,7 @@
               </button>
             </div>
           </div>
+          <p class="kbd-hint">Keyboard: 1&ndash;4 or A&ndash;D to pick · Enter for next</p>
         </div>
       </section>
 
@@ -610,6 +736,9 @@
             <h2 class="verdict" id="res-verdict"></h2>
             <p class="judgment" id="res-judgment"></p>
             <p class="streak-line" id="res-streak" hidden style="justify-content:center"></p>
+            <div><span class="best-badge" id="res-best-badge" hidden></span></div>
+            <p class="res-progress" id="res-progress" hidden></p>
+            <div class="res-progress-track" id="res-progress-track" hidden><div class="res-progress-fill" id="res-progress-fill" style="width:0%"></div></div>
             <div class="breakdown">
               <h3>The 3 calls that defined you</h3>
               <div id="res-breakdown"></div>
@@ -629,6 +758,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
               Share your verdict
             </button>
+            <button class="btn btn-lime" id="next-seat-btn">Next seat</button>
             <button class="btn btn-ghost" id="another-btn">Try another seat</button>
             <button class="btn btn-ghost" id="challenge-btn">Challenge a friend</button>
             <button class="btn btn-ghost" id="replay-btn">Replay this seat</button>
@@ -674,7 +804,8 @@
             </div>
           </div>
           <div class="share-actions">
-            <button class="btn btn-primary" id="save-img-btn">
+            <button class="btn btn-primary" id="share-img-btn" type="button">📤 Share card</button>
+            <button class="btn btn-ghost" id="save-img-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 19h14"/></svg>
               Save as image
             </button>
@@ -759,6 +890,7 @@
       </section>
     </div>
 
+    <canvas id="confetti" aria-hidden="true"></canvas>
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -1844,8 +1976,8 @@
       stopTimer();
       var views = ["view-home","view-play","view-result","view-share"];
       views.forEach(function(v){ $(v).classList.toggle("active", v === view); });
-      if (view === "view-home") renderDailyCard();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (view === "view-home") renderHome();
+      try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
     }
     var toastTimer = null;
     function toast(msg){
@@ -1868,6 +2000,124 @@
       return out;
     }
     function tierOf(score){ return score >= 7.5 ? "high" : (score >= 5 ? "mid" : "low"); }
+    function reducedMotion(){ try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+    function buzz(pattern){ try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+    function escAttr(t){ return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+    function scenarioById(id){ for (var i=0;i<SCENARIOS.length;i++) if (SCENARIOS[i].id===id) return SCENARIOS[i]; return null; }
+    /* Branched seats visit fewer decisions than they define (board: 6 of 8). */
+    function decisionTotal(sc){ return (sc.decisions[0] && sc.decisions[0].id) ? 6 : sc.decisions.length; }
+
+    /* ---- vibe categories (separate from scenario data) ---- */
+    var CATEGORIES = { ceo:"money", pm:"power", king:"power", founder:"money", hospital:"power",
+      clubboss:"chaos", airline:"money", chef:"creative", popstar:"creative", festival:"chaos",
+      wedding:"chaos", reality:"chaos", scout:"money", zoo:"chaos", space:"survival",
+      antarctic:"survival", mayor:"power", editor:"creative", restaurant:"money", esports:"creative",
+      film:"creative", pirate:"survival", atc:"survival", cruise:"survival", board:"power" };
+    var CATEGORY_LABELS = { power:"👑 Power", chaos:"🌪️ Chaos", money:"💸 Money & business", creative:"🎨 Creative", survival:"🆘 Survival" };
+    var seatFilter = { vibe:"all", query:"" };
+
+    /* ---- personal progress: hotseat-progress-v1 ---- */
+    var PROGRESS_KEY = "hotseat-progress-v1";
+    function readProgress(){
+      var blank = { best:{}, completed:{}, lastId:null, plays:0 };
+      try {
+        var raw = window.localStorage && localStorage.getItem(PROGRESS_KEY);
+        if (!raw) return blank;
+        var v = JSON.parse(raw);
+        if (!v || typeof v !== "object") return blank;
+        return { best:(v.best && typeof v.best==="object") ? v.best : {},
+                 completed:(v.completed && typeof v.completed==="object") ? v.completed : {},
+                 lastId:(typeof v.lastId==="string") ? v.lastId : null,
+                 plays:(typeof v.plays==="number") ? v.plays : 0 };
+      } catch (e) { return blank; }
+    }
+    function writeProgress(v){ try { if (window.localStorage) localStorage.setItem(PROGRESS_KEY, JSON.stringify(v)); } catch (e) {} }
+    function completedCount(prog){ var n=0; for (var k in prog.completed) if (prog.completed[k] && scenarioById(k)) n++; return n; }
+    function recordProgress(id, score){
+      var prog = readProgress();
+      var prevBest = (typeof prog.best[id]==="number") ? prog.best[id] : null;
+      var isNewBest = prevBest !== null && score > prevBest;
+      if (prevBest === null || score > prevBest) prog.best[id] = score;
+      prog.completed[id] = true; prog.lastId = id; prog.plays = (prog.plays||0) + 1;
+      writeProgress(prog);
+      return { prevBest:prevBest, isNewBest:isNewBest, best:prog.best[id], completed:completedCount(prog), total:SCENARIOS.length };
+    }
+    function renderProgressStrip(){
+      var prog = readProgress(), done = completedCount(prog);
+      var strip = $("progress-strip"), cont = $("continue-card");
+      if (!strip) return;
+      if (!done && !prog.plays){ strip.hidden = true; if (cont) cont.hidden = true; return; }
+      var best = null; for (var k in prog.best) if (best===null || prog.best[k]>best) best = prog.best[k];
+      var st = (typeof streakAlive==="function") ? streakAlive() : null;
+      strip.innerHTML =
+        '<span><span class="ps-num">' + done + '/' + SCENARIOS.length + '</span><small>Seats completed</small></span>' +
+        (best!==null ? '<span><span class="ps-num">' + Number(best).toFixed(1) + '</span><small>Best score</small></span>' : '') +
+        (st && st.streak ? '<span><span class="ps-num">🔥 ' + st.streak + '</span><small>Day streak</small></span>' : '') +
+        '<span><span class="ps-num">' + prog.plays + '</span><small>Runs played</small></span>';
+      strip.hidden = false;
+      var last = prog.lastId ? scenarioById(prog.lastId) : null;
+      if (cont && last){
+        $("continue-title").textContent = "Back in the " + last.role + " seat?";
+        var lb = prog.best[last.id];
+        $("continue-sub").textContent = last.title + (typeof lb==="number" ? " · your best: " + Number(lb).toFixed(1) + "/10 — beat it" : "");
+        $("continue-btn").setAttribute("data-start", last.id);
+        cont.hidden = false;
+      } else if (cont) cont.hidden = true;
+    }
+    function applySeatFilter(){
+      var cards = document.querySelectorAll("#scenario-grid .sc-card"), shown = 0;
+      for (var i=0;i<cards.length;i++){
+        var okCat = seatFilter.vibe==="all" || cards[i].getAttribute("data-cat")===seatFilter.vibe;
+        var okQ = !seatFilter.query || (cards[i].getAttribute("data-search")||"").indexOf(seatFilter.query) !== -1;
+        var showCard = okCat && okQ;
+        cards[i].style.display = showCard ? "" : "none";
+        if (showCard) shown++;
+      }
+      var cnt = $("seat-count");
+      if (cnt) cnt.textContent = shown === SCENARIOS.length ? "All 25 seats — pick your poison" : ("Showing " + shown + " of " + SCENARIOS.length + " seats");
+      var empty = $("grid-empty"); if (empty) empty.hidden = shown !== 0;
+      return shown;
+    }
+    function pickNextSeat(){
+      if (!state.scenario) return SCENARIOS[0];
+      var prog = readProgress(), cat = CATEGORIES[state.scenario.id];
+      var sameCat = [], unplayed = [], rest = [];
+      SCENARIOS.forEach(function(sc){
+        if (sc.id === state.scenario.id) return;
+        if (!prog.completed[sc.id]){ unplayed.push(sc); if (CATEGORIES[sc.id]===cat) sameCat.push(sc); }
+        else rest.push(sc);
+      });
+      var pool = sameCat.length ? sameCat : (unplayed.length ? unplayed : rest);
+      if (!pool.length) return state.scenario;
+      if (unplayed.length) return pool[Math.floor(Math.random()*pool.length)];
+      pool.sort(function(a,b){ return (prog.best[a.id]||0) - (prog.best[b.id]||0); });
+      return pool[0]; /* all done: rematch your weakest seat */
+    }
+    function launchConfetti(){
+      if (reducedMotion()) return;
+      try {
+        var cv = $("confetti"); if (!cv || !cv.getContext) return;
+        var ctx = cv.getContext("2d"); if (!ctx) return;
+        var W = cv.width = window.innerWidth || 800, H = cv.height = window.innerHeight || 600;
+        var colors = ["#ff3d8a","#7c3aed","#a3e635","#38bdf8","#f59e0b"];
+        var parts = [];
+        for (var i=0;i<110;i++) parts.push({ x:W/2+(Math.random()-.5)*W*.7, y:H*.32, vx:(Math.random()-.5)*11, vy:-(6+Math.random()*8),
+          w:6+Math.random()*7, h:8+Math.random()*9, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, c:colors[i%colors.length] });
+        var t0 = null;
+        function frame(ts){
+          if (!t0) t0 = ts;
+          ctx.clearRect(0,0,W,H);
+          var alive = false;
+          parts.forEach(function(pt){
+            pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=.32; pt.vx*=.99; pt.r+=pt.vr;
+            if (pt.y < H+30) alive = true;
+            ctx.save(); ctx.translate(pt.x,pt.y); ctx.rotate(pt.r); ctx.fillStyle=pt.c; ctx.fillRect(-pt.w/2,-pt.h/2,pt.w,pt.h); ctx.restore();
+          });
+          if (alive && ts-t0 < 3200) requestAnimationFrame(frame); else ctx.clearRect(0,0,W,H);
+        }
+        requestAnimationFrame(frame);
+      } catch (e) { /* confetti must never break the verdict */ }
+    }
 
     /* ---- verdict archetypes: sharp 2–3 word title per score band.
        Two or more timeouts on a low run is its own archetype. ---- */
@@ -2105,6 +2355,10 @@
     }
     function renderDailyCard(){
       var s = dailyScenario();
+      var pill = $("topbar-streak");
+      if (pill){ var st0 = streakAlive(); pill.textContent = (st0 && st0.streak) ? ("🔥 " + st0.streak + "-day streak") : "🔥 Daily"; }
+      var ctaLbl = $("cta-start-label");
+      if (ctaLbl){ var rec0 = getDailyRecord(); ctaLbl.textContent = (rec0 && rec0.date === utcDateString(new Date())) ? "🔥 Replay today's Daily" : "🔥 Play today's Daily"; }
       $("daily-date").textContent = fmtDailyDate(new Date());
       $("daily-title").textContent = "HotSeat #" + dayNumber() + ": " + s.role + " — " + s.title;
       $("daily-desc").textContent = s.desc;
@@ -2312,10 +2566,10 @@
        throttling can't cheat it. On expiry the lowest-scoring choice for
        that decision is taken for the player — same events, same split. */
     var TIMER_MS = 30000;
-    var timerId = null, timerDeadline = 0, timerLastSec = -1, timerLastHalf = -1;
+    var timerId = null, timerDeadline = 0, timerLastSec = -1, timerLastHalf = -1, timerPausedRemaining = null;
     function stopTimer(){
       if (timerId !== null){ clearInterval(timerId); timerId = null; }
-      timerLastSec = -1; timerLastHalf = -1;
+      timerLastSec = -1; timerLastHalf = -1; timerPausedRemaining = null;
     }
     function renderTimerBar(remaining){
       var fill = $("timer-fill"), secs = $("timer-secs"), strip = $("timer-strip");
@@ -2325,28 +2579,34 @@
       secs.textContent = Math.ceil(remaining / 1000) + "s";
       if (strip) strip.classList.toggle("urgent", remaining <= 5000);
     }
+    function timerTick(){
+      var remaining = timerDeadline - Date.now();
+      if (remaining <= 0){ stopTimer(); renderTimerBar(0); onTimerExpire(); return; }
+      renderTimerBar(remaining);
+      var sec = Math.ceil(remaining / 1000);
+      if (sec <= 5){
+        var half = Math.floor(remaining / 500);
+        if (half !== timerLastHalf){ timerLastHalf = half; SFX.pulse(); }
+      } else if (sec !== timerLastSec){ timerLastSec = sec; SFX.tick(); }
+    }
     function startTimer(){
       stopTimer();
       timerDeadline = Date.now() + TIMER_MS;
       renderTimerBar(TIMER_MS);
-      timerId = setInterval(function(){
-        var remaining = timerDeadline - Date.now();
-        if (remaining <= 0){
-          stopTimer();
-          renderTimerBar(0);
-          onTimerExpire();
-          return;
-        }
-        renderTimerBar(remaining);
-        var sec = Math.ceil(remaining / 1000);
-        if (sec <= 5){
-          var half = Math.floor(remaining / 500);
-          if (half !== timerLastHalf){ timerLastHalf = half; SFX.pulse(); }
-        } else if (sec !== timerLastSec){
-          timerLastSec = sec; SFX.tick();
-        }
-      }, 100);
+      timerId = setInterval(timerTick, 100);
     }
+    /* Backgrounding must never cost a call: freeze the clock while hidden. */
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden){
+        if (timerId !== null){ timerPausedRemaining = Math.max(0, timerDeadline - Date.now()); clearInterval(timerId); timerId = null; }
+      } else if (timerPausedRemaining !== null){
+        timerDeadline = Date.now() + timerPausedRemaining;
+        timerPausedRemaining = null;
+        timerLastSec = -1; timerLastHalf = -1;
+        renderTimerBar(timerDeadline - Date.now());
+        timerId = setInterval(timerTick, 100);
+      }
+    });
     function onTimerExpire(){
       if (!state.scenario || $("consequence").classList.contains("show")) return;
       var d = state.order[state.idx];
@@ -2409,25 +2669,40 @@
     /* ================= HOME ================= */
     function renderHome(){
       var grid = $("scenario-grid");
+      var prog = readProgress();
+      var dailyId = dailyScenario().id;
       grid.innerHTML = SCENARIOS.map(function(s){
-        return '<article class="sc-card">' +
+        var cat = CATEGORIES[s.id] || "chaos";
+        var best = (typeof prog.best[s.id] === "number") ? prog.best[s.id] : null;
+        var done = !!prog.completed[s.id];
+        var badges = '<span class="sc-badge cat">' + CATEGORY_LABELS[cat] + '</span>';
+        if (s.id === dailyId) badges += '<span class="sc-badge daily">🔥 Today\'s Daily</span>';
+        if (done) badges += '<span class="sc-badge done">✓ Completed' + (best!==null ? " · Best " + Number(best).toFixed(1) : "") + '</span>';
+        var search = (s.role + " " + s.title + " " + s.desc + " " + CATEGORY_LABELS[cat]).toLowerCase();
+        return '<article class="sc-card" data-cat="' + cat + '" data-search="' + escAttr(search) + '">' +
           '<div class="sc-top"><span class="sc-icon" style="background:' + s.grad + '">' + ICONS[s.icon] + '</span>' +
           '<span class="sc-time"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + s.minutes + ' min</span></div>' +
           '<span class="sc-role" style="color:' + s.color + '">' + s.role + '</span>' +
           '<h3>' + s.title + '</h3><p>' + s.desc + '</p>' +
+          '<div class="sc-badges">' + badges + '</div>' +
+          '<div class="sc-facts"><span>⚡ ' + decisionTotal(s) + ' decisions</span><span>⏱ 30s a call</span></div>' +
           '<div class="sc-meta"><span class="pressure">' + flameRow(s.pressure) + '<span class="lbl">Pressure ' + s.pressure + '/5</span></span></div>' +
-          '<button class="sc-go" data-start="' + s.id + '" style="background:' + s.grad + '">Take this seat' +
+          '<button class="sc-go" data-start="' + s.id + '" style="background:' + s.grad + '">' + (done ? "Play again — beat " + Number(best).toFixed(1) : "Take this seat") +
           '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' +
           '</article>';
       }).join("");
       $("role-chips").innerHTML = SCENARIOS.map(function(s){
         return '<button class="chip" data-start="' + s.id + '" style="background:' + s.chipBg + ';color:' + s.chipColor + '"><span class="cdot" style="background:' + s.color + '"></span>' + s.role + '</button>';
       }).join("");
+      renderProgressStrip();
       var btns = document.querySelectorAll("[data-start]");
       for (var i = 0; i < btns.length; i++){
-        btns[i].addEventListener("click", function(){ startScenario(this.getAttribute("data-start")); });
+        if (btns[i].getAttribute("data-bound")) continue;
+        btns[i].setAttribute("data-bound","1");
+        btns[i].addEventListener("click", function(){ buzz(10); startScenario(this.getAttribute("data-start")); });
       }
       renderDailyCard();
+      applySeatFilter();
     }
 
     /* ================= PLAY ================= */
@@ -2446,11 +2721,13 @@
       state.dailyPractice = false; state.challenged = false;
       state.challengerChoices = null; state.challengerScore = null;
       state.countChoices = shouldCountChoices(id);
+      state.progressInfo = null; state.nextSeatId = null;
+      var lc = $("leave-confirm"); if (lc) lc.hidden = true;
       show("view-play");
       renderDecision();
     }
     function renderDecision(){
-      var s = state.scenario, d = state.order[state.idx], total = s.decisions.length;
+      var s = state.scenario, d = state.order[state.idx], total = decisionTotal(s);
       if (state.ev){
         var dk = "d" + (state.idx + 1);
         if (!state.ev.d[dk]){ state.ev.d[dk] = true; trackEvent(dk + ":" + s.id); }
@@ -2461,6 +2738,9 @@
       var pct = Math.round((state.idx / total) * 100);
       $("progress-pct").textContent = pct + "%";
       $("progress-fill").style.width = pct + "%";
+      var dots = $("progress-dots");
+      if (dots){ var dh=""; for (var di=0; di<total; di++) dh += '<i class="' + (di<state.idx?"done":(di===state.idx?"now":"")) + '"></i>'; dots.innerHTML = dh; }
+      var lc2 = $("leave-confirm"); if (lc2) lc2.hidden = true;
       $("sit-tag-text").textContent = d.tag;
       $("sit-text").textContent = d.situation;
       /* tension + stakes — rises every decision */
@@ -2482,7 +2762,7 @@
       var letterColors = ["#ff3d8a","#7c3aed","#0284c7","#65a30d"];
       var optSubs = ["No take-backs. This goes public.", "Someone in the room pays for this.", "Fast — and it will be quoted back to you.", "Buys time. Time charges interest."];
       $("options").innerHTML = d.options.map(function(o, i){
-        return '<button class="opt" data-opt="' + i + '"><span class="letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span><span>' + o.text + '<span class="opt-sub">' + optSubs[i % optSubs.length] + '</span></span></button>';
+        return '<button class="opt" data-opt="' + i + '" aria-label="Option ' + letters[i] + ': ' + escAttr(o.text) + '"><span class="letter" style="background:' + letterColors[i] + '">' + letters[i] + '</span><span>' + o.text + '<span class="opt-sub">' + optSubs[i % optSubs.length] + '</span></span></button>';
       }).join("");
       var opts = $("options").querySelectorAll(".opt");
       for (var j = 0; j < opts.length; j++){
@@ -2492,6 +2772,7 @@
     }
     function chooseOption(i, isTimeout){
       stopTimer();
+      buzz(isTimeout ? [70,40,70] : 18);
       SFX.unlock(); SFX.thud();
       var d = state.order[state.idx];
       var opt = d.options[i];
@@ -2513,7 +2794,9 @@
         opts[j].disabled = true;
         if (j === i) opts[j].classList.add("picked"); else opts[j].classList.add("dim");
       }
-      var total = state.scenario.decisions.length;
+      var total = decisionTotal(state.scenario);
+      var dots2 = $("progress-dots");
+      if (dots2){ var dh2=""; for (var dj=0; dj<total; dj++) dh2 += '<i class="' + (dj<=state.idx?"done":"") + '"></i>'; dots2.innerHTML = dh2; }
       $("progress-fill").style.width = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("progress-pct").textContent = Math.round(((state.idx + 1) / total) * 100) + "%";
       $("consequence-text").textContent = isTimeout ? "Time ran out — you froze. " + opt.consequence : opt.consequence;
@@ -2524,7 +2807,10 @@
       fetchTotalsCached().then(function(){
         if (state.splitStep === state.idx && $("consequence").classList.contains("show")) renderChoiceSplit(state.idx, i);
       });
-      setTimeout(function(){ $("consequence").scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+      setTimeout(function(){
+        try { $("consequence").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+        try { $("next-btn").focus({ preventScroll: true }); } catch (e) {}
+      }, 60);
     }
     function decisionById(id){
       var ds = state.scenario.decisions;
@@ -2547,6 +2833,7 @@
       else {
         if (state.ev && !state.ev.complete){ state.ev.complete = true; trackEvent("complete:" + state.scenario.id); }
         computeResult();
+        state.progressInfo = recordProgress(state.scenario.id, state.result.score);
         if (state.daily && !state.dailyPractice){
           state.streakAfter = recordDailyPlay();
           saveDailyRecord({ date: utcDateString(new Date()), id: state.scenario.id, score: state.result.score, cv: CONTENT_VERSION, sv: SCORING_VERSION });
@@ -2612,6 +2899,21 @@
       } else rs.hidden = true;
       renderSplits();
       renderCompare();
+      var pi = state.progressInfo;
+      var badge = $("res-best-badge"), rp = $("res-progress"), rpt = $("res-progress-track");
+      if (pi && badge){
+        badge.textContent = pi.isNewBest ? ("🏆 New personal best! (was " + Number(pi.prevBest).toFixed(1) + ")")
+          : (pi.prevBest === null ? "✦ First score on this seat" : ("Personal best on this seat: " + Number(pi.best).toFixed(1)));
+        badge.hidden = false;
+        if (rp){ rp.textContent = "Seats completed: " + pi.completed + " of " + pi.total + (pi.completed >= pi.total ? " — every chair conquered 👑" : ""); rp.hidden = false; }
+        if (rpt){ rpt.hidden = false; $("res-progress-fill").style.width = Math.round(100*pi.completed/pi.total) + "%"; }
+      } else { if (badge) badge.hidden = true; if (rp) rp.hidden = true; if (rpt) rpt.hidden = true; }
+      var nxt = pickNextSeat();
+      state.nextSeatId = nxt ? nxt.id : null;
+      var nsb = $("next-seat-btn");
+      if (nsb && nxt) nsb.textContent = "Next seat: " + nxt.role + " →";
+      if (r.score >= 7.5) setTimeout(launchConfetti, 380);
+      buzz(r.score >= 7.5 ? [25,50,25,50,60] : 20);
       /* ring + count-up */
       var arc = $("ring-arc");
       arc.style.stroke = r.grade.accent;
@@ -2653,6 +2955,8 @@
       $("card-worst-box").style.background = "#fff1f2";
       $("card-final").textContent = "\u201C" + r.grade.final + "\u201D";
       $("challenge-link-field").value = challengeLink();
+      var sib = $("share-img-btn");
+      if (sib) sib.textContent = (navigator.share) ? "📤 Share card" : "📤 Share / save card";
       refreshCardImage();
     }
     function verdictText(){
@@ -2826,6 +3130,32 @@
       draw();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ draw(); });
     }
+    function markShareOk(){ if (state.ev && !state.ev.shareOk){ state.ev.shareOk = true; trackEvent("share:ok"); } }
+    function shareCardImage(){
+      if (state.ev && !state.ev.shareTap){ state.ev.shareTap = true; trackEvent("share:tap"); }
+      var r = state.result, sc = state.scenario;
+      function fallback(){ saveCardImage(); }
+      try {
+        var cv = buildCardCanvas();
+        if (!cv.toBlob || !navigator.share || typeof File === "undefined"){ fallback(); return; }
+        cv.toBlob(function(blob){
+          if (!blob){ fallback(); return; }
+          var file = new File([blob], "hotseat-" + sc.id + "-" + r.score.toFixed(1) + ".png", { type:"image/png" });
+          var data = { files:[file], title:"HotSeat — " + sc.role, text:"I scored " + r.score.toFixed(1) + "/10 as " + sc.role + ". Think you'd do better? " + challengeLink() };
+          if (navigator.canShare && !navigator.canShare(data)){ fallback(); return; }
+          navigator.share(data).then(markShareOk).catch(function(e){ if (!e || e.name !== "AbortError") fallback(); });
+        }, "image/png");
+      } catch (e) { fallback(); }
+    }
+    function shareChallenge(){
+      var link = challengeLink(), r = state.result, sc = state.scenario;
+      var text = "I scored " + r.score.toFixed(1) + "/10 as " + sc.role + " on HotSeat — " + r.verdict + ". Think you'd do better? Prove it:";
+      if (navigator.share){
+        navigator.share({ title:"HotSeat challenge", text:text, url:link })
+          .then(markShareOk)
+          .catch(function(e){ if (!e || e.name !== "AbortError") copyChallenge(); });
+      } else copyChallenge();
+    }
     function saveCardImage(){
       var r = state.result, s = state.scenario;
       function deliver(){
@@ -2841,13 +3171,61 @@
     }
 
     /* ================= WIRING ================= */
-    $("cta-start").addEventListener("click", function(){
-      $("scenario-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("cta-start").addEventListener("click", function(){ buzz(12); startDaily(); });
+    $("cta-browse").addEventListener("click", function(){
+      $("seats-head").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    });
+    $("topbar-logo").addEventListener("click", function(){
+      if ($("view-play").classList.contains("active") && state.picks && state.picks.length > 0 && !state.result){ $("leave-btn").click(); return; }
+      show("view-home");
+    });
+    $("topbar-streak").addEventListener("click", function(){
+      if ($("view-play").classList.contains("active") && state.picks && state.picks.length > 0 && !state.result){ $("leave-btn").click(); return; }
+      show("view-home");
+      setTimeout(function(){ $("daily-card").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "center" }); }, 60);
+    });
+    $("seat-search").addEventListener("input", function(){
+      seatFilter.query = this.value.trim().toLowerCase(); applySeatFilter();
+    });
+    (function(){
+      var chips = document.querySelectorAll("#vibe-filters .vibe-chip");
+      for (var vi=0; vi<chips.length; vi++) chips[vi].addEventListener("click", function(){
+        seatFilter.vibe = this.getAttribute("data-vibe");
+        for (var vj=0; vj<chips.length; vj++) chips[vj].classList.toggle("active", chips[vj]===this);
+        buzz(8); applySeatFilter();
+      });
+    })();
+    $("grid-clear").addEventListener("click", function(){
+      seatFilter.vibe = "all"; seatFilter.query = ""; $("seat-search").value = "";
+      var chips = document.querySelectorAll("#vibe-filters .vibe-chip");
+      for (var ci=0; ci<chips.length; ci++) chips[ci].classList.toggle("active", chips[ci].getAttribute("data-vibe")==="all");
+      applySeatFilter();
     });
     $("cta-random").addEventListener("click", function(){
       startScenario(SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)].id);
     });
-    $("leave-btn").addEventListener("click", function(){ show("view-home"); });
+    $("leave-btn").addEventListener("click", function(){
+      if (state.picks && state.picks.length > 0 && !state.result){
+        var lc = $("leave-confirm"); lc.hidden = false;
+        try { lc.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" }); } catch (e) {}
+      } else show("view-home");
+    });
+    $("leave-stay").addEventListener("click", function(){ $("leave-confirm").hidden = true; });
+    $("leave-yes").addEventListener("click", function(){ $("leave-confirm").hidden = true; show("view-home"); });
+    document.addEventListener("keydown", function(e){
+      var tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (!$("view-play").classList.contains("active")) return;
+      var cons = $("consequence").classList.contains("show");
+      if (cons && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); nextDecision(); return; }
+      if (cons || e.metaKey || e.ctrlKey || e.altKey) return;
+      var map = { "1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3,"A":0,"B":1,"C":2,"D":3 };
+      if (e.key in map){
+        var opts = $("options").querySelectorAll(".opt");
+        var idx = map[e.key];
+        if (opts[idx] && !opts[idx].disabled){ e.preventDefault(); chooseOption(idx); }
+      }
+    });
     $("next-btn").addEventListener("click", nextDecision);
     $("share-btn").addEventListener("click", function(){
       if (state.ev && !state.ev.shareTap){ state.ev.shareTap = true; trackEvent("share:tap"); }
@@ -2864,7 +3242,8 @@
       state.challengerScore = challengerScore;
       trackEvent("challenge_started");
     });
-    $("challenge-btn").addEventListener("click", copyChallenge);
+    $("challenge-btn").addEventListener("click", shareChallenge);
+    $("next-seat-btn").addEventListener("click", function(){ if (state.nextSeatId){ buzz(12); startScenario(state.nextSeatId); } });
     $("back-result-btn").addEventListener("click", function(){ show("view-result"); });
     $("share-another-btn").addEventListener("click", function(){ show("view-home"); setTimeout(function(){ $("scenario-grid").scrollIntoView({ behavior: "smooth" }); }, 80); });
     $("copy-btn").addEventListener("click", copyVerdict);
@@ -2877,12 +3256,14 @@
     });
     $("challenge-link-field").addEventListener("click", function(){ this.select(); });
     $("save-img-btn").addEventListener("click", saveCardImage);
+    $("share-img-btn").addEventListener("click", shareCardImage);
 
     /* ---- sound toggle (header + result screen, synced) ---- */
     function syncSoundButtons(){
       var label = SFX.muted ? "🔇" : "🔊";
-      var b1 = $("sound-btn"), b2 = $("sound-btn-result");
+      var b1 = $("sound-btn"), b2 = $("sound-btn-result"), b3 = $("sound-btn-top");
       if (b1){ b1.textContent = label; b1.setAttribute("aria-label", SFX.muted ? "Unmute sound" : "Mute sound"); }
+      if (b3){ b3.textContent = label; b3.setAttribute("aria-label", SFX.muted ? "Unmute sound" : "Mute sound"); }
       if (b2) b2.textContent = label + (SFX.muted ? " Sound off" : " Sound on");
     }
     function toggleSound(){
@@ -2891,6 +3272,7 @@
       toast(SFX.muted ? "Sound off" : "Sound on");
     }
     $("sound-btn").addEventListener("click", toggleSound);
+    $("sound-btn-top").addEventListener("click", toggleSound);
     $("sound-btn-result").addEventListener("click", toggleSound);
     document.addEventListener("pointerdown", function(){ SFX.unlock(); }, { passive: true });
     syncSoundButtons();
@@ -2916,6 +3298,9 @@
       installBtn.hidden = true;
     });
 
+    if ("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
+      try { navigator.serviceWorker.register("/sw.js").catch(function(){}); } catch (e) {}
+    }
     renderHome();
     checkChallenge();
     </script>
